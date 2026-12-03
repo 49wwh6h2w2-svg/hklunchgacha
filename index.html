@@ -466,6 +466,27 @@
       line-height: 1.5;
     }
 
+    @media (max-width: 640px) {
+     .machine, .panel-box { padding: 14px; }
+     .combo-btn { font-size: 16px; padding: 13px 12px; letter-spacing: 1px; }
+     .rpg-dialogue.show {
+       display: grid;
+       grid-template-columns: 44px 1fr;
+       align-items: start;
+       gap: 12px;
+       padding: 14px;
+     }
+     .rpg-avatar { width: 44px; height: 44px; font-size: 22px; }
+     .rpg-text-wrap { min-width: 0; }
+     .rpg-headline { font-size: 17px; }
+     #rerollRestBtn {
+       grid-column: 1 / -1;
+       width: 100%;
+       padding: 10px 14px;
+       font-size: 15px;
+     }
+   }
+
     /* Tabs / Lower Panels */
     .tabs-bar {
       display: flex;
