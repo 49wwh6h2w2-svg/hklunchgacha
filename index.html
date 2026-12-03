@@ -54,7 +54,6 @@
       image-rendering: pixelated;
     }
 
-    /* Pixel Border Utility */
     .pixel-box {
       border: 4px solid var(--cabinet-border);
       box-shadow:
@@ -215,6 +214,7 @@
       display: inline-block;
       box-shadow: 0 0 6px var(--accent-green);
       animation: blink 1s steps(2, start) infinite;
+      flex-shrink: 0;
     }
 
     @keyframes blink {
@@ -225,10 +225,34 @@
     .pool-stats {
       color: var(--text-dim);
       font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .pool-stats strong {
       color: var(--accent-yellow);
+    }
+
+    .sync-pill {
+      font-size: 12px;
+      padding: 2px 8px;
+      border: 2px solid #2e4b6b;
+      background: #152230;
+      color: var(--accent-cyan);
+    }
+
+    .sync-pill.synced {
+      border-color: #1f7a44;
+      background: #102a1b;
+      color: var(--accent-green);
+    }
+
+    .sync-pill.error {
+      border-color: #8f2430;
+      background: #2e1217;
+      color: var(--accent-pink);
     }
 
     /* Two-Stage Slots Grid */
@@ -452,12 +476,14 @@
 
     .rpg-text-wrap {
       flex: 1;
+      min-width: 0;
     }
 
     .rpg-headline {
       font-size: 18px;
       color: var(--accent-yellow);
       margin-bottom: 4px;
+      line-height: 1.35;
     }
 
     .rpg-subtext {
@@ -466,31 +492,48 @@
       line-height: 1.5;
     }
 
+    /* Mobile Responsive Layout Fixes */
     @media (max-width: 640px) {
-     .machine, .panel-box { padding: 14px; }
-     .combo-btn { font-size: 16px; padding: 13px 12px; letter-spacing: 1px; }
-     .rpg-dialogue.show {
-       display: grid;
-       grid-template-columns: 44px 1fr;
-       align-items: start;
-       gap: 12px;
-       padding: 14px;
-     }
-     .rpg-avatar { width: 44px; height: 44px; font-size: 22px; }
-     .rpg-text-wrap { min-width: 0; }
-     .rpg-headline { font-size: 17px; }
-     #rerollRestBtn {
-       grid-column: 1 / -1;
-       width: 100%;
-       padding: 10px 14px;
-       font-size: 15px;
-     }
-   }
+      .machine, .panel-box {
+        padding: 14px;
+      }
+
+      .combo-btn {
+        font-size: 16px;
+        padding: 13px 12px;
+        letter-spacing: 1px;
+      }
+
+      .rpg-dialogue.show {
+        display: grid;
+        grid-template-columns: 44px 1fr;
+        align-items: start;
+        gap: 12px;
+        padding: 14px;
+      }
+
+      .rpg-avatar {
+        width: 44px;
+        height: 44px;
+        font-size: 22px;
+      }
+
+      .rpg-headline {
+        font-size: 17px;
+      }
+
+      #rerollRestBtn {
+        grid-column: 1 / -1;
+        width: 100%;
+        padding: 10px 14px;
+        font-size: 15px;
+      }
+    }
 
     /* Tabs / Lower Panels */
     .tabs-bar {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: -4px;
       position: relative;
       z-index: 2;
@@ -499,9 +542,9 @@
 
     .tab-btn {
       font-family: var(--pixel-font);
-      font-size: 15px;
+      font-size: 14px;
       font-weight: bold;
-      padding: 9px 16px;
+      padding: 9px 14px;
       background: #1e1e36;
       color: var(--text-dim);
       border: 4px solid #0b0b14;
@@ -750,7 +793,67 @@
       color: var(--text-dim);
     }
 
-    /* Pixel Confetti Canvas */
+    /* Google Sheets Sync Panel */
+    .sheets-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sheets-card {
+      background: #1a1a30;
+      border: 3px solid #0b0b14;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sheets-input-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sheets-input-row .px-input {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .sheets-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sheets-status-box {
+      background: #111927;
+      border: 2px solid #2b3f5c;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #d6e9ff;
+    }
+
+    .sheets-table-preview {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .sheets-table-preview th,
+    .sheets-table-preview td {
+      border: 2px solid #303055;
+      padding: 6px 8px;
+      text-align: left;
+    }
+
+    .sheets-table-preview th {
+      background: #252542;
+      color: var(--accent-yellow);
+    }
+
     #confettiCanvas {
       position: fixed;
       inset: 0;
@@ -760,7 +863,6 @@
       z-index: 99;
     }
 
-    /* Pixel Checkbox */
     input[type="checkbox"] {
       accent-color: var(--accent-green);
       width: 16px;
@@ -784,38 +886,32 @@
     <!-- Marquee Header -->
     <header class="marquee pixel-box">
       <div class="marquee-title-wrap">
-        <!-- 8-bit Pixel Ramen/Rice Bowl SVG -->
         <svg class="pixel-logo" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
-          <!-- Steam -->
           <rect x="4" y="1" width="1" height="2" fill="#e2e8f0"/>
           <rect x="8" y="0" width="1" height="3" fill="#e2e8f0"/>
           <rect x="11" y="1" width="1" height="2" fill="#e2e8f0"/>
-          <!-- Chopsticks -->
           <rect x="9" y="4" width="6" height="1" fill="#ff8c32"/>
           <rect x="10" y="3" width="5" height="1" fill="#ffd43b"/>
-          <!-- Food / Noodles -->
           <rect x="3" y="5" width="10" height="2" fill="#ffd43b"/>
           <rect x="4" y="4" width="6" height="1" fill="#ff6b81"/>
           <rect x="6" y="5" width="3" height="1" fill="#2ed573"/>
-          <!-- Bowl Rim -->
           <rect x="1" y="7" width="14" height="2" fill="#ff4757"/>
           <rect x="2" y="7" width="12" height="1" fill="#ffffff"/>
-          <!-- Bowl Body -->
           <rect x="2" y="9" width="12" height="2" fill="#ff4757"/>
           <rect x="3" y="11" width="10" height="2" fill="#d63031"/>
           <rect x="4" y="10" width="8" height="1" fill="#ffd43b"/>
-          <!-- Bowl Base -->
           <rect x="5" y="13" width="6" height="2" fill="#b32424"/>
         </svg>
         <div>
           <h1 class="title-main">香港午餐抽籤機</h1>
-          <div class="title-sub">HK LUNCH GACHA // 8-BIT EDITION</div>
+          <div class="title-sub">HK LUNCH GACHA // 8-BIT CLOUD SYNC</div>
         </div>
       </div>
 
       <div class="header-actions">
         <button id="soundToggleBtn" class="px-btn px-btn-sm btn-cyan" type="button">🔊 音效：開</button>
-        <button id="openManagerQuickBtn" class="px-btn px-btn-sm btn-dark" type="button">⚙️ 自訂名單</button>
+        <button id="quickSyncBtn" class="px-btn px-btn-sm btn-green" type="button" style="display:none;">🔄 同步名單</button>
+        <button id="openSheetsQuickBtn" class="px-btn px-btn-sm btn-dark" type="button">☁️ Sheets 同步</button>
       </div>
     </header>
 
@@ -826,7 +922,10 @@
           <span class="blink-dot"></span>
           <span id="machineStatus">READY — 準備抽今日 LUNCH！</span>
         </div>
-        <div class="pool-stats" id="poolStats">載入中...</div>
+        <div class="pool-stats">
+          <span id="poolStats">載入中...</span>
+          <span id="syncPill" class="sync-pill">本機模式</span>
+        </div>
       </div>
 
       <!-- Two Stage Slots -->
@@ -892,17 +991,18 @@
       </div>
     </main>
 
-    <!-- Bottom Tabs: History & Custom List -->
+    <!-- Bottom Tabs -->
     <div class="tabs-bar">
       <button class="tab-btn active" data-tab="historyTab" type="button">📜 抽籤紀錄</button>
-      <button class="tab-btn" data-tab="managerTab" type="button">📝 自訂地區 & 餐廳</button>
+      <button class="tab-btn" data-tab="managerTab" type="button">📝 名單檢視 & 編輯</button>
+      <button class="tab-btn" data-tab="sheetsTab" type="button">☁️ Google Sheets 同步</button>
     </div>
 
     <section class="panel-box pixel-box">
       <!-- Tab 1: History -->
       <div id="historyTab" class="tab-content active">
         <div class="history-header">
-          <strong>最近午餐抽籤紀錄（自動儲存於瀏覽器）</strong>
+          <strong>最近午餐抽籤紀錄（儲存在本機瀏覽器）</strong>
           <button id="clearHistoryBtn" class="px-btn px-btn-sm btn-red" type="button">🗑️ 清空紀錄</button>
         </div>
         <ul id="historyList" class="history-list"></ul>
@@ -911,7 +1011,6 @@
       <!-- Tab 2: Custom List Manager -->
       <div id="managerTab" class="tab-content">
         <div class="manager-grid">
-          <!-- District Sidebar -->
           <div class="district-sidebar">
             <strong>地區清單（剔選 = 納入抽籤）</strong>
             <div class="inline-add">
@@ -921,7 +1020,6 @@
             <div id="districtList" class="district-list"></div>
           </div>
 
-          <!-- Restaurant Editor -->
           <div class="restaurant-editor">
             <div class="editor-title-bar">
               <strong id="editingDistrictTitle">請揀選左邊一個地區</strong>
@@ -944,24 +1042,91 @@
         </div>
 
         <div class="manager-footer">
-          <span>💡 所有修改會自動儲存在本機瀏覽器（LocalStorage），下次開返依然喺度。</span>
+          <span>💡 如果已連接 Google Sheets，建議直接喺 Google Sheets 修改名單，再撳「同步名單」即可全裝置更新。</span>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button id="selectAllDistrictsBtn" class="px-btn px-btn-sm btn-dark" type="button">全選地區</button>
-            <button id="resetDefaultBtn" class="px-btn px-btn-sm btn-red" type="button">↺ 還原預設名單</button>
+            <button id="resetDefaultBtn" class="px-btn px-btn-sm btn-red" type="button">↺ 還原內置預設</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Google Sheets Sync -->
+      <div id="sheetsTab" class="tab-content">
+        <div class="sheets-panel">
+          <div class="sheets-card">
+            <strong>步驟：貼上 Google Sheets 發布嘅 CSV 網址</strong>
+            <div class="sheets-input-row">
+              <input id="sheetUrlInput" class="px-input" type="url" placeholder="貼上 https://docs.google.com/spreadsheets/d/e/.../pub?output=csv" />
+              <button id="saveSyncSheetBtn" class="px-btn px-btn-sm btn-green" type="button">☁️ 儲存並同步</button>
+            </div>
+            <div class="sheets-actions">
+              <button id="downloadCsvTemplateBtn" class="px-btn px-btn-sm btn-cyan" type="button">⬇️ 下載現有名單做 CSV 範本</button>
+              <button id="clearSheetUrlBtn" class="px-btn px-btn-sm btn-dark" type="button">中斷連線（用回本機名單）</button>
+            </div>
+            <div id="sheetsStatusBox" class="sheets-status-box">
+              尚未設定 Google Sheets 網址。你可以下載現有名單 CSV 範本直接匯入 Google Sheets，發佈成 CSV 後將網址貼喺上面（或寫死喺程式碼頂部 <code>DEFAULT_SHEET_CSV_URL</code>，等所有人一開網址就自動同步）。
+            </div>
+          </div>
+
+          <div class="sheets-card">
+            <strong>Google Sheets 欄位格式參考（第一行做標題）</strong>
+            <table class="sheets-table-preview">
+              <thead>
+                <tr>
+                  <th>地區</th>
+                  <th>餐廳名稱</th>
+                  <th>菜式</th>
+                  <th>價位</th>
+                  <th>啟用（選填）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>觀塘</td>
+                  <td>阿元來了</td>
+                  <td>台式</td>
+                  <td>$$</td>
+                  <td>TRUE</td>
+                </tr>
+                <tr>
+                  <td>觀塘</td>
+                  <td>駿業街燒味飯</td>
+                  <td>燒味</td>
+                  <td>$</td>
+                  <td>TRUE</td>
+                </tr>
+                <tr>
+                  <td>旺角</td>
+                  <td>金華冰廳</td>
+                  <td>茶記</td>
+                  <td>$</td>
+                  <td>FALSE</td>
+                </tr>
+              </tbody>
+            </table>
+            <span style="font-size:12px; color:var(--text-dim);">
+              ※ 備註：如果「啟用」填 FALSE 或 0，該餐廳會暫時唔納入抽籤；留空就預設為啟用。Google Sheets 更改後一般需約 1 至 5 分鐘才會反映喺公開 CSV 上。
+            </span>
           </div>
         </div>
       </div>
     </section>
 
-    <div class="footer-note">PRESS START TO EAT • 離線雙擊 HTML 即可直接執行 • 祝你今日食到好嘢！</div>
+    <div class="footer-note">PRESS START TO EAT • 支援 Google Sheets 雲端同步與離線緩存 • 祝你今日食到好嘢！</div>
   </div>
 
   <script>
     // =========================================================
-    // 1. Default HK Lunch Data
+    // ★ 雲端同步設定區（想所有人一開網址就自動同步，請將 CSV 網址貼入下面引號內）★
     // =========================================================
-    const STORAGE_KEY_DATA = 'hk_lunch_gacha_data_v1';
+    const DEFAULT_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSBtwZDHaNopMJ9L3aDWkw7HD1zP9ydVji23ikuvIt0L5tmbbkaGnryJ6BnbJFHX3z9Ozg_Qn_i3h45/pub?gid=0&single=true&output=csv';
+
+    // =========================================================
+    // 1. Default HK Lunch Data & Storage Keys
+    // =========================================================
+    const STORAGE_KEY_DATA = 'hk_lunch_gacha_data_v3';
     const STORAGE_KEY_HISTORY = 'hk_lunch_gacha_history_v1';
+    const STORAGE_KEY_SHEET_URL = 'hk_lunch_gacha_sheet_url_v3';
 
     const DEFAULT_DATA = [
       {
@@ -986,7 +1151,7 @@
         restaurants: [
           { name: '德福譚仔三哥', tag: '米線', price: '$' },
           { name: 'MegaBox 日式定食', tag: '日本菜', price: '$$' },
-          { name: '零食物語 / 熟食中心大排檔', tag: '港式', price: '$' },
+          { name: '熟食中心大排檔', tag: '港式', price: '$' },
           { name: '常悅道茶餐廳', tag: '茶記', price: '$' },
           { name: '泰式海南雞飯', tag: '泰國菜', price: '$$' },
           { name: '德福廣場意粉屋', tag: '西餐', price: '$$' }
@@ -1112,9 +1277,10 @@
     // =========================================================
     let districtsData = loadData();
     let historyData = loadHistory();
+    let activeSheetUrl = loadSheetUrl();
     let soundEnabled = true;
     let isSpinning = false;
-    let selectedDistrictId = null;     // Currently drawn / locked district for slot 2
+    let selectedDistrictId = null;
     let editingDistrictId = districtsData[0]?.id || null;
 
     function loadData() {
@@ -1151,8 +1317,234 @@
       } catch (e) {}
     }
 
+    function loadSheetUrl() {
+      const hardcoded = (DEFAULT_SHEET_CSV_URL || '').trim();
+      if (hardcoded) return hardcoded;
+      try {
+        return (localStorage.getItem(STORAGE_KEY_SHEET_URL) || '').trim();
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function saveSheetUrl(url) {
+      activeSheetUrl = (url || '').trim();
+      try {
+        if (activeSheetUrl) {
+          localStorage.setItem(STORAGE_KEY_SHEET_URL, activeSheetUrl);
+        } else {
+          localStorage.removeItem(STORAGE_KEY_SHEET_URL);
+        }
+      } catch (e) {}
+    }
+
     // =========================================================
-    // 3. 8-Bit Web Audio Synthesizer (Zero External Files)
+    // 3. Google Sheets CSV Sync Engine
+    // =========================================================
+    function normalizeGoogleSheetUrl(rawUrl) {
+      let url = (rawUrl || '').trim();
+      if (!url) return '';
+
+      // If user pasted /pubhtml link, convert to /pub?output=csv
+      if (url.includes('/pubhtml')) {
+        url = url.replace('/pubhtml', '/pub');
+        if (!url.includes('output=csv')) {
+          url += (url.includes('?') ? '&' : '?') + 'output=csv';
+        }
+      }
+      // If user pasted standard edit/view link, convert to gviz CSV export
+      else if (url.includes('docs.google.com/spreadsheets/d/') && !url.includes('/d/e/') && !url.includes('output=csv') && !url.includes('format=csv')) {
+        const idMatch = url.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+        const gidMatch = url.match(/gid=(\d+)/);
+        if (idMatch) {
+          url = `https://docs.google.com/spreadsheets/d/${idMatch[1]}/gviz/tq?tqx=out:csv` + (gidMatch ? `&gid=${gidMatch[1]}` : '');
+        }
+      }
+      return url;
+    }
+
+    function parseCsvRows(csvText) {
+      const text = csvText.replace(/^\uFEFF/, '');
+      const rows = [];
+      let row = [];
+      let cell = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            cell += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            cell += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ',') {
+            row.push(cell.trim());
+            cell = '';
+          } else if (ch === '\r' && next === '\n') {
+            row.push(cell.trim());
+            rows.push(row);
+            row = [];
+            cell = '';
+            i++;
+          } else if (ch === '\n' || ch === '\r') {
+            row.push(cell.trim());
+            rows.push(row);
+            row = [];
+            cell = '';
+          } else {
+            cell += ch;
+          }
+        }
+      }
+      if (cell.length > 0 || row.length > 0) {
+        row.push(cell.trim());
+        rows.push(row);
+      }
+      return rows.filter(r => r.some(c => c !== ''));
+    }
+
+    function isRowDisabled(val) {
+      if (val === undefined || val === null || val === '') return false;
+      const v = String(val).trim().toLowerCase();
+      return ['false', '0', 'no', 'n', '否', '停用', '關'].includes(v);
+    }
+
+    function convertCsvToDistricts(csvText) {
+      const rows = parseCsvRows(csvText);
+      if (rows.length === 0) return [];
+
+      // Check if row 0 is a header row
+      let startIdx = 0;
+      const firstRowJoined = rows[0].join(',').toLowerCase();
+      if (firstRowJoined.includes('地區') || firstRowJoined.includes('district') || firstRowJoined.includes('餐廳') || firstRowJoined.includes('restaurant')) {
+        startIdx = 1;
+      }
+
+      // Preserve existing enabled state for districts by name
+      const prevEnabledMap = new Map(districtsData.map(d => [d.name, d.enabled]));
+      const districtMap = new Map();
+
+      for (let i = startIdx; i < rows.length; i++) {
+        const cols = rows[i];
+        const distName = (cols[0] || '').trim();
+        const restName = (cols[1] || '').trim();
+        const tag = (cols[2] || '').trim() || '美食';
+        const price = (cols[3] || '').trim() || '$$';
+        const enabledFlag = cols[4];
+
+        if (!distName || !restName) continue;
+        if (isRowDisabled(enabledFlag)) continue;
+
+        if (!districtMap.has(distName)) {
+          districtMap.set(distName, {
+            id: 'gs_' + distName + '_' + districtMap.size,
+            name: distName,
+            enabled: prevEnabledMap.has(distName) ? prevEnabledMap.get(distName) : true,
+            restaurants: []
+          });
+        }
+        districtMap.get(distName).restaurants.push({ name: restName, tag, price });
+      }
+
+      return Array.from(districtMap.values());
+    }
+
+    async function syncFromGoogleSheets(manualTrigger = false) {
+      const normalized = normalizeGoogleSheetUrl(activeSheetUrl);
+      if (!normalized) {
+        updateSyncBadge('本機模式', '');
+        el.quickSyncBtn.style.display = 'none';
+        return false;
+      }
+
+      el.quickSyncBtn.style.display = 'inline-flex';
+      updateSyncBadge('同步中...', '');
+      el.sheetsStatusBox.textContent = '⏳ 正在向 Google Sheets 讀取最新名單...';
+
+      try {
+        const cacheBustUrl = normalized + (normalized.includes('?') ? '&' : '?') + '_t=' + Date.now();
+        const res = await fetch(cacheBustUrl, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const csvText = await res.text();
+
+        // Guard against HTML login page returned instead of CSV
+        if (csvText.trim().startsWith('<!DOCTYPE') || csvText.trim().startsWith('<html')) {
+          throw new Error('回傳內容係網頁而唔係 CSV，請確認已喺 Google Sheets 揀「發布到網路」並選擇 CSV 格式。');
+        }
+
+        const parsed = convertCsvToDistricts(csvText);
+        if (parsed.length === 0) {
+          throw new Error('讀唔到有效餐廳資料，請確認 A 欄係「地區」、B 欄係「餐廳名稱」。');
+        }
+
+        districtsData = parsed;
+        saveData();
+
+        // Reset selection if previously selected district no longer exists
+        if (selectedDistrictId && !getDistrictById(selectedDistrictId)) {
+          selectedDistrictId = null;
+        }
+        editingDistrictId = districtsData[0]?.id || null;
+        refreshAllUI();
+
+        const now = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        const timeLabel = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+        const totalRest = parsed.reduce((acc, d) => acc + d.restaurants.length, 0);
+
+        updateSyncBadge(`☁️ 已同步 ${timeLabel}`, 'synced');
+        el.sheetsStatusBox.innerHTML = `✅ 同步成功（${timeLabel}）！已由 Google Sheets 載入 <strong>${parsed.length}</strong> 個地區、共 <strong>${totalRest}</strong> 間餐廳。`;
+
+        if (manualTrigger) {
+          sfxDistrictLock();
+          el.machineStatus.textContent = `SYNCED — 已從 Google Sheets 更新 ${totalRest} 間餐廳！`;
+        }
+        return true;
+      } catch (err) {
+        updateSyncBadge('⚠️ 同步失敗（用緊緩存）', 'error');
+        el.sheetsStatusBox.innerHTML = `❌ 同步失敗：${escapeHtml(err.message)}<br>已自動保留上次緩存名單，唔影響抽籤。`;
+        return false;
+      }
+    }
+
+    function updateSyncBadge(text, stateClass) {
+      el.syncPill.textContent = text;
+      el.syncPill.className = 'sync-pill' + (stateClass ? ' ' + stateClass : '');
+    }
+
+    function downloadCurrentAsCsv() {
+      const esc = (v) => {
+        const s = String(v ?? '');
+        return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+      };
+      const lines = ['地區,餐廳名稱,菜式,價位,啟用'];
+      districtsData.forEach(d => {
+        d.restaurants.forEach(r => {
+          lines.push([d.name, r.name, r.tag || '美食', r.price || '$$', d.enabled ? 'TRUE' : 'FALSE'].map(esc).join(','));
+        });
+      });
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'hk-lunch-list-template.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // =========================================================
+    // 4. 8-Bit Web Audio Synthesizer
     // =========================================================
     let audioCtx = null;
 
@@ -1184,21 +1576,16 @@
       osc.stop(now + duration);
     }
 
-    function sfxClick() {
-      playTone(520, 0.05, 'square', 0.07);
-    }
-
+    function sfxClick() { playTone(520, 0.05, 'square', 0.07); }
     function sfxTick(step = 0) {
       const freqs = [330, 392, 440, 523, 587];
       playTone(freqs[step % freqs.length], 0.045, 'square', 0.05);
     }
-
     function sfxDistrictLock() {
       playTone(523.25, 0.08, 'square', 0.08, 0);
       playTone(659.25, 0.08, 'square', 0.08, 0.08);
       playTone(783.99, 0.14, 'square', 0.09, 0.16);
     }
-
     function sfxVictory() {
       const notes = [
         { f: 523.25, d: 0.09, t: 0.00 },
@@ -1212,7 +1599,7 @@
     }
 
     // =========================================================
-    // 4. Pixel Confetti Engine
+    // 5. Pixel Confetti Engine
     // =========================================================
     const confettiCanvas = document.getElementById('confettiCanvas');
     const cCtx = confettiCanvas.getContext('2d');
@@ -1266,13 +1653,15 @@
     }
 
     // =========================================================
-    // 5. DOM Elements
+    // 6. DOM Elements
     // =========================================================
     const el = {
       soundToggleBtn: document.getElementById('soundToggleBtn'),
-      openManagerQuickBtn: document.getElementById('openManagerQuickBtn'),
+      quickSyncBtn: document.getElementById('quickSyncBtn'),
+      openSheetsQuickBtn: document.getElementById('openSheetsQuickBtn'),
       machineStatus: document.getElementById('machineStatus'),
       poolStats: document.getElementById('poolStats'),
+      syncPill: document.getElementById('syncPill'),
       districtCard: document.getElementById('districtCard'),
       restaurantCard: document.getElementById('restaurantCard'),
       districtValue: document.getElementById('districtValue'),
@@ -1302,11 +1691,16 @@
       addRestBtn: document.getElementById('addRestBtn'),
       restList: document.getElementById('restList'),
       selectAllDistrictsBtn: document.getElementById('selectAllDistrictsBtn'),
-      resetDefaultBtn: document.getElementById('resetDefaultBtn')
+      resetDefaultBtn: document.getElementById('resetDefaultBtn'),
+      sheetUrlInput: document.getElementById('sheetUrlInput'),
+      saveSyncSheetBtn: document.getElementById('saveSyncSheetBtn'),
+      downloadCsvTemplateBtn: document.getElementById('downloadCsvTemplateBtn'),
+      clearSheetUrlBtn: document.getElementById('clearSheetUrlBtn'),
+      sheetsStatusBox: document.getElementById('sheetsStatusBox')
     };
 
     // =========================================================
-    // 6. Helper Functions
+    // 7. Helper Functions
     // =========================================================
     function getEnabledDistricts() {
       return districtsData.filter(d => d.enabled && d.restaurants.length > 0);
@@ -1326,7 +1720,7 @@
     function updatePoolStats() {
       const enabled = getEnabledDistricts();
       const totalRest = enabled.reduce((acc, d) => acc + d.restaurants.length, 0);
-      el.poolStats.innerHTML = `抽籤池：<strong>${enabled.length}</strong> 個地區 / <strong>${totalRest}</strong> 間餐廳`;
+      el.poolStats.innerHTML = `抽籤池：<strong>${enabled.length}</strong> 區 / <strong>${totalRest}</strong> 間`;
     }
 
     function populateManualDistrictDropdown() {
@@ -1366,7 +1760,7 @@
     }
 
     // =========================================================
-    // 7. Slot Machine Animation Logic
+    // 8. Slot Machine Animation Logic
     // =========================================================
     function spinSlot({ items, displayEl, metaEl, cardEl, durationMs = 1350, onFinish }) {
       isSpinning = true;
@@ -1397,7 +1791,6 @@
           onFinish(finalItem);
           return;
         }
-        // Decelerate smoothly like a retro roulette
         if (elapsed > durationMs * 0.55) interval += 18;
         if (elapsed > durationMs * 0.80) interval += 35;
         setTimeout(tick, interval);
@@ -1410,7 +1803,7 @@
       if (isSpinning) return;
       const pool = getEnabledDistricts();
       if (pool.length === 0) {
-        alert('抽籤池冇任何已剔選而且有餐廳嘅地區！請去「自訂地區 & 餐廳」剔選或新增。');
+        alert('抽籤池冇任何已剔選而且有餐廳嘅地區！請去「名單檢視 & 編輯」剔選或同步 Google Sheets。');
         return;
       }
 
@@ -1437,9 +1830,7 @@
           if (autoChainRestaurant) {
             el.machineStatus.textContent = `LOCKED [${chosenDistrict.name}] — 準備抽餐廳...`;
             setControlsDisabled(true);
-            setTimeout(() => {
-              runDrawRestaurant();
-            }, 520);
+            setTimeout(() => { runDrawRestaurant(); }, 520);
           } else {
             el.machineStatus.textContent = `已抽中【${chosenDistrict.name}】！請撳 STEP 02 抽餐廳`;
             setControlsDisabled(false);
@@ -1495,7 +1886,7 @@
     }
 
     // =========================================================
-    // 8. History Panel
+    // 9. History & Manager Panels
     // =========================================================
     function addHistoryEntry(district, rest) {
       const now = new Date();
@@ -1535,16 +1926,11 @@
       });
     }
 
-    // =========================================================
-    // 9. Custom List Manager
-    // =========================================================
     function renderManager() {
-      // Ensure editingDistrictId is valid
       if (!getDistrictById(editingDistrictId)) {
         editingDistrictId = districtsData[0]?.id || null;
       }
 
-      // Render districts list
       el.districtList.innerHTML = '';
       districtsData.forEach(d => {
         const row = document.createElement('div');
@@ -1588,7 +1974,6 @@
         el.districtList.appendChild(row);
       });
 
-      // Render restaurant list for selected editing district
       const activeDist = getDistrictById(editingDistrictId);
       el.restList.innerHTML = '';
 
@@ -1666,25 +2051,15 @@
       if (soundEnabled) sfxClick();
     });
 
-    el.drawDistrictBtn.addEventListener('click', () => {
+    el.quickSyncBtn.addEventListener('click', () => {
       sfxClick();
-      runDrawDistrict(false);
+      syncFromGoogleSheets(true);
     });
 
-    el.drawRestaurantBtn.addEventListener('click', () => {
-      sfxClick();
-      runDrawRestaurant();
-    });
-
-    el.comboDrawBtn.addEventListener('click', () => {
-      sfxClick();
-      runDrawDistrict(true);
-    });
-
-    el.rerollRestBtn.addEventListener('click', () => {
-      sfxClick();
-      runDrawRestaurant();
-    });
+    el.drawDistrictBtn.addEventListener('click', () => { sfxClick(); runDrawDistrict(false); });
+    el.drawRestaurantBtn.addEventListener('click', () => { sfxClick(); runDrawRestaurant(); });
+    el.comboDrawBtn.addEventListener('click', () => { sfxClick(); runDrawDistrict(true); });
+    el.rerollRestBtn.addEventListener('click', () => { sfxClick(); runDrawRestaurant(); });
 
     el.manualDistrictSelect.addEventListener('change', (e) => {
       const id = e.target.value;
@@ -1722,7 +2097,6 @@
       }
     });
 
-    // Tabs switching
     function switchTab(tabId) {
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === tabId);
@@ -1739,13 +2113,12 @@
       });
     });
 
-    el.openManagerQuickBtn.addEventListener('click', () => {
+    el.openSheetsQuickBtn.addEventListener('click', () => {
       sfxClick();
-      switchTab('managerTab');
-      document.getElementById('managerTab').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      switchTab('sheetsTab');
+      document.getElementById('sheetsTab').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
-    // Clear history
     el.clearHistoryBtn.addEventListener('click', () => {
       if (historyData.length === 0) return;
       if (confirm('確定清空所有抽籤紀錄？')) {
@@ -1756,7 +2129,6 @@
       }
     });
 
-    // Add District
     function handleAddDistrict() {
       const name = el.newDistrictInput.value.trim();
       if (!name) return;
@@ -1765,12 +2137,7 @@
         return;
       }
       const newId = 'dist_' + Date.now();
-      districtsData.push({
-        id: newId,
-        name,
-        enabled: true,
-        restaurants: []
-      });
+      districtsData.push({ id: newId, name, enabled: true, restaurants: [] });
       editingDistrictId = newId;
       el.newDistrictInput.value = '';
       saveData();
@@ -1779,11 +2146,8 @@
     }
 
     el.addDistrictBtn.addEventListener('click', handleAddDistrict);
-    el.newDistrictInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') handleAddDistrict();
-    });
+    el.newDistrictInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') handleAddDistrict(); });
 
-    // Delete District
     el.deleteDistrictBtn.addEventListener('click', () => {
       const dist = getDistrictById(editingDistrictId);
       if (!dist) return;
@@ -1800,15 +2164,11 @@
       sfxClick();
     });
 
-    // Add Restaurant
     function handleAddRestaurant() {
       const dist = getDistrictById(editingDistrictId);
       if (!dist) return;
       const name = el.newRestName.value.trim();
-      if (!name) {
-        el.newRestName.focus();
-        return;
-      }
+      if (!name) { el.newRestName.focus(); return; }
       const tag = el.newRestTag.value.trim() || '美食';
       const price = el.newRestPrice.value || '$$';
       dist.restaurants.push({ name, tag, price });
@@ -1821,14 +2181,9 @@
     }
 
     el.addRestBtn.addEventListener('click', handleAddRestaurant);
-    el.newRestName.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') handleAddRestaurant();
-    });
-    el.newRestTag.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') handleAddRestaurant();
-    });
+    el.newRestName.addEventListener('keydown', (e) => { if (e.key === 'Enter') handleAddRestaurant(); });
+    el.newRestTag.addEventListener('keydown', (e) => { if (e.key === 'Enter') handleAddRestaurant(); });
 
-    // Select all districts
     el.selectAllDistrictsBtn.addEventListener('click', () => {
       districtsData.forEach(d => d.enabled = true);
       saveData();
@@ -1836,9 +2191,8 @@
       sfxClick();
     });
 
-    // Reset default data
     el.resetDefaultBtn.addEventListener('click', () => {
-      if (!confirm('確定還原預設嘅香港地區同餐廳名單？你自訂嘅項目將會被覆蓋。')) return;
+      if (!confirm('確定還原內置預設名單？（如果仍連接住 Google Sheets，下次重新整理會再載入 Sheets 內容）')) return;
       districtsData = JSON.parse(JSON.stringify(DEFAULT_DATA));
       editingDistrictId = districtsData[0].id;
       selectedDistrictId = null;
@@ -1847,8 +2201,42 @@
       sfxClick();
     });
 
+    // Google Sheets Tab Actions
+    el.saveSyncSheetBtn.addEventListener('click', () => {
+      const url = el.sheetUrlInput.value.trim();
+      if (!url) {
+        alert('請先貼上 Google Sheets 發布嘅 CSV 網址！');
+        return;
+      }
+      sfxClick();
+      saveSheetUrl(url);
+      syncFromGoogleSheets(true);
+    });
+
+    el.downloadCsvTemplateBtn.addEventListener('click', () => {
+      sfxClick();
+      downloadCurrentAsCsv();
+    });
+
+    el.clearSheetUrlBtn.addEventListener('click', () => {
+      if ((DEFAULT_SHEET_CSV_URL || '').trim()) {
+        alert('目前網址係寫死喺 index.html 嘅 DEFAULT_SHEET_CSV_URL 入面，如果想徹底中斷連線，請喺 GitHub 清空該行設定。');
+        return;
+      }
+      sfxClick();
+      saveSheetUrl('');
+      el.sheetUrlInput.value = '';
+      el.quickSyncBtn.style.display = 'none';
+      updateSyncBadge('本機模式', '');
+      el.sheetsStatusBox.textContent = '已中斷 Google Sheets 連線，回復為純本機模式。';
+    });
+
     // Init
+    el.sheetUrlInput.value = activeSheetUrl;
     refreshAllUI();
+    if (activeSheetUrl) {
+      syncFromGoogleSheets(false);
+    }
   </script>
 </body>
 </html>
