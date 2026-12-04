@@ -1,0 +1,15 @@
+{
+  "name": "香港午餐抽籤機 | LUNCH GACHA",
+  "short_name": "LUNCH GACHA",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#161626",
+  "theme_color": "#241b47",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
