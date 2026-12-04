@@ -552,8 +552,8 @@
       box-shadow: 0 0 0 4px #0b0b14;
       padding: 14px 16px;
       display: none;
-      align-items: center;
-      gap: 14px;
+      flex-direction: column;
+      gap: 12px;
       animation: popIn 0.2s steps(3);
     }
 
@@ -607,6 +607,130 @@
       line-height: 1.5;
     }
 
+    /* Utility Row inside Filter Deck (Anti-Repeat + Today Excluded) */
+    .filter-utility-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 2px dashed #303055;
+      font-size: 13px;
+    }
+
+    .utility-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #d6e9ff;
+      cursor: pointer;
+    }
+
+    .utility-note {
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    .excluded-bar {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      background: #231424;
+      border: 2px solid #752337;
+      font-size: 12px;
+    }
+
+    .excluded-bar.show {
+      display: flex;
+    }
+
+    .excluded-label {
+      color: var(--accent-pink);
+      font-weight: bold;
+    }
+
+    .excluded-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #381b2c;
+      border: 2px solid #0b0b14;
+      color: #ffd6de;
+      padding: 2px 7px;
+      font-family: var(--pixel-font);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .excluded-chip:hover {
+      background: #4e233c;
+    }
+
+    .excluded-restore-all {
+      margin-left: auto;
+      background: #37375e;
+      color: #fff;
+      border: 2px solid #0b0b14;
+      font-family: var(--pixel-font);
+      font-size: 12px;
+      padding: 2px 8px;
+      cursor: pointer;
+    }
+
+    .excluded-restore-all:hover {
+      filter: brightness(1.15);
+    }
+
+    /* RPG Action Bar */
+    .rpg-top-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .rpg-actions {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+      padding-top: 10px;
+      border-top: 2px dashed #2b3f5c;
+    }
+
+    .rpg-actions .px-btn {
+      width: 100%;
+      padding: 9px 8px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .history-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .tiny-map-link {
+      background: #1a2d42;
+      color: var(--accent-cyan);
+      border: 2px solid #2e4b6b;
+      padding: 2px 7px;
+      font-size: 12px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .tiny-map-link:hover {
+      filter: brightness(1.2);
+    }
+
     /* Mobile Responsive Layout Fixes */
     @media (max-width: 640px) {
       .machine, .panel-box {
@@ -620,11 +744,12 @@
       }
 
       .rpg-dialogue.show {
-        display: grid;
-        grid-template-columns: 44px 1fr;
-        align-items: start;
-        gap: 12px;
-        padding: 14px;
+        padding: 12px;
+      }
+
+      .rpg-top-row {
+        align-items: flex-start;
+        gap: 10px;
       }
 
       .rpg-avatar {
@@ -634,14 +759,17 @@
       }
 
       .rpg-headline {
-        font-size: 17px;
+        font-size: 16px;
       }
 
-      #rerollRestBtn {
-        grid-column: 1 / -1;
-        width: 100%;
-        padding: 10px 14px;
-        font-size: 15px;
+      .rpg-actions {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .rpg-actions .px-btn {
+        font-size: 13px;
+        padding: 9px 6px;
       }
     }
 
@@ -1042,7 +1170,7 @@
         </svg>
         <div>
           <h1 class="title-main">香港午餐抽籤機</h1>
-          <div class="title-sub">HK LUNCH GACHA // 8-BIT SMART FILTER</div>
+          <div class="title-sub">HK LUNCH GACHA // 8-BIT EDITION v2.2</div>
         </div>
       </div>
 
@@ -1085,6 +1213,14 @@
           </select>
           <button id="resetFilterBtn" class="px-btn px-btn-sm btn-dark" type="button" disabled>↺ 重設</button>
         </div>
+        <div class="filter-utility-row">
+          <label class="utility-toggle">
+            <input type="checkbox" id="avoidRepeatToggle" checked />
+            <span>🛡️ 防重複（自動避開最近 3 次抽中）</span>
+          </label>
+          <span class="utility-note" id="repeatStatusNote"></span>
+        </div>
+        <div id="excludedBar" class="excluded-bar"></div>
       </section>
 
       <!-- Two Stage Slots -->
@@ -1142,13 +1278,20 @@
 
       <!-- RPG Verdict Dialogue -->
       <div id="rpgDialogue" class="rpg-dialogue">
-        <div class="rpg-avatar" id="rpgIcon">🍱</div>
-        <div class="rpg-text-wrap">
-          <div class="rpg-headline" id="rpgHeadline">決定咗喇！</div>
-          <div class="rpg-dishes" id="rpgDishes"></div>
-          <div class="rpg-subtext" id="rpgSubtext"></div>
+        <div class="rpg-top-row">
+          <div class="rpg-avatar" id="rpgIcon">🍱</div>
+          <div class="rpg-text-wrap">
+            <div class="rpg-headline" id="rpgHeadline">決定咗喇！</div>
+            <div class="rpg-dishes" id="rpgDishes"></div>
+            <div class="rpg-subtext" id="rpgSubtext"></div>
+          </div>
         </div>
-        <button id="rerollRestBtn" class="px-btn px-btn-sm btn-green" type="button">🔄 換呢區另一間</button>
+        <div class="rpg-actions">
+          <a id="mapsLinkBtn" class="px-btn px-btn-sm btn-cyan" href="#" target="_blank" rel="noopener noreferrer">📍 Maps 睇路</a>
+          <button id="copyInviteBtn" class="px-btn px-btn-sm btn-yellow" type="button">📋 複製約飯</button>
+          <button id="excludeAndRerollBtn" class="px-btn px-btn-sm btn-red" type="button">🚫 唔想食・換一間</button>
+          <button id="rerollRestBtn" class="px-btn px-btn-sm btn-green" type="button">🔄 再抽呢區</button>
+        </div>
       </div>
     </main>
 
@@ -1277,7 +1420,7 @@
       </div>
     </section>
 
-    <div class="footer-note">PRESS START TO EAT • 支援 [菜式] 招牌菜自動拆解、預算篩選與反推地區 • 祝你今日食到好嘢！</div>
+    <div class="footer-note">PRESS START TO EAT • Maps 帶路 · 一鍵約飯 · 防重複及今日剔除 • 祝你今日食到好嘢！</div>
   </div>
 
   <script>
@@ -1292,6 +1435,8 @@
     const STORAGE_KEY_DATA = 'hk_lunch_gacha_data_v4';
     const STORAGE_KEY_HISTORY = 'hk_lunch_gacha_history_v1';
     const STORAGE_KEY_SHEET_URL = 'hk_lunch_gacha_sheet_url_v3';
+    const STORAGE_KEY_AVOID_REPEAT = 'hk_lunch_gacha_avoid_repeat_v6';
+    const STORAGE_KEY_EXCLUDED_TODAY = 'hk_lunch_gacha_excluded_today_v6';
 
     const DEFAULT_DATA = [
       {
@@ -1533,10 +1678,137 @@
     let districtsData = loadData();
     let historyData = loadHistory();
     let activeSheetUrl = loadSheetUrl();
+    let avoidRepeatEnabled = loadAvoidRepeat();
+    let excludedToday = loadExcludedToday();
     let soundEnabled = true;
     let isSpinning = false;
     let selectedDistrictId = null;
+    let lastDrawnResult = null;
+    let copyResetTimer = null;
     let editingDistrictId = districtsData[0]?.id || null;
+
+    function getTodayDateKey() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function makeRestKey(districtName, restName) {
+      return `${String(districtName || '').trim()}::${String(restName || '').trim()}`;
+    }
+
+    function loadAvoidRepeat() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_AVOID_REPEAT);
+        if (raw === null) return true; // default ON
+        return raw === 'true';
+      } catch (e) {
+        return true;
+      }
+    }
+
+    function saveAvoidRepeat() {
+      try {
+        localStorage.setItem(STORAGE_KEY_AVOID_REPEAT, avoidRepeatEnabled ? 'true' : 'false');
+      } catch (e) {}
+    }
+
+    function loadExcludedToday() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_EXCLUDED_TODAY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.date === getTodayDateKey() && Array.isArray(parsed.items)) {
+          return parsed.items;
+        }
+      } catch (e) {}
+      return [];
+    }
+
+    function saveExcludedToday() {
+      try {
+        localStorage.setItem(STORAGE_KEY_EXCLUDED_TODAY, JSON.stringify({
+          date: getTodayDateKey(),
+          items: excludedToday
+        }));
+      } catch (e) {}
+    }
+
+    function isExcludedToday(districtName, restName) {
+      const key = makeRestKey(districtName, restName);
+      return excludedToday.some(item => item.key === key);
+    }
+
+    function addExcludedToday(districtName, restName) {
+      const key = makeRestKey(districtName, restName);
+      if (!excludedToday.some(item => item.key === key)) {
+        excludedToday.push({ key, district: districtName, name: restName });
+        saveExcludedToday();
+      }
+    }
+
+    function removeExcludedToday(key) {
+      excludedToday = excludedToday.filter(item => item.key !== key);
+      saveExcludedToday();
+    }
+
+    function clearExcludedToday() {
+      excludedToday = [];
+      saveExcludedToday();
+    }
+
+    function getRecentHistoryKeys(limit = 3) {
+      return new Set(
+        historyData.slice(0, limit).map(h => makeRestKey(h.district, h.restaurant))
+      );
+    }
+
+    function buildGoogleMapsUrl(districtName, restName) {
+      const q = `香港 ${districtName || ''} ${restName || ''}`.trim();
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+    }
+
+    function buildInviteMessage(districtName, rest) {
+      const mapsUrl = buildGoogleMapsUrl(districtName, rest.name);
+      const lines = [
+        `🍱 今日 LUNCH 抽籤結果！`,
+        `📍 地區：${districtName}`,
+        `🍜 餐廳：${rest.name}${rest.cuisine ? `（${rest.cuisine}）` : ''}`
+      ];
+      if (rest.dishes) lines.push(`🍽️ 必試：${rest.dishes}`);
+      if (rest.price) lines.push(`💰 人均：${rest.price}`);
+      lines.push(`🗺️ 地圖：${mapsUrl}`);
+      lines.push(`有冇人一齊去？🙌`);
+      return lines.join('\n');
+    }
+
+    async function copyTextToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (e) {}
+      }
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) {
+        return false;
+      }
+    }
 
     function loadData() {
       try {
@@ -1943,6 +2215,9 @@
       globalCuisineSelect: document.getElementById('globalCuisineSelect'),
       globalBudgetSelect: document.getElementById('globalBudgetSelect'),
       resetFilterBtn: document.getElementById('resetFilterBtn'),
+      avoidRepeatToggle: document.getElementById('avoidRepeatToggle'),
+      repeatStatusNote: document.getElementById('repeatStatusNote'),
+      excludedBar: document.getElementById('excludedBar'),
       districtCard: document.getElementById('districtCard'),
       restaurantCard: document.getElementById('restaurantCard'),
       districtValue: document.getElementById('districtValue'),
@@ -1960,6 +2235,9 @@
       rpgHeadline: document.getElementById('rpgHeadline'),
       rpgDishes: document.getElementById('rpgDishes'),
       rpgSubtext: document.getElementById('rpgSubtext'),
+      mapsLinkBtn: document.getElementById('mapsLinkBtn'),
+      copyInviteBtn: document.getElementById('copyInviteBtn'),
+      excludeAndRerollBtn: document.getElementById('excludeAndRerollBtn'),
       rerollRestBtn: document.getElementById('rerollRestBtn'),
       historyList: document.getElementById('historyList'),
       clearHistoryBtn: document.getElementById('clearHistoryBtn'),
@@ -2002,17 +2280,75 @@
       return districtsData.find(d => d.id === id) || null;
     }
 
-    function getMatchingRestaurantsInDistrict(district, overrideCuisine, overrideBudget) {
+    function getMatchingRestaurantsInDistrict(district, overrideCuisine, overrideBudget, ignoreExcluded = false) {
       if (!district) return [];
       const active = getActiveFilterKeys();
       const cKey = overrideCuisine !== undefined ? overrideCuisine : active.cuisine;
       const bKey = overrideBudget !== undefined ? overrideBudget : active.budget;
-      return district.restaurants.filter(r => matchesActiveFilters(r, cKey, bKey));
+      return district.restaurants.filter(r => {
+        if (!ignoreExcluded && isExcludedToday(district.name, r.name)) return false;
+        return matchesActiveFilters(r, cKey, bKey);
+      });
     }
 
-    // Only enabled districts that have >= 1 restaurant matching active global filters
+    // Applies soft "avoid recent 3" filter on top of matching restaurants (graceful fallback if all were recent)
+    function getDrawCandidatesInDistrict(district) {
+      const base = getMatchingRestaurantsInDistrict(district);
+      if (!avoidRepeatEnabled || base.length <= 1) {
+        return { items: base, avoidedCount: 0, fellBack: false };
+      }
+      const recentKeys = getRecentHistoryKeys(3);
+      const nonRecent = base.filter(r => !recentKeys.has(makeRestKey(district.name, r.name)));
+      if (nonRecent.length > 0) {
+        return { items: nonRecent, avoidedCount: base.length - nonRecent.length, fellBack: false };
+      }
+      return { items: base, avoidedCount: 0, fellBack: true };
+    }
+
+    // Only enabled districts that have >= 1 restaurant matching active global filters (and not excluded today)
     function getEligibleDistricts() {
       return districtsData.filter(d => d.enabled && getMatchingRestaurantsInDistrict(d).length > 0);
+    }
+
+    function renderExcludedBar() {
+      el.excludedBar.innerHTML = '';
+      if (excludedToday.length === 0) {
+        el.excludedBar.classList.remove('show');
+        return;
+      }
+      el.excludedBar.classList.add('show');
+
+      const label = document.createElement('span');
+      label.className = 'excluded-label';
+      label.textContent = `🚫 今日已剔除 (${excludedToday.length})：`;
+      el.excludedBar.appendChild(label);
+
+      excludedToday.forEach(item => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'excluded-chip';
+        chip.title = `點擊還原【${item.district}】${item.name}`;
+        chip.textContent = `${item.name} ✕`;
+        chip.addEventListener('click', () => {
+          sfxClick();
+          removeExcludedToday(item.key);
+          refreshAllUI();
+          el.machineStatus.textContent = `RESTORED — 已還原「${item.name}」入今日抽籤池！`;
+        });
+        el.excludedBar.appendChild(chip);
+      });
+
+      const restoreAll = document.createElement('button');
+      restoreAll.type = 'button';
+      restoreAll.className = 'excluded-restore-all';
+      restoreAll.textContent = '↺ 全部還原';
+      restoreAll.addEventListener('click', () => {
+        sfxClick();
+        clearExcludedToday();
+        refreshAllUI();
+        el.machineStatus.textContent = 'RESTORED — 已清空今日剔除名單！';
+      });
+      el.excludedBar.appendChild(restoreAll);
     }
 
     function populateGlobalCuisineDropdown() {
@@ -2085,6 +2421,16 @@
       }
 
       el.poolStatsWrap.classList.toggle('zero-match', matchingTotal === 0);
+
+      const recentCnt = Math.min(historyData.length, 3);
+      if (avoidRepeatEnabled && recentCnt > 0) {
+        el.repeatStatusNote.textContent = `目前自動避開最近 ${recentCnt} 間`;
+      } else if (avoidRepeatEnabled) {
+        el.repeatStatusNote.textContent = '開咗防重複（尚無近期紀錄）';
+      } else {
+        el.repeatStatusNote.textContent = '防重複已關閉';
+      }
+      renderExcludedBar();
     }
 
     function populateManualDistrictDropdown() {
@@ -2128,9 +2474,13 @@
         el.districtMeta.innerHTML = `<span class="meta-pill">收錄 ${dist.restaurants.length} 間餐廳</span>`;
       }
 
+      const drawInfo = getDrawCandidatesInDistrict(dist);
       if (candidates.length === 0) {
         el.candidateBanner.className = 'candidate-banner empty-warn';
-        el.candidateBanner.innerHTML = `<span>⚠️【${escapeHtml(dist.name)}】冇餐廳符合現時條件，請重設或改抽其他區</span>`;
+        el.candidateBanner.innerHTML = `<span>⚠️【${escapeHtml(dist.name)}】冇可抽餐廳（可能已篩走或今日已剔除）</span>`;
+      } else if (drawInfo.avoidedCount > 0) {
+        el.candidateBanner.className = 'candidate-banner';
+        el.candidateBanner.innerHTML = `<span>【${escapeHtml(dist.name)}】可抽：<strong>${drawInfo.items.length}</strong> 間（🛡️ 已避開近期 ${drawInfo.avoidedCount} 間）</span>`;
       } else {
         el.candidateBanner.className = 'candidate-banner';
         el.candidateBanner.innerHTML = `<span>【${escapeHtml(dist.name)}】候選餐廳：<strong>${candidates.length}</strong> 間</span>`;
@@ -2144,11 +2494,14 @@
       el.globalCuisineSelect.disabled = disabled;
       el.globalBudgetSelect.disabled = disabled;
       el.resetFilterBtn.disabled = disabled || !hasActiveFilter();
+      el.avoidRepeatToggle.disabled = disabled;
 
       const dist = getDistrictById(selectedDistrictId);
       const candidates = dist ? getMatchingRestaurantsInDistrict(dist) : [];
       el.drawRestaurantBtn.disabled = disabled || !dist || candidates.length === 0;
       el.rerollRestBtn.disabled = disabled || !dist || candidates.length === 0;
+      el.excludeAndRerollBtn.disabled = disabled || !lastDrawnResult;
+      el.copyInviteBtn.disabled = disabled || !lastDrawnResult;
     }
 
     // =========================================================
@@ -2194,12 +2547,18 @@
 
     function runDrawDistrict(autoChainRestaurant = false) {
       if (isSpinning) return;
-      const pool = getEligibleDistricts();
-      if (pool.length === 0) {
-        alert(hasActiveFilter()
-          ? '喺目前嘅菜式／預算篩選下，冇任何符合條件嘅地區同餐廳！請放寬條件或撳「↺ 重設」。'
+      const allEligible = getEligibleDistricts();
+      if (allEligible.length === 0) {
+        alert(hasActiveFilter() || excludedToday.length > 0
+          ? '喺目前嘅篩選或今日剔除名單下，冇任何可抽地區！請放寬條件、撳「↺ 重設」或還原今日已剔除嘅餐廳。'
           : '抽籤池冇任何已剔選而且有餐廳嘅地區！請去「名單檢視 & 編輯」剔選或同步 Google Sheets。');
         return;
+      }
+
+      let pool = allEligible;
+      if (avoidRepeatEnabled) {
+        const freshDistricts = allEligible.filter(d => !getDrawCandidatesInDistrict(d).fellBack);
+        if (freshDistricts.length > 0) pool = freshDistricts;
       }
 
       el.rpgDialogue.classList.remove('show');
@@ -2244,15 +2603,18 @@
         alert('請先抽一個地區，或者手動鎖定地區！');
         return;
       }
-      const candidates = getMatchingRestaurantsInDistrict(district);
+      const drawInfo = getDrawCandidatesInDistrict(district);
+      const candidates = drawInfo.items;
       if (candidates.length === 0) {
-        alert(`【${district.name}】喺目前菜式／預算篩選下冇符合嘅餐廳，請放寬條件或改抽其他地區。`);
+        alert(`【${district.name}】目前冇可抽餐廳（可能已篩走或今日全部剔除），請放寬條件、還原剔除名單或改抽其他地區。`);
         setControlsDisabled(false);
         return;
       }
 
       el.rpgDialogue.classList.remove('show');
-      el.machineStatus.textContent = `SPINNING — 正在【${district.name}】搜尋午餐...`;
+      el.machineStatus.textContent = drawInfo.avoidedCount > 0
+        ? `SPINNING — 正在【${district.name}】避開近期紀錄抽午餐...`
+        : `SPINNING — 正在【${district.name}】搜尋午餐...`;
 
       spinSlot({
         items: candidates,
@@ -2263,17 +2625,24 @@
         durationMs: 1400,
         onFinish: (rawChosen) => {
           const chosen = parseRestaurantFields(rawChosen);
+          lastDrawnResult = {
+            districtId: district.id,
+            districtName: district.name,
+            rest: chosen
+          };
           el.restaurantMeta.innerHTML = `
             <span class="meta-pill">${escapeHtml(chosen.cuisine)}</span>
             <span class="meta-pill price">${escapeHtml(chosen.price)}</span>
           `;
           el.restaurantDishes.textContent = chosen.dishes ? `🍽️ 招牌：${chosen.dishes}` : '';
           el.machineStatus.textContent = `DONE — 今日去【${district.name}】食「${chosen.name}」！`;
+          addHistoryEntry(district, chosen);
+          updateFilterUIAndStats();
+          updateSelectedDistrictAndCandidateUI();
+          showRpgVerdict(district, chosen);
           setControlsDisabled(false);
           sfxVictory();
           launchPixelConfetti();
-          showRpgVerdict(district, chosen);
-          addHistoryEntry(district, chosen);
         }
       });
     }
@@ -2284,6 +2653,20 @@
       el.rpgHeadline.textContent = `今日 LUNCH：【${district.name}】${rest.name}`;
       el.rpgDishes.textContent = rest.dishes ? `🍽️ 必試招牌：${rest.dishes}` : '';
       el.rpgSubtext.textContent = `${q.msg}（${rest.cuisine} · 人均 ${rest.price}）`;
+      el.mapsLinkBtn.href = buildGoogleMapsUrl(district.name, rest.name);
+
+      if (copyResetTimer) {
+        clearTimeout(copyResetTimer);
+        copyResetTimer = null;
+      }
+      el.copyInviteBtn.textContent = '📋 複製約飯';
+
+      const remainingOthers = getMatchingRestaurantsInDistrict(district)
+        .filter(r => r.name !== rest.name);
+      el.excludeAndRerollBtn.textContent = remainingOthers.length > 0
+        ? '🚫 唔想食・換一間'
+        : '🚫 今日唔想食';
+
       el.rpgDialogue.classList.add('show');
     }
 
@@ -2331,7 +2714,10 @@
             ${parsed.price ? `<span class="meta-pill price">${escapeHtml(parsed.price)}</span>` : ''}
             ${parsed.dishes ? `<div class="history-dish">🍽️ 招牌：${escapeHtml(parsed.dishes)}</div>` : ''}
           </div>
-          <span class="history-time">${escapeHtml(item.time)}</span>
+          <div class="history-right">
+            <a class="tiny-map-link" href="${buildGoogleMapsUrl(item.district, parsed.name)}" target="_blank" rel="noopener noreferrer" title="喺 Google Maps 打開">📍 地圖</a>
+            <span class="history-time">${escapeHtml(item.time)}</span>
+          </div>
         `;
         el.historyList.appendChild(li);
       });
@@ -2496,6 +2882,61 @@
     el.drawDistrictBtn.addEventListener('click', () => { sfxClick(); runDrawDistrict(false); });
     el.drawRestaurantBtn.addEventListener('click', () => { sfxClick(); runDrawRestaurant(); });
     el.comboDrawBtn.addEventListener('click', () => { sfxClick(); runDrawDistrict(true); });
+    el.avoidRepeatToggle.addEventListener('change', () => {
+      avoidRepeatEnabled = el.avoidRepeatToggle.checked;
+      saveAvoidRepeat();
+      sfxClick();
+      updateFilterUIAndStats();
+      updateSelectedDistrictAndCandidateUI();
+    });
+
+    el.mapsLinkBtn.addEventListener('click', () => {
+      sfxClick();
+    });
+
+    el.copyInviteBtn.addEventListener('click', async () => {
+      if (!lastDrawnResult) return;
+      const msg = buildInviteMessage(lastDrawnResult.districtName, lastDrawnResult.rest);
+      const ok = await copyTextToClipboard(msg);
+      if (ok) {
+        sfxDistrictLock();
+        el.copyInviteBtn.textContent = '✅ 已複製！';
+        el.machineStatus.textContent = 'COPIED — 約飯訊息已複製，可直接貼落 WhatsApp！';
+        if (copyResetTimer) clearTimeout(copyResetTimer);
+        copyResetTimer = setTimeout(() => {
+          el.copyInviteBtn.textContent = '📋 複製約飯';
+          copyResetTimer = null;
+        }, 2000);
+      } else {
+        alert('無法自動複製，請手動複製以下訊息：\n\n' + msg);
+      }
+    });
+
+    el.excludeAndRerollBtn.addEventListener('click', () => {
+      if (isSpinning || !lastDrawnResult) return;
+      sfxClick();
+      const { districtId, districtName, rest } = lastDrawnResult;
+      addExcludedToday(districtName, rest.name);
+      lastDrawnResult = null;
+      refreshAllUI();
+
+      const dist = getDistrictById(districtId);
+      const remaining = dist ? getMatchingRestaurantsInDistrict(dist) : [];
+      if (remaining.length > 0) {
+        selectedDistrictId = districtId;
+        runDrawRestaurant();
+      } else {
+        el.rpgDialogue.classList.remove('show');
+        el.restaurantCard.classList.remove('winner-glow');
+        el.restaurantValue.textContent = '本區已剔清';
+        el.restaurantValue.className = 'slot-value placeholder';
+        el.restaurantMeta.innerHTML = '<span class="meta-pill">可轉其他區或還原剔除</span>';
+        el.restaurantDishes.textContent = '';
+        el.machineStatus.textContent = `EXCLUDED — 已剔走「${rest.name}」，【${districtName}】今日冇其他候選，試下撳一鍵連抽！`;
+        setControlsDisabled(false);
+      }
+    });
+
     el.rerollRestBtn.addEventListener('click', () => { sfxClick(); runDrawRestaurant(); });
 
     el.manualDistrictSelect.addEventListener('change', (e) => {
@@ -2566,6 +3007,8 @@
         historyData = [];
         saveHistory();
         renderHistory();
+        updateFilterUIAndStats();
+        updateSelectedDistrictAndCandidateUI();
         sfxClick();
       }
     });
@@ -2684,6 +3127,7 @@
     });
 
     // Init
+    el.avoidRepeatToggle.checked = avoidRepeatEnabled;
     el.sheetUrlInput.value = activeSheetUrl;
     refreshAllUI();
     if (activeSheetUrl) {
