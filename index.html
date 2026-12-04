@@ -8,6 +8,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="LUNCH GACHA">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" type="image/png" href="icon.png?v=1">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#241b47">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -200,7 +203,7 @@
       background: #1a1a30;
       border: 3px solid #0b0b14;
       padding: 8px 12px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       font-size: 14px;
     }
 
@@ -239,6 +242,10 @@
       color: var(--accent-yellow);
     }
 
+    .pool-stats.zero-match strong {
+      color: var(--accent-red);
+    }
+
     .sync-pill {
       font-size: 12px;
       padding: 2px 8px;
@@ -257,6 +264,55 @@
       border-color: #8f2430;
       background: #2e1217;
       color: var(--accent-pink);
+    }
+
+    /* Global Pre-Filter Deck (Cuisine + Budget -> Reverse Filters Districts) */
+    .filter-deck {
+      background: #1b1b34;
+      border: 3px solid #0b0b14;
+      padding: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .filter-deck.has-active-filter {
+      border-color: var(--accent-cyan);
+      box-shadow: inset 0 0 0 2px rgba(37, 204, 247, 0.25);
+    }
+
+    .filter-deck-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .filter-deck-title {
+      color: var(--accent-cyan);
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+
+    .filter-deck-hint {
+      color: var(--text-dim);
+      font-size: 12px;
+    }
+
+    .filter-controls-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    @media (max-width: 640px) {
+      .filter-controls-row {
+        grid-template-columns: 1fr;
+      }
     }
 
     /* Two-Stage Slots Grid */
@@ -326,7 +382,7 @@
       box-shadow:
         inset 0 0 0 3px #233347,
         inset 0 6px 18px rgba(0,0,0,0.7);
-      min-height: 126px;
+      min-height: 138px;
       padding: 14px 12px;
       display: flex;
       flex-direction: column;
@@ -352,7 +408,7 @@
     }
 
     .slot-value {
-      font-size: clamp(22px, 3.2vw, 30px);
+      font-size: clamp(20px, 3vw, 28px);
       font-weight: bold;
       color: var(--accent-yellow);
       text-shadow: 2px 2px 0px #000;
@@ -382,13 +438,28 @@
       margin-top: 8px;
       font-size: 13px;
       color: var(--accent-cyan);
-      min-height: 20px;
+      min-height: 22px;
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
       justify-content: center;
       position: relative;
       z-index: 1;
+    }
+
+    .slot-dishes {
+      margin-top: 7px;
+      font-size: 13px;
+      color: #ffdf8e;
+      line-height: 1.4;
+      position: relative;
+      z-index: 1;
+      max-width: 100%;
+      word-break: break-word;
+    }
+
+    .slot-dishes:empty {
+      display: none;
     }
 
     .meta-pill {
@@ -405,11 +476,40 @@
       background: #2b240c;
     }
 
-    /* Manual District Picker */
+    .meta-pill.dish {
+      color: #ffd8a8;
+      border-color: #6b4322;
+      background: #2b1a0c;
+    }
+
+    /* Slot Secondary Bar */
     .quick-select-row {
       display: flex;
       gap: 8px;
       align-items: center;
+    }
+
+    .candidate-banner {
+      width: 100%;
+      background: #121224;
+      border: 3px solid #0b0b14;
+      padding: 7px 10px;
+      font-size: 13px;
+      color: var(--text-dim);
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .candidate-banner strong {
+      color: var(--accent-orange);
+    }
+
+    .candidate-banner.empty-warn {
+      color: var(--accent-pink);
+      border-color: #6b1d2b;
     }
 
     .px-select, .px-input {
@@ -488,6 +588,17 @@
       color: var(--accent-yellow);
       margin-bottom: 4px;
       line-height: 1.35;
+    }
+
+    .rpg-dishes {
+      font-size: 14px;
+      color: var(--accent-cyan);
+      margin-bottom: 4px;
+      line-height: 1.45;
+    }
+
+    .rpg-dishes:empty {
+      display: none;
     }
 
     .rpg-subtext {
@@ -629,6 +740,13 @@
       font-size: 16px;
     }
 
+    .history-dish {
+      width: 100%;
+      font-size: 12px;
+      color: #c5d1e6;
+      margin-top: 2px;
+    }
+
     .history-time {
       color: var(--text-dim);
       font-size: 12px;
@@ -645,7 +763,7 @@
     /* Manager Section */
     .manager-grid {
       display: grid;
-      grid-template-columns: 240px 1fr;
+      grid-template-columns: 230px 1fr;
       gap: 16px;
     }
 
@@ -668,7 +786,7 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      max-height: 320px;
+      max-height: 340px;
       overflow-y: auto;
     }
 
@@ -730,13 +848,16 @@
 
     .add-form {
       display: grid;
-      grid-template-columns: 1fr 110px 85px auto;
+      grid-template-columns: 1.2fr 0.9fr 1fr 0.9fr auto;
       gap: 6px;
     }
 
-    @media (max-width: 560px) {
+    @media (max-width: 680px) {
       .add-form {
         grid-template-columns: 1fr 1fr;
+      }
+      .add-form #addRestBtn {
+        grid-column: 1 / -1;
       }
     }
 
@@ -744,7 +865,7 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      max-height: 270px;
+      max-height: 290px;
       overflow-y: auto;
     }
 
@@ -760,9 +881,21 @@
 
     .rest-info {
       display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .rest-info-top {
+      display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
+    }
+
+    .rest-info-dishes {
+      font-size: 12px;
+      color: #c5d1e6;
     }
 
     .tiny-del {
@@ -773,6 +906,7 @@
       font-size: 12px;
       padding: 3px 8px;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .tiny-del:hover {
@@ -908,7 +1042,7 @@
         </svg>
         <div>
           <h1 class="title-main">香港午餐抽籤機</h1>
-          <div class="title-sub">HK LUNCH GACHA // 8-BIT CLOUD SYNC</div>
+          <div class="title-sub">HK LUNCH GACHA // 8-BIT SMART FILTER</div>
         </div>
       </div>
 
@@ -926,11 +1060,32 @@
           <span class="blink-dot"></span>
           <span id="machineStatus">READY — 準備抽今日 LUNCH！</span>
         </div>
-        <div class="pool-stats">
+        <div class="pool-stats" id="poolStatsWrap">
           <span id="poolStats">載入中...</span>
           <span id="syncPill" class="sync-pill">本機模式</span>
         </div>
       </div>
+
+      <!-- NEW: Global Smart Filter Deck (Cuisine + Budget -> Reverse Filters Districts) -->
+      <section class="filter-deck" id="filterDeck">
+        <div class="filter-deck-header">
+          <span class="filter-deck-title">🎯 條件篩選（先揀菜式／預算，自動反推符合地區）</span>
+          <span class="filter-deck-hint" id="filterSummaryHint">目前不限條件</span>
+        </div>
+        <div class="filter-controls-row">
+          <select id="globalCuisineSelect" class="px-select" title="篩選菜式">
+            <option value="ALL">🍴 全部菜式（不限）</option>
+          </select>
+          <select id="globalBudgetSelect" class="px-select" title="篩選人均預算">
+            <option value="ALL">💰 全部預算（不限）</option>
+            <option value="UNDER_100">💵 平食（約 $100 以下）</option>
+            <option value="UNDER_150">🍜 抵食（約 $150 以下）</option>
+            <option value="MID_100_200">🍽️ 中價（約 $100–$200）</option>
+            <option value="OVER_200">🥂 豪食（約 $200 以上）</option>
+          </select>
+          <button id="resetFilterBtn" class="px-btn px-btn-sm btn-dark" type="button" disabled>↺ 重設</button>
+        </div>
+      </section>
 
       <!-- Two Stage Slots -->
       <div class="slots-grid">
@@ -965,12 +1120,13 @@
           <div class="crt-screen">
             <div id="restaurantValue" class="slot-value placeholder">等待地區...</div>
             <div id="restaurantMeta" class="slot-meta"></div>
+            <div id="restaurantDishes" class="slot-dishes"></div>
           </div>
 
           <div class="quick-select-row">
-            <select id="categoryFilterSelect" class="px-select" title="篩選菜式">
-              <option value="ALL">全部菜式（不限）</option>
-            </select>
+            <div id="candidateBanner" class="candidate-banner">
+              <span>請先抽或鎖定地區</span>
+            </div>
           </div>
 
           <button id="drawRestaurantBtn" class="px-btn btn-orange" type="button" disabled>🎰 喺呢區抽餐廳</button>
@@ -989,6 +1145,7 @@
         <div class="rpg-avatar" id="rpgIcon">🍱</div>
         <div class="rpg-text-wrap">
           <div class="rpg-headline" id="rpgHeadline">決定咗喇！</div>
+          <div class="rpg-dishes" id="rpgDishes"></div>
           <div class="rpg-subtext" id="rpgSubtext"></div>
         </div>
         <button id="rerollRestBtn" class="px-btn px-btn-sm btn-green" type="button">🔄 換呢區另一間</button>
@@ -1018,7 +1175,7 @@
           <div class="district-sidebar">
             <strong>地區清單（剔選 = 納入抽籤）</strong>
             <div class="inline-add">
-              <input id="newDistrictInput" class="px-input" type="text" placeholder="新地區名 (如: 上環)" maxlength="20" />
+              <input id="newDistrictInput" class="px-input" type="text" placeholder="新地區名 (如: 大埔)" maxlength="20" />
               <button id="addDistrictBtn" class="px-btn px-btn-sm btn-green" type="button">＋</button>
             </div>
             <div id="districtList" class="district-list"></div>
@@ -1031,13 +1188,17 @@
             </div>
 
             <div class="add-form">
-              <input id="newRestName" class="px-input" type="text" placeholder="餐廳名稱" maxlength="30" />
-              <input id="newRestTag" class="px-input" type="text" placeholder="菜式 (如: 茶記)" maxlength="12" />
-              <select id="newRestPrice" class="px-select">
-                <option value="$">$</option>
-                <option value="$$" selected>$$</option>
-                <option value="$$$">$$$</option>
-              </select>
+              <input id="newRestName" class="px-input" type="text" placeholder="餐廳名稱" maxlength="40" />
+              <input id="newRestTag" class="px-input" type="text" placeholder="菜式 (如: 泰國菜)" maxlength="16" />
+              <input id="newRestDishes" class="px-input" type="text" placeholder="招牌菜 (選填)" maxlength="40" />
+              <input id="newRestPrice" class="px-input" type="text" list="priceSuggestions" placeholder="價位 (如 $100-180)" value="$100-180" maxlength="16" />
+              <datalist id="priceSuggestions">
+                <option value="$50-80"></option>
+                <option value="$70-120"></option>
+                <option value="$100-180"></option>
+                <option value="$150-250"></option>
+                <option value="$250-450"></option>
+              </datalist>
               <button id="addRestBtn" class="px-btn px-btn-sm btn-yellow" type="button">新增</button>
             </div>
 
@@ -1068,17 +1229,17 @@
               <button id="clearSheetUrlBtn" class="px-btn px-btn-sm btn-dark" type="button">中斷連線（用回本機名單）</button>
             </div>
             <div id="sheetsStatusBox" class="sheets-status-box">
-              尚未設定 Google Sheets 網址。你可以下載現有名單 CSV 範本直接匯入 Google Sheets，發佈成 CSV 後將網址貼喺上面（或寫死喺程式碼頂部 <code>DEFAULT_SHEET_CSV_URL</code>，等所有人一開網址就自動同步）。
+              尚未設定 Google Sheets 網址。程式會自動拆解 <code>[菜式] 招牌菜</code> 同埋解析人均價位（例如 <code>$150-250</code> 或 <code>$$</code>），將 CSV 網址貼入上面或寫入程式碼頂部 <code>DEFAULT_SHEET_CSV_URL</code> 即可。
             </div>
           </div>
 
           <div class="sheets-card">
-            <strong>Google Sheets 欄位格式參考（第一行做標題）</strong>
+            <strong>Google Sheets 欄位格式（支援自動拆解 [菜式] 招牌菜）</strong>
             <table class="sheets-table-preview">
               <thead>
                 <tr>
                   <th>地區</th>
-                  <th>餐廳名稱</th>
+                  <th>餐廳</th>
                   <th>菜式</th>
                   <th>價位</th>
                   <th>啟用（選填）</th>
@@ -1086,37 +1247,37 @@
               </thead>
               <tbody>
                 <tr>
-                  <td>觀塘</td>
-                  <td>阿元來了</td>
-                  <td>台式</td>
-                  <td>$$</td>
-                  <td>TRUE</td>
-                </tr>
-                <tr>
-                  <td>觀塘</td>
-                  <td>駿業街燒味飯</td>
-                  <td>燒味</td>
-                  <td>$</td>
+                  <td>九龍城</td>
+                  <td>泰皇閣泰國菜館</td>
+                  <td>[泰國菜] 泰式海南雞、炸蟹餅</td>
+                  <td>$100-200</td>
                   <td>TRUE</td>
                 </tr>
                 <tr>
                   <td>旺角</td>
-                  <td>金華冰廳</td>
-                  <td>茶記</td>
-                  <td>$</td>
-                  <td>FALSE</td>
+                  <td>泰好記(THAI HO KEE)</td>
+                  <td>[泰國菜] 泰式炒金邊粉、椰青沙冰</td>
+                  <td>$80-150</td>
+                  <td>TRUE</td>
+                </tr>
+                <tr>
+                  <td>太子</td>
+                  <td>山東小城</td>
+                  <td>[山東菜] 牛肉洋蔥煎餃、炸豬扒擔擔麵</td>
+                  <td>$60-120</td>
+                  <td>TRUE</td>
                 </tr>
               </tbody>
             </table>
             <span style="font-size:12px; color:var(--text-dim);">
-              ※ 備註：如果「啟用」填 FALSE 或 0，該餐廳會暫時唔納入抽籤；留空就預設為啟用。Google Sheets 更改後一般需約 1 至 5 分鐘才會反映喺公開 CSV 上。
+              ※ 備註：C 欄寫 <code>[菜式] 招牌菜</code> 會自動拆出「菜式」做篩選標籤、後面「招牌菜」印喺中獎結果卡；就算冇加括號（例如直接寫 <code>茶記</code>）一樣完全相容。
             </span>
           </div>
         </div>
       </div>
     </section>
 
-    <div class="footer-note">PRESS START TO EAT • 支援 Google Sheets 雲端同步與離線緩存 • 祝你今日食到好嘢！</div>
+    <div class="footer-note">PRESS START TO EAT • 支援 [菜式] 招牌菜自動拆解、預算篩選與反推地區 • 祝你今日食到好嘢！</div>
   </div>
 
   <script>
@@ -1126,119 +1287,55 @@
     const DEFAULT_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSBtwZDHaNopMJ9L3aDWkw7HD1zP9ydVji23ikuvIt0L5tmbbkaGnryJ6BnbJFHX3z9Ozg_Qn_i3h45/pub?gid=0&single=true&output=csv';
 
     // =========================================================
-    // 1. Default HK Lunch Data & Storage Keys
+    // 1. Storage Keys & Curated HK Lunch Data
     // =========================================================
-    const STORAGE_KEY_DATA = 'hk_lunch_gacha_data_v3';
+    const STORAGE_KEY_DATA = 'hk_lunch_gacha_data_v4';
     const STORAGE_KEY_HISTORY = 'hk_lunch_gacha_history_v1';
     const STORAGE_KEY_SHEET_URL = 'hk_lunch_gacha_sheet_url_v3';
 
     const DEFAULT_DATA = [
       {
-        id: 'kwuntong',
-        name: '觀塘',
-        enabled: true,
-        restaurants: [
-          { name: '工廈樓上兩餸飯', tag: '兩餸飯', price: '$' },
-          { name: '友和日式拉麵', tag: '日本菜', price: '$$' },
-          { name: '駱駝漆大廈台式便當', tag: '台式', price: '$$' },
-          { name: '阿元來了', tag: '台式', price: '$$' },
-          { name: '車仔麵檔', tag: '粉麵', price: '$' },
-          { name: '工廈樓上西餐意粉', tag: '西餐', price: '$$' },
-          { name: '駿業街燒味飯', tag: '燒味', price: '$' },
-          { name: '觀塘廣場小食掃街', tag: '小食', price: '$' }
-        ]
-      },
-      {
-        id: 'kowloonbay',
-        name: '九龍灣',
-        enabled: true,
-        restaurants: [
-          { name: '德福譚仔三哥', tag: '米線', price: '$' },
-          { name: 'MegaBox 日式定食', tag: '日本菜', price: '$$' },
-          { name: '熟食中心大排檔', tag: '港式', price: '$' },
-          { name: '常悅道茶餐廳', tag: '茶記', price: '$' },
-          { name: '泰式海南雞飯', tag: '泰國菜', price: '$$' },
-          { name: '德福廣場意粉屋', tag: '西餐', price: '$$' }
-        ]
-      },
-      {
         id: 'mongkok',
         name: '旺角',
         enabled: true,
         restaurants: [
-          { name: '金華冰廳', tag: '茶記', price: '$' },
-          { name: '肥姐小食 + 撈麵', tag: '小食', price: '$' },
-          { name: '朗豪坊日式丼飯', tag: '日本菜', price: '$$' },
-          { name: '女人街越式生牛肉粉', tag: '越南菜', price: '$$' },
-          { name: '通菜街車仔麵', tag: '粉麵', price: '$' },
-          { name: '韓式石鍋拌飯', tag: '韓國菜', price: '$$' },
-          { name: '旺角燒鵝瀨粉', tag: '燒味', price: '$$' }
+          { name: 'No Money So Lonely', tag: '[Fusion西餐] 香煎鵝肝蝦頭油炒飯、煙三文魚番茄薄餅', price: '$150-250' },
+          { name: '泰好記(THAI HO KEE)', tag: '[泰國菜] 泰式炒金邊粉、椰青沙冰', price: '$80-150' },
+          { name: 'QUE (旺角新世紀廣場)', tag: '[日式洋食] 炙燒鰻魚壽司塔可、吞拿魚蓉丼', price: '$150-250' },
+          { name: '人人食飯公司', tag: '[港式大排檔] 啫啫唐生菜煲、脆皮燒雞', price: '$150-250' }
         ]
       },
       {
-        id: 'tst',
-        name: '尖沙咀',
+        id: 'princeedward',
+        name: '太子',
         enabled: true,
         restaurants: [
-          { name: '澳洲牛奶公司（佐敦邊界）', tag: '茶記', price: '$' },
-          { name: '厚福街拉麵店', tag: '日本菜', price: '$$' },
-          { name: '蘭芳園尖沙咀店', tag: '茶記', price: '$' },
-          { name: '海防道熟食市場瓦煲奶茶+牛腩麵', tag: '粉麵', price: '$' },
-          { name: '金巴利街韓式午市套餐', tag: '韓國菜', price: '$$' },
-          { name: '重慶大廈咖哩薄餅', tag: '印度菜', price: '$$' },
-          { name: 'K11 精品漢堡', tag: '西餐', price: '$$$' }
+          { name: '山東小城', tag: '[山東菜] 牛肉洋蔥煎餃、炸豬扒擔擔麵', price: '$60-120' },
+          { name: '野見拉麵', tag: '[日本拉麵] 鹽味拉麵、濃郁雞白湯拉麵', price: '$90-140' },
+          { name: 'OWENS', tag: '[西餐Cafe] 全日早餐、肉眼牛扒套餐', price: '$80-160' },
+          { name: '泰聚 Thai Gather Restaurant', tag: '[泰國菜] 黃咖喱雞配烤餅、三色芒果糯米飯', price: '$100-180' }
         ]
       },
       {
-        id: 'central',
-        name: '中環',
+        id: 'shamshuipo',
+        name: '深水埗',
         enabled: true,
         restaurants: [
-          { name: '一樂燒鵝', tag: '燒味', price: '$$' },
-          { name: '勝香園番茄通粉', tag: '大排檔', price: '$' },
-          { name: '九記牛腩', tag: '粉麵', price: '$$' },
-          { name: '沾仔記雲吞麵', tag: '粉麵', price: '$' },
-          { name: '蘇豪區手工意粉', tag: '西餐', price: '$$$' },
-          { name: '威靈頓街日式烏冬', tag: '日本菜', price: '$$' },
-          { name: '中環街市輕食沙律', tag: '輕食', price: '$$' }
+          { name: 'Poke Go', tag: '[夏威夷蓋飯] 808吞拿魚蓋飯、ONO三文魚蓋飯', price: '$100-150' },
+          { name: '劉森記麵家 (褔榮街)', tag: '[港式粉麵] 招牌雲吞麵、牛筋腩麵', price: '$50-80' },
+          { name: 'C2 Lab', tag: '[西餐] 香脆軟殼蟹、青醬意式薯糰', price: '$180-350' },
+          { name: '美味的泰國菜餐廳', tag: '[泰國菜] 泰式牛肉船麵、燒豬頸肉煎蛋飯', price: '$80-150' }
         ]
       },
       {
-        id: 'wanchai',
-        name: '灣仔',
+        id: 'cheungshawan',
+        name: '長沙灣',
         enabled: true,
         restaurants: [
-          { name: '再興燒臘飯店', tag: '燒味', price: '$' },
-          { name: '金鳳茶餐廳', tag: '茶記', price: '$' },
-          { name: '靠得住粥麵', tag: '粉麵', price: '$$' },
-          { name: '船街泰式船麵', tag: '泰國菜', price: '$$' },
-          { name: '利東街西式漢堡', tag: '西餐', price: '$$$' },
-          { name: '春園街兩餸飯', tag: '兩餸飯', price: '$' }
-        ]
-      },
-      {
-        id: 'cwb',
-        name: '銅鑼灣',
-        enabled: true,
-        restaurants: [
-          { name: '登龍街濃厚豚骨拉麵', tag: '日本菜', price: '$$' },
-          { name: '何洪記雲吞麵', tag: '粉麵', price: '$$' },
-          { name: '希慎廣場美食廣場', tag: '快餐', price: '$$' },
-          { name: '渣甸坊車仔麵', tag: '粉麵', price: '$' },
-          { name: '百德新街打卡 Cafe', tag: '西餐', price: '$$$' },
-          { name: '銅鑼灣台式牛肉麵', tag: '台式', price: '$$' }
-        ]
-      },
-      {
-        id: 'taikoo',
-        name: '太古 / 鰂魚涌',
-        enabled: true,
-        restaurants: [
-          { name: '海光街海南雞飯', tag: '星馬泰', price: '$$' },
-          { name: '太古坊樓下越式湯河', tag: '越南菜', price: '$$' },
-          { name: '糖廠街健康 Poke Bowl', tag: '輕食', price: '$$' },
-          { name: '鰂魚涌地道茶記碟頭飯', tag: '茶記', price: '$' },
-          { name: '太古城中心日式炸豬扒', tag: '日本菜', price: '$$' }
+          { name: '會長之家烤肉', tag: '[韓國菜] 韓式石鍋釜飯、炭烤白鱔', price: '$80-250' },
+          { name: 'Kyoku Ramen', tag: '[日本拉麵] 限量蠔湯拉麵、日式餃子', price: '$90-150' },
+          { name: 'COSY', tag: '[越南菜] 生牛肉湯河、脆炸越式春卷', price: '$60-110' },
+          { name: '文哥廚房', tag: '[港式大排檔] 鑊氣炒河粉、白鱔臘味煲仔飯', price: '$80-150' }
         ]
       },
       {
@@ -1246,11 +1343,54 @@
         name: '荔枝角',
         enabled: true,
         restaurants: [
-          { name: 'D2 Place 韓式烤肉定食', tag: '韓國菜', price: '$$' },
-          { name: '工廈樓上台式滷肉飯', tag: '台式', price: '$$' },
-          { name: '長沙灣廣場雲南米線', tag: '米線', price: '$' },
-          { name: '億利工業中心 Cafe', tag: '西餐', price: '$$' },
-          { name: '燒味雙拼飯', tag: '燒味', price: '$' }
+          { name: 'Pici (荔枝角)', tag: '[意大利菜] 手工卡邦尼意粉、提拉米蘇', price: '$150-220' },
+          { name: '金亞淶泰國餐廳', tag: '[泰國菜] 泰式海南雞油飯、冬蔭公蝦餅湯粉', price: '$60-120' },
+          { name: '鵜舞', tag: '[日本料理] 日式拉麵、午市壽司便當', price: '$120-250' },
+          { name: 'Chill Vietnam Cuisine & Bar', tag: '[越南菜] 火車頭牛肉湯河、芝士咖喱農夫包', price: '$120-200' }
+        ]
+      },
+      {
+        id: 'tst',
+        name: '尖沙咀',
+        enabled: true,
+        restaurants: [
+          { name: '明水然．樂 隱雅尖沙咀店', tag: '[日式鐵板燒] 無菜單鐵板燒、活龍蝦', price: '$700-1000' },
+          { name: 'Up a Notch Homemade Pasta & Pizza', tag: '[意大利菜] 手工鮮蝦意粉、手工薄餅', price: '$150-250' },
+          { name: 'ÔDELICE Tsim Sha Tsui', tag: '[法國菜] 法式鵝肝油封鴨漢堡、脆皮三文魚', price: '$180-280' },
+          { name: '泰斗 Thai Master', tag: '[泰國菜] 火焰燒蝦、泰式小炒', price: '$150-250' }
+        ]
+      },
+      {
+        id: 'kowlooncity',
+        name: '九龍城',
+        enabled: true,
+        restaurants: [
+          { name: '泫居酒屋', tag: '[日本居酒屋] 午市定食、日式串燒', price: '$150-300' },
+          { name: '泰皇閣泰國菜館', tag: '[泰國菜] 泰式海南雞、炸蟹餅', price: '$100-200' },
+          { name: '潮城', tag: '[潮州菜] 蠔仔肉碎粥、椒鹽九肚魚', price: '$150-250' },
+          { name: 'Ha Noi 越南菜（啟德體育園零售館）', tag: '[越南菜] 生牛肉湯河、脆炸越式春卷', price: '$120-220' }
+        ]
+      },
+      {
+        id: 'kwuntong',
+        name: '觀塘',
+        enabled: true,
+        restaurants: [
+          { name: '壹.01 台式料理', tag: '[台灣菜] 芒果滷肉飯、炸芋泥三文治', price: '$70-130' },
+          { name: '菊月町', tag: '[日本料理] 午市魚生飯、廚師發辦鐵板燒', price: '$130-250' },
+          { name: 'Chao Thai Singa Viet', tag: '[泰越東南亞菜] 黃咖喱蟹肉配薄餅、菠蘿海鮮炒飯', price: '$120-220' },
+          { name: 'NATA - Steak, Wine & Cocktail', tag: '[西餐扒房] 炭燒牛扒、黑松露雜菌意粉', price: '$180-300' }
+        ]
+      },
+      {
+        id: 'taiwai',
+        name: '大圍',
+        enabled: true,
+        restaurants: [
+          { name: '大圍小館', tag: '[粵菜點心] 招牌第一叉、懷舊糯米包', price: '$150-250' },
+          { name: '好湯好麵 (大圍)', tag: '[創意湯麵] 海龍皇湯麵、黑口黑面墨魚汁麵', price: '$100-160' },
+          { name: '木子居酒屋', tag: '[日本居酒屋] 壽司卷物、午市日式定食', price: '$100-200' },
+          { name: 'Uchi 屋子（Tai Wai 大圍)', tag: '[台日式輕食Cafe] 明太子忌廉意粉、日式梳乎厘鬆餅', price: '$100-180' }
         ]
       },
       {
@@ -1258,11 +1398,32 @@
         name: '沙田',
         enabled: true,
         restaurants: [
-          { name: '新城市廣場壽司郎', tag: '日本菜', price: '$$' },
-          { name: '瀝源邨熟食中心茶記', tag: '茶記', price: '$' },
-          { name: '沙田中心米線陣', tag: '米線', price: '$' },
-          { name: '好運中心台式便當', tag: '台式', price: '$$' },
-          { name: '連城廣場越式撈檬', tag: '越南菜', price: '$$' }
+          { name: '火蓮花日本餐廳', tag: '[日本料理] 刺身壽司午市套餐、和牛壽喜燒', price: '$250-450' },
+          { name: 'Ask For Alonzo (Sha Tin)', tag: '[意大利菜] XO醬卡邦尼意粉、意大利雲吞', price: '$100-250' },
+          { name: 'Butlery', tag: '[西餐輕食] 海膽帶子扁意粉、提拉米蘇班戟', price: '$150-230' },
+          { name: 'Nara Thai Cuisine (新城市廣場店)', tag: '[泰國菜] 椰汁雞湯、冬蔭功湯', price: '$120-220' }
+        ]
+      },
+      {
+        id: 'tsuenwan',
+        name: '荃灣',
+        enabled: true,
+        restaurants: [
+          { name: '楚撚記大排檔', tag: '[港式大排檔] 菜乾豬肺老火湯、鑊氣小炒', price: '$150-220' },
+          { name: '成點心館 - 荃灣店', tag: '[港式點心] 鮮肉小籠包、鹹蛋黃炸番薯波', price: '$70-120' },
+          { name: 'Homeland (荃灣店)', tag: '[西餐Cafe] 和牛漢堡、全日早餐', price: '$100-180' },
+          { name: '秘 (荃灣)', tag: '[日式石燒] 石燒牛肉飯', price: '$80-150' }
+        ]
+      },
+      {
+        id: 'yuenlong',
+        name: '元朗',
+        enabled: true,
+        restaurants: [
+          { name: '辣椒醬泰國菜（第二分店）', tag: '[泰國菜] 泰北咖喱金麵、和牛船麵', price: '$100-180' },
+          { name: '嘉兵衛日本料理', tag: '[日式家庭料理] 日式炸雞翼、燒魚定食', price: '$100-180' },
+          { name: '1987 Plus', tag: '[西餐扒房] 炭燒牛扒、忌廉蘑菇湯配麵包', price: '$150-250' },
+          { name: '得閒飲茶（元朗店）', tag: '[港式點心] XO醬豆苗餃、古法馬拉糕', price: '$70-130' }
         ]
       }
     ];
@@ -1277,7 +1438,97 @@
     ];
 
     // =========================================================
-    // 2. State Management
+    // 2. Smart Parsers: [Cuisine] + Signature Dishes & Budget Range
+    // =========================================================
+    function parseRestaurantFields(rest) {
+      const rawTag = String(rest.tag || '').trim();
+      let cuisine = (rest.cuisine || '').trim();
+      let dishes = (rest.dishes || '').trim();
+
+      if (!cuisine) {
+        // Match "[泰國菜] 燒牛肉" or "【泰國菜】 燒牛肉"
+        const m = rawTag.match(/^\s*[\[\【]([^\]\】]+)[\]\】]\s*(.*)$/);
+        if (m) {
+          cuisine = m[1].trim() || '美食';
+          if (!dishes) dishes = m[2].trim();
+        } else {
+          cuisine = rawTag || '美食';
+        }
+      }
+
+      return {
+        name: String(rest.name || '').trim(),
+        cuisine,
+        dishes,
+        tag: rawTag || (dishes ? `[${cuisine}] ${dishes}` : cuisine),
+        price: String(rest.price || '$$').trim()
+      };
+    }
+
+    function normalizeDistrictsData(list) {
+      return (list || []).map((d, idx) => ({
+        id: d.id || ('dist_' + idx + '_' + Date.now()),
+        name: String(d.name || '').trim(),
+        enabled: d.enabled !== false,
+        restaurants: (d.restaurants || [])
+          .filter(r => r && r.name)
+          .map(r => parseRestaurantFields(r))
+      })).filter(d => d.name);
+    }
+
+    function parsePriceRange(priceStr) {
+      const s = String(priceStr || '').trim();
+      if (!s) return null;
+
+      // Extract numeric values e.g. "$150-250", "$70–120", "$120"
+      const nums = s.match(/\d+/g);
+      if (nums && nums.length >= 2) {
+        const a = parseInt(nums[0], 10);
+        const b = parseInt(nums[1], 10);
+        const min = Math.min(a, b);
+        const max = Math.max(a, b);
+        return { min, max, avg: (min + max) / 2 };
+      }
+      if (nums && nums.length === 1) {
+        const v = parseInt(nums[0], 10);
+        return { min: v, max: v, avg: v };
+      }
+
+      // Legacy $ / $$ / $$$ fallback
+      const dollarCount = (s.match(/\$/g) || []).length;
+      if (dollarCount === 1) return { min: 50, max: 95, avg: 75 };
+      if (dollarCount === 2) return { min: 110, max: 190, avg: 150 };
+      if (dollarCount >= 3) return { min: 230, max: 450, avg: 340 };
+      return null;
+    }
+
+    function matchesBudgetFilter(priceStr, budgetKey) {
+      if (!budgetKey || budgetKey === 'ALL') return true;
+      const range = parsePriceRange(priceStr);
+      if (!range) return false;
+      switch (budgetKey) {
+        case 'UNDER_100':
+          return range.avg <= 105;
+        case 'UNDER_150':
+          return range.avg <= 150;
+        case 'MID_100_200':
+          return range.avg >= 100 && range.avg <= 205;
+        case 'OVER_200':
+          return range.avg > 200;
+        default:
+          return true;
+      }
+    }
+
+    function matchesActiveFilters(rest, cuisineKey, budgetKey) {
+      const parsed = parseRestaurantFields(rest);
+      const okCuisine = (!cuisineKey || cuisineKey === 'ALL') || (parsed.cuisine === cuisineKey);
+      const okBudget = matchesBudgetFilter(parsed.price, budgetKey);
+      return okCuisine && okBudget;
+    }
+
+    // =========================================================
+    // 3. State Management
     // =========================================================
     let districtsData = loadData();
     let historyData = loadHistory();
@@ -1292,10 +1543,12 @@
         const raw = localStorage.getItem(STORAGE_KEY_DATA);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return normalizeDistrictsData(parsed);
+          }
         }
       } catch (e) {}
-      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+      return normalizeDistrictsData(JSON.parse(JSON.stringify(DEFAULT_DATA)));
     }
 
     function saveData() {
@@ -1343,21 +1596,18 @@
     }
 
     // =========================================================
-    // 3. Google Sheets CSV Sync Engine
+    // 4. Google Sheets CSV Sync Engine
     // =========================================================
     function normalizeGoogleSheetUrl(rawUrl) {
       let url = (rawUrl || '').trim();
       if (!url) return '';
 
-      // If user pasted /pubhtml link, convert to /pub?output=csv
       if (url.includes('/pubhtml')) {
         url = url.replace('/pubhtml', '/pub');
         if (!url.includes('output=csv')) {
           url += (url.includes('?') ? '&' : '?') + 'output=csv';
         }
-      }
-      // If user pasted standard edit/view link, convert to gviz CSV export
-      else if (url.includes('docs.google.com/spreadsheets/d/') && !url.includes('/d/e/') && !url.includes('output=csv') && !url.includes('format=csv')) {
+      } else if (url.includes('docs.google.com/spreadsheets/d/') && !url.includes('/d/e/') && !url.includes('output=csv') && !url.includes('format=csv')) {
         const idMatch = url.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
         const gidMatch = url.match(/gid=(\d+)/);
         if (idMatch) {
@@ -1426,14 +1676,12 @@
       const rows = parseCsvRows(csvText);
       if (rows.length === 0) return [];
 
-      // Check if row 0 is a header row
       let startIdx = 0;
       const firstRowJoined = rows[0].join(',').toLowerCase();
       if (firstRowJoined.includes('地區') || firstRowJoined.includes('district') || firstRowJoined.includes('餐廳') || firstRowJoined.includes('restaurant')) {
         startIdx = 1;
       }
 
-      // Preserve existing enabled state for districts by name
       const prevEnabledMap = new Map(districtsData.map(d => [d.name, d.enabled]));
       const districtMap = new Map();
 
@@ -1441,7 +1689,7 @@
         const cols = rows[i];
         const distName = (cols[0] || '').trim();
         const restName = (cols[1] || '').trim();
-        const tag = (cols[2] || '').trim() || '美食';
+        const rawTag = (cols[2] || '').trim() || '美食';
         const price = (cols[3] || '').trim() || '$$';
         const enabledFlag = cols[4];
 
@@ -1456,7 +1704,11 @@
             restaurants: []
           });
         }
-        districtMap.get(distName).restaurants.push({ name: restName, tag, price });
+        districtMap.get(distName).restaurants.push(parseRestaurantFields({
+          name: restName,
+          tag: rawTag,
+          price
+        }));
       }
 
       return Array.from(districtMap.values());
@@ -1480,20 +1732,18 @@
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const csvText = await res.text();
 
-        // Guard against HTML login page returned instead of CSV
         if (csvText.trim().startsWith('<!DOCTYPE') || csvText.trim().startsWith('<html')) {
           throw new Error('回傳內容係網頁而唔係 CSV，請確認已喺 Google Sheets 揀「發布到網路」並選擇 CSV 格式。');
         }
 
         const parsed = convertCsvToDistricts(csvText);
         if (parsed.length === 0) {
-          throw new Error('讀唔到有效餐廳資料，請確認 A 欄係「地區」、B 欄係「餐廳名稱」。');
+          throw new Error('讀唔到有效餐廳資料，請確認 A 欄係「地區」、B 欄係「餐廳」。');
         }
 
         districtsData = parsed;
         saveData();
 
-        // Reset selection if previously selected district no longer exists
         if (selectedDistrictId && !getDistrictById(selectedDistrictId)) {
           selectedDistrictId = null;
         }
@@ -1506,7 +1756,7 @@
         const totalRest = parsed.reduce((acc, d) => acc + d.restaurants.length, 0);
 
         updateSyncBadge(`☁️ 已同步 ${timeLabel}`, 'synced');
-        el.sheetsStatusBox.innerHTML = `✅ 同步成功（${timeLabel}）！已由 Google Sheets 載入 <strong>${parsed.length}</strong> 個地區、共 <strong>${totalRest}</strong> 間餐廳。`;
+        el.sheetsStatusBox.innerHTML = `✅ 同步成功（${timeLabel}）！已由 Google Sheets 載入 <strong>${parsed.length}</strong> 個地區、共 <strong>${totalRest}</strong> 間餐廳，並自動拆解菜式標籤同價位。`;
 
         if (manualTrigger) {
           sfxDistrictLock();
@@ -1530,10 +1780,12 @@
         const s = String(v ?? '');
         return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
       };
-      const lines = ['地區,餐廳名稱,菜式,價位,啟用'];
+      const lines = ['地區,餐廳,菜式,價位,啟用'];
       districtsData.forEach(d => {
         d.restaurants.forEach(r => {
-          lines.push([d.name, r.name, r.tag || '美食', r.price || '$$', d.enabled ? 'TRUE' : 'FALSE'].map(esc).join(','));
+          const p = parseRestaurantFields(r);
+          const colC = p.dishes ? `[${p.cuisine}] ${p.dishes}` : p.cuisine;
+          lines.push([d.name, p.name, colC, p.price || '$$', d.enabled ? 'TRUE' : 'FALSE'].map(esc).join(','));
         });
       });
       const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
@@ -1548,32 +1800,32 @@
     }
 
     // =========================================================
-    // 4. 8-Bit Web Audio Synthesizer
+    // 5. 8-Bit Web Audio Synthesizer (with iOS Chrome/Safari Interrupted Fix)
     // =========================================================
     let audioCtx = null;
     let audioNeedsReset = false;
-    
+
     document.addEventListener('visibilitychange', () => {
       if (document.hidden && audioCtx) {
         audioNeedsReset = true;
       }
     });
-    
+
     function ensureAudio() {
       if (!soundEnabled) return null;
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
       if (!AudioContextClass) return null;
-    
+
       if (audioCtx && (audioNeedsReset || audioCtx.state === 'interrupted' || audioCtx.state === 'closed')) {
         try { audioCtx.close(); } catch (e) {}
         audioCtx = null;
         audioNeedsReset = false;
       }
-    
+
       if (!audioCtx) {
         audioCtx = new AudioContextClass();
       }
-    
+
       if (audioCtx.state !== 'running') {
         try {
           const p = audioCtx.resume();
@@ -1622,7 +1874,7 @@
     }
 
     // =========================================================
-    // 5. Pixel Confetti Engine
+    // 6. Pixel Confetti Engine
     // =========================================================
     const confettiCanvas = document.getElementById('confettiCanvas');
     const cCtx = confettiCanvas.getContext('2d');
@@ -1676,29 +1928,37 @@
     }
 
     // =========================================================
-    // 6. DOM Elements
+    // 7. DOM Elements
     // =========================================================
     const el = {
       soundToggleBtn: document.getElementById('soundToggleBtn'),
       quickSyncBtn: document.getElementById('quickSyncBtn'),
       openSheetsQuickBtn: document.getElementById('openSheetsQuickBtn'),
       machineStatus: document.getElementById('machineStatus'),
+      poolStatsWrap: document.getElementById('poolStatsWrap'),
       poolStats: document.getElementById('poolStats'),
       syncPill: document.getElementById('syncPill'),
+      filterDeck: document.getElementById('filterDeck'),
+      filterSummaryHint: document.getElementById('filterSummaryHint'),
+      globalCuisineSelect: document.getElementById('globalCuisineSelect'),
+      globalBudgetSelect: document.getElementById('globalBudgetSelect'),
+      resetFilterBtn: document.getElementById('resetFilterBtn'),
       districtCard: document.getElementById('districtCard'),
       restaurantCard: document.getElementById('restaurantCard'),
       districtValue: document.getElementById('districtValue'),
       districtMeta: document.getElementById('districtMeta'),
       restaurantValue: document.getElementById('restaurantValue'),
       restaurantMeta: document.getElementById('restaurantMeta'),
+      restaurantDishes: document.getElementById('restaurantDishes'),
       manualDistrictSelect: document.getElementById('manualDistrictSelect'),
-      categoryFilterSelect: document.getElementById('categoryFilterSelect'),
+      candidateBanner: document.getElementById('candidateBanner'),
       drawDistrictBtn: document.getElementById('drawDistrictBtn'),
       drawRestaurantBtn: document.getElementById('drawRestaurantBtn'),
       comboDrawBtn: document.getElementById('comboDrawBtn'),
       rpgDialogue: document.getElementById('rpgDialogue'),
       rpgIcon: document.getElementById('rpgIcon'),
       rpgHeadline: document.getElementById('rpgHeadline'),
+      rpgDishes: document.getElementById('rpgDishes'),
       rpgSubtext: document.getElementById('rpgSubtext'),
       rerollRestBtn: document.getElementById('rerollRestBtn'),
       historyList: document.getElementById('historyList'),
@@ -1710,6 +1970,7 @@
       deleteDistrictBtn: document.getElementById('deleteDistrictBtn'),
       newRestName: document.getElementById('newRestName'),
       newRestTag: document.getElementById('newRestTag'),
+      newRestDishes: document.getElementById('newRestDishes'),
       newRestPrice: document.getElementById('newRestPrice'),
       addRestBtn: document.getElementById('addRestBtn'),
       restList: document.getElementById('restList'),
@@ -1723,69 +1984,177 @@
     };
 
     // =========================================================
-    // 7. Helper Functions
+    // 8. Reverse-Filtering Pool Helpers
     // =========================================================
-    function getEnabledDistricts() {
-      return districtsData.filter(d => d.enabled && d.restaurants.length > 0);
+    function getActiveFilterKeys() {
+      return {
+        cuisine: el.globalCuisineSelect.value || 'ALL',
+        budget: el.globalBudgetSelect.value || 'ALL'
+      };
+    }
+
+    function hasActiveFilter() {
+      const { cuisine, budget } = getActiveFilterKeys();
+      return cuisine !== 'ALL' || budget !== 'ALL';
     }
 
     function getDistrictById(id) {
       return districtsData.find(d => d.id === id) || null;
     }
 
-    function getFilteredRestaurants(district) {
+    function getMatchingRestaurantsInDistrict(district, overrideCuisine, overrideBudget) {
       if (!district) return [];
-      const cat = el.categoryFilterSelect.value;
-      if (cat === 'ALL') return district.restaurants;
-      return district.restaurants.filter(r => r.tag === cat);
+      const active = getActiveFilterKeys();
+      const cKey = overrideCuisine !== undefined ? overrideCuisine : active.cuisine;
+      const bKey = overrideBudget !== undefined ? overrideBudget : active.budget;
+      return district.restaurants.filter(r => matchesActiveFilters(r, cKey, bKey));
     }
 
-    function updatePoolStats() {
-      const enabled = getEnabledDistricts();
-      const totalRest = enabled.reduce((acc, d) => acc + d.restaurants.length, 0);
-      el.poolStats.innerHTML = `抽籤池：<strong>${enabled.length}</strong> 區 / <strong>${totalRest}</strong> 間`;
+    // Only enabled districts that have >= 1 restaurant matching active global filters
+    function getEligibleDistricts() {
+      return districtsData.filter(d => d.enabled && getMatchingRestaurantsInDistrict(d).length > 0);
+    }
+
+    function populateGlobalCuisineDropdown() {
+      const prevCuisine = el.globalCuisineSelect.value || 'ALL';
+      const activeBudget = el.globalBudgetSelect.value || 'ALL';
+
+      // Count cuisines across all enabled districts (respecting current budget so counts are accurate)
+      const allCuisineTotal = new Map();
+      const budgetMatchedCounts = new Map();
+
+      districtsData.filter(d => d.enabled).forEach(d => {
+        d.restaurants.forEach(r => {
+          const p = parseRestaurantFields(r);
+          allCuisineTotal.set(p.cuisine, (allCuisineTotal.get(p.cuisine) || 0) + 1);
+          if (matchesBudgetFilter(p.price, activeBudget)) {
+            budgetMatchedCounts.set(p.cuisine, (budgetMatchedCounts.get(p.cuisine) || 0) + 1);
+          }
+        });
+      });
+
+      const sortedCuisines = Array.from(allCuisineTotal.keys()).sort((a, b) => {
+        const diff = (budgetMatchedCounts.get(b) || 0) - (budgetMatchedCounts.get(a) || 0);
+        if (diff !== 0) return diff;
+        return a.localeCompare(b, 'zh-Hant');
+      });
+
+      el.globalCuisineSelect.innerHTML = '<option value="ALL">🍴 全部菜式（不限）</option>';
+      sortedCuisines.forEach(cuisine => {
+        const matchCnt = budgetMatchedCounts.get(cuisine) || 0;
+        const opt = document.createElement('option');
+        opt.value = cuisine;
+        opt.textContent = activeBudget === 'ALL'
+          ? `${cuisine} (${matchCnt}間)`
+          : `${cuisine} (${matchCnt}間符合預算)`;
+        if (cuisine === prevCuisine) opt.selected = true;
+        el.globalCuisineSelect.appendChild(opt);
+      });
+
+      // Reset to ALL if previously selected cuisine disappeared after a sync/edit
+      if (prevCuisine !== 'ALL' && !allCuisineTotal.has(prevCuisine)) {
+        el.globalCuisineSelect.value = 'ALL';
+      }
+    }
+
+    function updateFilterUIAndStats() {
+      const { cuisine, budget } = getActiveFilterKeys();
+      const filtering = hasActiveFilter();
+
+      const eligibleDistricts = getEligibleDistricts();
+      const matchingTotal = eligibleDistricts.reduce(
+        (acc, d) => acc + getMatchingRestaurantsInDistrict(d).length,
+        0
+      );
+
+      el.filterDeck.classList.toggle('has-active-filter', filtering);
+      el.resetFilterBtn.disabled = !filtering || isSpinning;
+
+      if (filtering) {
+        const parts = [];
+        if (cuisine !== 'ALL') parts.push(`菜式：${cuisine}`);
+        if (budget !== 'ALL') {
+          const bText = el.globalBudgetSelect.options[el.globalBudgetSelect.selectedIndex]?.textContent || budget;
+          parts.push(bText.replace(/^[^\s]+\s/, ''));
+        }
+        el.filterSummaryHint.textContent = `已篩選 ➔ ${parts.join(' ＋ ')}`;
+        el.poolStats.innerHTML = `符合條件：<strong>${eligibleDistricts.length}</strong> 區 / <strong>${matchingTotal}</strong> 間`;
+      } else {
+        el.filterSummaryHint.textContent = '目前不限條件（全池隨機）';
+        el.poolStats.innerHTML = `抽籤池：<strong>${eligibleDistricts.length}</strong> 區 / <strong>${matchingTotal}</strong> 間`;
+      }
+
+      el.poolStatsWrap.classList.toggle('zero-match', matchingTotal === 0);
     }
 
     function populateManualDistrictDropdown() {
       const prev = selectedDistrictId || '';
+      const filtering = hasActiveFilter();
       el.manualDistrictSelect.innerHTML = '<option value="">-- 或手動鎖定地區 --</option>';
+
       districtsData.forEach(d => {
+        const matchCnt = getMatchingRestaurantsInDistrict(d).length;
         const opt = document.createElement('option');
         opt.value = d.id;
-        opt.textContent = `${d.name} (${d.restaurants.length}間)`;
+        if (filtering) {
+          opt.textContent = matchCnt > 0
+            ? `${d.name} (${matchCnt}間符合)`
+            : `${d.name} (0間符合)`;
+          if (matchCnt === 0 && d.id !== prev) opt.disabled = true;
+        } else {
+          opt.textContent = `${d.name} (${d.restaurants.length}間)`;
+        }
         if (d.id === prev) opt.selected = true;
         el.manualDistrictSelect.appendChild(opt);
       });
     }
 
-    function populateCategoryFilter(district) {
-      const prev = el.categoryFilterSelect.value;
-      el.categoryFilterSelect.innerHTML = '<option value="ALL">全部菜式（不限）</option>';
-      if (!district) return;
-      const tags = [...new Set(district.restaurants.map(r => r.tag).filter(Boolean))];
-      tags.forEach(tag => {
-        const opt = document.createElement('option');
-        opt.value = tag;
-        opt.textContent = `只抽：${tag}`;
-        if (tag === prev) opt.selected = true;
-        el.categoryFilterSelect.appendChild(opt);
-      });
+    function updateSelectedDistrictAndCandidateUI() {
+      const dist = getDistrictById(selectedDistrictId);
+      const filtering = hasActiveFilter();
+
+      if (!dist) {
+        el.candidateBanner.className = 'candidate-banner';
+        el.candidateBanner.innerHTML = filtering
+          ? '<span>撳「一鍵連抽」會自動只抽符合條件嘅地區</span>'
+          : '<span>請先抽地區，或手動鎖定一個地區</span>';
+        return;
+      }
+
+      const candidates = getMatchingRestaurantsInDistrict(dist);
+      if (filtering) {
+        el.districtMeta.innerHTML = `<span class="meta-pill">本區符合 ${candidates.length} / ${dist.restaurants.length} 間</span>`;
+      } else {
+        el.districtMeta.innerHTML = `<span class="meta-pill">收錄 ${dist.restaurants.length} 間餐廳</span>`;
+      }
+
+      if (candidates.length === 0) {
+        el.candidateBanner.className = 'candidate-banner empty-warn';
+        el.candidateBanner.innerHTML = `<span>⚠️【${escapeHtml(dist.name)}】冇餐廳符合現時條件，請重設或改抽其他區</span>`;
+      } else {
+        el.candidateBanner.className = 'candidate-banner';
+        el.candidateBanner.innerHTML = `<span>【${escapeHtml(dist.name)}】候選餐廳：<strong>${candidates.length}</strong> 間</span>`;
+      }
     }
 
     function setControlsDisabled(disabled) {
       el.drawDistrictBtn.disabled = disabled;
       el.comboDrawBtn.disabled = disabled;
       el.manualDistrictSelect.disabled = disabled;
-      el.categoryFilterSelect.disabled = disabled;
-      el.rerollRestBtn.disabled = disabled;
+      el.globalCuisineSelect.disabled = disabled;
+      el.globalBudgetSelect.disabled = disabled;
+      el.resetFilterBtn.disabled = disabled || !hasActiveFilter();
+
       const dist = getDistrictById(selectedDistrictId);
-      el.drawRestaurantBtn.disabled = disabled || !dist || dist.restaurants.length === 0;
+      const candidates = dist ? getMatchingRestaurantsInDistrict(dist) : [];
+      el.drawRestaurantBtn.disabled = disabled || !dist || candidates.length === 0;
+      el.rerollRestBtn.disabled = disabled || !dist || candidates.length === 0;
     }
 
     // =========================================================
-    // 8. Slot Machine Animation Logic
+    // 9. Slot Machine Animation Logic
     // =========================================================
-    function spinSlot({ items, displayEl, metaEl, cardEl, durationMs = 1350, onFinish }) {
+    function spinSlot({ items, displayEl, metaEl, dishesEl, cardEl, durationMs = 1350, onFinish }) {
       isSpinning = true;
       setControlsDisabled(true);
       cardEl.classList.remove('winner-glow');
@@ -1793,6 +2162,7 @@
       displayEl.classList.remove('placeholder');
       displayEl.classList.add('spinning');
       metaEl.innerHTML = '<span class="meta-pill">ROLLING...</span>';
+      if (dishesEl) dishesEl.textContent = '';
 
       const finalItem = items[Math.floor(Math.random() * items.length)];
       let elapsed = 0;
@@ -1824,9 +2194,11 @@
 
     function runDrawDistrict(autoChainRestaurant = false) {
       if (isSpinning) return;
-      const pool = getEnabledDistricts();
+      const pool = getEligibleDistricts();
       if (pool.length === 0) {
-        alert('抽籤池冇任何已剔選而且有餐廳嘅地區！請去「名單檢視 & 編輯」剔選或同步 Google Sheets。');
+        alert(hasActiveFilter()
+          ? '喺目前嘅菜式／預算篩選下，冇任何符合條件嘅地區同餐廳！請放寬條件或撳「↺ 重設」。'
+          : '抽籤池冇任何已剔選而且有餐廳嘅地區！請去「名單檢視 & 編輯」剔選或同步 Google Sheets。');
         return;
       }
 
@@ -1835,25 +2207,28 @@
       el.restaurantValue.textContent = '等待地區...';
       el.restaurantValue.className = 'slot-value placeholder';
       el.restaurantMeta.innerHTML = '';
-      el.machineStatus.textContent = 'SPINNING — 正在抽取地區...';
+      el.restaurantDishes.textContent = '';
+      el.machineStatus.textContent = hasActiveFilter()
+        ? `SPINNING — 正在 ${pool.length} 個符合條件嘅地區中抽取...`
+        : 'SPINNING — 正在抽取地區...';
 
       spinSlot({
         items: pool,
         displayEl: el.districtValue,
         metaEl: el.districtMeta,
+        dishesEl: null,
         cardEl: el.districtCard,
-        durationMs: 1200,
+        durationMs: 1150,
         onFinish: (chosenDistrict) => {
           selectedDistrictId = chosenDistrict.id;
           el.manualDistrictSelect.value = chosenDistrict.id;
-          populateCategoryFilter(chosenDistrict);
-          el.districtMeta.innerHTML = `<span class="meta-pill">收錄 ${chosenDistrict.restaurants.length} 間餐廳</span>`;
+          updateSelectedDistrictAndCandidateUI();
           sfxDistrictLock();
 
           if (autoChainRestaurant) {
             el.machineStatus.textContent = `LOCKED [${chosenDistrict.name}] — 準備抽餐廳...`;
             setControlsDisabled(true);
-            setTimeout(() => { runDrawRestaurant(); }, 520);
+            setTimeout(() => { runDrawRestaurant(); }, 500);
           } else {
             el.machineStatus.textContent = `已抽中【${chosenDistrict.name}】！請撳 STEP 02 抽餐廳`;
             setControlsDisabled(false);
@@ -1866,12 +2241,12 @@
       if (isSpinning) return;
       const district = getDistrictById(selectedDistrictId);
       if (!district) {
-        alert('請先抽一個地區，或者手動揀選地區！');
+        alert('請先抽一個地區，或者手動鎖定地區！');
         return;
       }
-      const candidates = getFilteredRestaurants(district);
+      const candidates = getMatchingRestaurantsInDistrict(district);
       if (candidates.length === 0) {
-        alert(`【${district.name}】喺目前菜式篩選下冇餐廳，請轉做「全部菜式」或新增餐廳。`);
+        alert(`【${district.name}】喺目前菜式／預算篩選下冇符合嘅餐廳，請放寬條件或改抽其他地區。`);
         setControlsDisabled(false);
         return;
       }
@@ -1883,19 +2258,22 @@
         items: candidates,
         displayEl: el.restaurantValue,
         metaEl: el.restaurantMeta,
+        dishesEl: el.restaurantDishes,
         cardEl: el.restaurantCard,
-        durationMs: 1450,
-        onFinish: (chosenRest) => {
+        durationMs: 1400,
+        onFinish: (rawChosen) => {
+          const chosen = parseRestaurantFields(rawChosen);
           el.restaurantMeta.innerHTML = `
-            <span class="meta-pill">${escapeHtml(chosenRest.tag || '美食')}</span>
-            <span class="meta-pill price">${escapeHtml(chosenRest.price || '$$')}</span>
+            <span class="meta-pill">${escapeHtml(chosen.cuisine)}</span>
+            <span class="meta-pill price">${escapeHtml(chosen.price)}</span>
           `;
-          el.machineStatus.textContent = `DONE — 今日去【${district.name}】食「${chosenRest.name}」！`;
+          el.restaurantDishes.textContent = chosen.dishes ? `🍽️ 招牌：${chosen.dishes}` : '';
+          el.machineStatus.textContent = `DONE — 今日去【${district.name}】食「${chosen.name}」！`;
           setControlsDisabled(false);
           sfxVictory();
           launchPixelConfetti();
-          showRpgVerdict(district, chosenRest);
-          addHistoryEntry(district, chosenRest);
+          showRpgVerdict(district, chosen);
+          addHistoryEntry(district, chosen);
         }
       });
     }
@@ -1904,12 +2282,13 @@
       const q = RPG_QUOTES[Math.floor(Math.random() * RPG_QUOTES.length)];
       el.rpgIcon.textContent = q.icon;
       el.rpgHeadline.textContent = `今日 LUNCH：【${district.name}】${rest.name}`;
-      el.rpgSubtext.textContent = `${q.msg}（${rest.tag || '精選美食'} · 價位 ${rest.price || '$$'}）`;
+      el.rpgDishes.textContent = rest.dishes ? `🍽️ 必試招牌：${rest.dishes}` : '';
+      el.rpgSubtext.textContent = `${q.msg}（${rest.cuisine} · 人均 ${rest.price}）`;
       el.rpgDialogue.classList.add('show');
     }
 
     // =========================================================
-    // 9. History & Manager Panels
+    // 10. History & Manager Panels
     // =========================================================
     function addHistoryEntry(district, rest) {
       const now = new Date();
@@ -1919,7 +2298,8 @@
         time: timeStr,
         district: district.name,
         restaurant: rest.name,
-        tag: rest.tag || '',
+        cuisine: rest.cuisine || '',
+        dishes: rest.dishes || '',
         price: rest.price || ''
       });
       if (historyData.length > 30) historyData.pop();
@@ -1934,14 +2314,22 @@
         return;
       }
       historyData.forEach(item => {
+        const parsed = parseRestaurantFields({
+          name: item.restaurant,
+          cuisine: item.cuisine,
+          dishes: item.dishes,
+          tag: item.tag,
+          price: item.price
+        });
         const li = document.createElement('li');
         li.className = 'history-item';
         li.innerHTML = `
           <div class="history-main">
             <span class="history-district">${escapeHtml(item.district)}</span>
-            <span class="history-rest">${escapeHtml(item.restaurant)}</span>
-            ${item.tag ? `<span class="meta-pill">${escapeHtml(item.tag)}</span>` : ''}
-            ${item.price ? `<span class="meta-pill price">${escapeHtml(item.price)}</span>` : ''}
+            <span class="history-rest">${escapeHtml(parsed.name)}</span>
+            ${parsed.cuisine ? `<span class="meta-pill">${escapeHtml(parsed.cuisine)}</span>` : ''}
+            ${parsed.price ? `<span class="meta-pill price">${escapeHtml(parsed.price)}</span>` : ''}
+            ${parsed.dishes ? `<div class="history-dish">🍽️ 招牌：${escapeHtml(parsed.dishes)}</div>` : ''}
           </div>
           <span class="history-time">${escapeHtml(item.time)}</span>
         `;
@@ -1970,7 +2358,7 @@
           e.stopPropagation();
           d.enabled = cb.checked;
           saveData();
-          updatePoolStats();
+          refreshAllUI();
           sfxClick();
         });
 
@@ -2015,13 +2403,17 @@
         el.restList.innerHTML = '<div class="empty-msg">呢個地區仲未有餐廳，喺上面輸入餐廳名新增啦！</div>';
       } else {
         activeDist.restaurants.forEach((r, idx) => {
+          const p = parseRestaurantFields(r);
           const item = document.createElement('div');
           item.className = 'rest-item';
           item.innerHTML = `
             <div class="rest-info">
-              <strong>${escapeHtml(r.name)}</strong>
-              <span class="meta-pill">${escapeHtml(r.tag || '美食')}</span>
-              <span class="meta-pill price">${escapeHtml(r.price || '$$')}</span>
+              <div class="rest-info-top">
+                <strong>${escapeHtml(p.name)}</strong>
+                <span class="meta-pill">${escapeHtml(p.cuisine)}</span>
+                <span class="meta-pill price">${escapeHtml(p.price)}</span>
+              </div>
+              ${p.dishes ? `<div class="rest-info-dishes">🍽️ ${escapeHtml(p.dishes)}</div>` : ''}
             </div>
           `;
           const delBtn = document.createElement('button');
@@ -2041,15 +2433,10 @@
     }
 
     function refreshAllUI() {
-      updatePoolStats();
+      populateGlobalCuisineDropdown();
+      updateFilterUIAndStats();
       populateManualDistrictDropdown();
-      const currentDist = getDistrictById(selectedDistrictId);
-      if (currentDist) {
-        populateCategoryFilter(currentDist);
-        el.districtMeta.innerHTML = `<span class="meta-pill">收錄 ${currentDist.restaurants.length} 間餐廳</span>`;
-      } else {
-        selectedDistrictId = null;
-      }
+      updateSelectedDistrictAndCandidateUI();
       setControlsDisabled(isSpinning);
       renderManager();
       renderHistory();
@@ -2065,7 +2452,7 @@
     }
 
     // =========================================================
-    // 10. Event Bindings
+    // 11. Event Bindings
     // =========================================================
     el.soundToggleBtn.addEventListener('click', () => {
       soundEnabled = !soundEnabled;
@@ -2077,6 +2464,33 @@
     el.quickSyncBtn.addEventListener('click', () => {
       sfxClick();
       syncFromGoogleSheets(true);
+    });
+
+    // Global Filter Events (Reverse filters districts in real time!)
+    function onGlobalFilterChanged() {
+      sfxClick();
+      populateGlobalCuisineDropdown();
+      updateFilterUIAndStats();
+      populateManualDistrictDropdown();
+      updateSelectedDistrictAndCandidateUI();
+      setControlsDisabled(isSpinning);
+
+      const eligible = getEligibleDistricts();
+      if (eligible.length === 0) {
+        el.machineStatus.textContent = 'NO MATCH — 呢個組合冇餐廳，試下放寬菜式或預算！';
+      } else if (hasActiveFilter()) {
+        el.machineStatus.textContent = `FILTERED — 已反推 ${eligible.length} 個符合條件嘅地區！`;
+      } else {
+        el.machineStatus.textContent = 'READY — 準備抽今日 LUNCH！';
+      }
+    }
+
+    el.globalCuisineSelect.addEventListener('change', onGlobalFilterChanged);
+    el.globalBudgetSelect.addEventListener('change', onGlobalFilterChanged);
+    el.resetFilterBtn.addEventListener('click', () => {
+      el.globalCuisineSelect.value = 'ALL';
+      el.globalBudgetSelect.value = 'ALL';
+      onGlobalFilterChanged();
     });
 
     el.drawDistrictBtn.addEventListener('click', () => { sfxClick(); runDrawDistrict(false); });
@@ -2097,8 +2511,9 @@
         el.restaurantValue.textContent = '等待地區...';
         el.restaurantValue.className = 'slot-value placeholder';
         el.restaurantMeta.innerHTML = '';
-        el.categoryFilterSelect.innerHTML = '<option value="ALL">全部菜式（不限）</option>';
+        el.restaurantDishes.textContent = '';
         el.machineStatus.textContent = 'READY — 準備抽今日 LUNCH！';
+        updateSelectedDistrictAndCandidateUI();
         setControlsDisabled(false);
         return;
       }
@@ -2108,14 +2523,17 @@
         selectedDistrictId = dist.id;
         el.districtValue.textContent = dist.name;
         el.districtValue.className = 'slot-value';
-        el.districtMeta.innerHTML = `<span class="meta-pill">已手動鎖定 · ${dist.restaurants.length} 間餐廳</span>`;
         el.districtCard.classList.add('winner-glow');
         el.restaurantValue.textContent = '? ? ?';
         el.restaurantValue.className = 'slot-value placeholder';
         el.restaurantMeta.innerHTML = '撳下面抽呢區嘅餐廳！';
+        el.restaurantDishes.textContent = '';
         el.restaurantCard.classList.remove('winner-glow');
-        populateCategoryFilter(dist);
-        el.machineStatus.textContent = `已鎖定【${dist.name}】！可以直接抽餐廳`;
+        updateSelectedDistrictAndCandidateUI();
+        const cnt = getMatchingRestaurantsInDistrict(dist).length;
+        el.machineStatus.textContent = cnt > 0
+          ? `已鎖定【${dist.name}】！共有 ${cnt} 間候選餐廳`
+          : `【${dist.name}】目前冇符合條件嘅餐廳，請重設條件`;
         setControlsDisabled(false);
       }
     });
@@ -2192,11 +2610,21 @@
       if (!dist) return;
       const name = el.newRestName.value.trim();
       if (!name) { el.newRestName.focus(); return; }
-      const tag = el.newRestTag.value.trim() || '美食';
-      const price = el.newRestPrice.value || '$$';
-      dist.restaurants.push({ name, tag, price });
+      const rawTagInput = el.newRestTag.value.trim();
+      const dishesInput = el.newRestDishes.value.trim();
+      const price = el.newRestPrice.value.trim() || '$100-180';
+
+      const newRest = parseRestaurantFields({
+        name,
+        tag: rawTagInput || '美食',
+        dishes: dishesInput,
+        price
+      });
+
+      dist.restaurants.push(newRest);
       el.newRestName.value = '';
       el.newRestTag.value = '';
+      el.newRestDishes.value = '';
       el.newRestName.focus();
       saveData();
       refreshAllUI();
@@ -2204,8 +2632,9 @@
     }
 
     el.addRestBtn.addEventListener('click', handleAddRestaurant);
-    el.newRestName.addEventListener('keydown', (e) => { if (e.key === 'Enter') handleAddRestaurant(); });
-    el.newRestTag.addEventListener('keydown', (e) => { if (e.key === 'Enter') handleAddRestaurant(); });
+    [el.newRestName, el.newRestTag, el.newRestDishes, el.newRestPrice].forEach(inp => {
+      inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') handleAddRestaurant(); });
+    });
 
     el.selectAllDistrictsBtn.addEventListener('click', () => {
       districtsData.forEach(d => d.enabled = true);
@@ -2216,8 +2645,8 @@
 
     el.resetDefaultBtn.addEventListener('click', () => {
       if (!confirm('確定還原內置預設名單？（如果仍連接住 Google Sheets，下次重新整理會再載入 Sheets 內容）')) return;
-      districtsData = JSON.parse(JSON.stringify(DEFAULT_DATA));
-      editingDistrictId = districtsData[0].id;
+      districtsData = normalizeDistrictsData(JSON.parse(JSON.stringify(DEFAULT_DATA)));
+      editingDistrictId = districtsData[0]?.id || null;
       selectedDistrictId = null;
       saveData();
       refreshAllUI();
