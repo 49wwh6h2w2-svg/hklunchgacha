@@ -1551,15 +1551,34 @@
     // 4. 8-Bit Web Audio Synthesizer
     // =========================================================
     let audioCtx = null;
-
+    let audioNeedsReset = false;
+    
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && audioCtx) {
+        audioNeedsReset = true;
+      }
+    });
+    
     function ensureAudio() {
       if (!soundEnabled) return null;
-      if (!audioCtx) {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (AudioContextClass) audioCtx = new AudioContextClass();
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return null;
+    
+      if (audioCtx && (audioNeedsReset || audioCtx.state === 'interrupted' || audioCtx.state === 'closed')) {
+        try { audioCtx.close(); } catch (e) {}
+        audioCtx = null;
+        audioNeedsReset = false;
       }
-      if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume();
+    
+      if (!audioCtx) {
+        audioCtx = new AudioContextClass();
+      }
+    
+      if (audioCtx.state !== 'running') {
+        try {
+          const p = audioCtx.resume();
+          if (p && p.catch) p.catch(() => {});
+        } catch (e) {}
       }
       return audioCtx;
     }
