@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="icon" type="image/png" href="icon.png?v=1">
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#241b47">
+  <meta name="theme-color" content="#241b47" id="themeColorMeta">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -1143,6 +1143,821 @@
       color: var(--text-dim);
       text-align: center;
     }
+
+    .btn-pink   { background: var(--accent-pink); color: #ffffff; }
+
+    /* Control Deck 2-Button Grid */
+    .control-deck-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .control-deck-grid .combo-btn {
+      max-width: none;
+      width: 100%;
+      font-size: 18px;
+      padding: 14px 16px;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 640px) {
+      .control-deck-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .control-deck-grid .combo-btn {
+        font-size: 16px;
+        padding: 13px 12px;
+      }
+    }
+
+    /* 3-Choice Gacha Panel */
+    .gacha-three-panel {
+      margin-top: 16px;
+      background: #17172e;
+      border: 4px solid var(--accent-pink);
+      box-shadow: 0 0 0 4px #0b0b14;
+      padding: 14px;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      animation: popIn 0.2s steps(3);
+    }
+
+    .gacha-three-panel.show {
+      display: flex;
+    }
+
+    .gacha-three-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 2px dashed #353566;
+    }
+
+    .gacha-three-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .gacha-three-title {
+      font-size: 17px;
+      font-weight: bold;
+      color: var(--accent-yellow);
+      letter-spacing: 1px;
+    }
+
+    .gacha-three-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .gacha-three-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .gacha-card {
+      background: #0f1720;
+      border: 3px solid #0b0b14;
+      box-shadow: inset 0 0 0 2px #263950, 4px 4px 0px #0b0b14;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 185px;
+      position: relative;
+    }
+
+    .gacha-card.rolling {
+      box-shadow: 0 0 0 3px var(--accent-yellow), 4px 4px 0px #0b0b14;
+    }
+
+    .gacha-card.locked {
+      box-shadow: inset 0 0 0 2px #365678, 4px 4px 0px #0b0b14;
+    }
+
+    .gacha-card.chosen {
+      box-shadow: 0 0 0 3px var(--accent-green), 4px 4px 0px #0b0b14;
+      background: #10251c;
+    }
+
+    .gacha-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .gacha-option-badge {
+      font-family: var(--arcade-font);
+      font-size: 10px;
+      padding: 4px 7px;
+      background: var(--accent-pink);
+      color: #ffffff;
+      border: 2px solid #0b0b14;
+    }
+
+    .gacha-district-badge {
+      background: var(--accent-cyan);
+      color: #08202c;
+      padding: 2px 7px;
+      font-weight: bold;
+      font-size: 12px;
+      border: 2px solid #0b0b14;
+    }
+
+    .gacha-rest-name {
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--accent-yellow);
+      line-height: 1.3;
+      word-break: break-word;
+      text-shadow: 2px 2px 0px #000;
+    }
+
+    .gacha-card.rolling .gacha-rest-name {
+      color: #ffffff;
+      animation: slotJitter 0.08s steps(2) infinite;
+    }
+
+    .gacha-meta-row {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .gacha-dishes {
+      font-size: 12px;
+      color: #ffdf8e;
+      line-height: 1.45;
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .gacha-card-actions {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .gacha-card-actions .px-btn {
+      width: 100%;
+      padding: 7px 6px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .gacha-three-actions {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 2px dashed #353566;
+    }
+
+    .gacha-three-actions .px-btn {
+      width: 100%;
+      font-size: 14px;
+      padding: 10px 12px;
+    }
+
+    @media (max-width: 520px) {
+      .gacha-three-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =========================================================
+       RETRO THEME 2: GAME BOY CLASSIC GREEN (DMG-01)
+       ========================================================= */
+    body[data-theme="gameboy"] {
+      --bg-dark: #c4c8bc;
+      --bg-grid: #b4b9aa;
+      --cabinet-body: #d7dbd0;
+      --cabinet-border: #0f380f;
+      --cabinet-highlight: #e6eadf;
+      --screen-bg: #9bbc0f;
+      --screen-inner: #8bac0f;
+      --accent-yellow: #8b1e4b;
+      --accent-orange: #306230;
+      --accent-red: #7a1c3b;
+      --accent-green: #306230;
+      --accent-cyan: #0f380f;
+      --accent-pink: #8b1e4b;
+      --text-main: #0f380f;
+      --text-dim: #306230;
+    }
+
+    body[data-theme="gameboy"] .pixel-box {
+      border-color: #0f380f;
+      box-shadow:
+        inset -4px -4px 0px rgba(15, 56, 15, 0.22),
+        inset 4px 4px 0px rgba(255, 255, 255, 0.55),
+        6px 6px 0px rgba(15, 56, 15, 0.45);
+    }
+
+    body[data-theme="gameboy"] .marquee {
+      background: linear-gradient(180deg, #306230 0%, #1c441c 100%);
+    }
+
+    body[data-theme="gameboy"] .title-main {
+      color: #9bbc0f;
+      text-shadow: 3px 3px 0px #0f380f;
+    }
+
+    body[data-theme="gameboy"] .title-sub {
+      color: #d8f2a0;
+    }
+
+    body[data-theme="gameboy"] .status-strip,
+    body[data-theme="gameboy"] .filter-deck,
+    body[data-theme="gameboy"] .slot-card,
+    body[data-theme="gameboy"] .district-sidebar,
+    body[data-theme="gameboy"] .restaurant-editor,
+    body[data-theme="gameboy"] .sheets-card {
+      background: #c8ceb9;
+      border-color: #0f380f;
+      color: #0f380f;
+    }
+
+    body[data-theme="gameboy"] .filter-deck.has-active-filter {
+      border-color: #8b1e4b;
+      box-shadow: inset 0 0 0 2px rgba(139, 30, 75, 0.25);
+    }
+
+    body[data-theme="gameboy"] .status-badge,
+    body[data-theme="gameboy"] .filter-deck-title,
+    body[data-theme="gameboy"] .slot-label,
+    body[data-theme="gameboy"] .utility-toggle {
+      color: #0f380f;
+    }
+
+    body[data-theme="gameboy"] .blink-dot {
+      background: #8b1e4b;
+      box-shadow: 0 0 6px #8b1e4b;
+    }
+
+    body[data-theme="gameboy"] .pool-stats strong {
+      color: #8b1e4b;
+    }
+
+    body[data-theme="gameboy"] .sync-pill {
+      background: #9bbc0f;
+      border-color: #0f380f;
+      color: #0f380f;
+    }
+
+    body[data-theme="gameboy"] .sync-pill.synced {
+      background: #306230;
+      border-color: #0f380f;
+      color: #e0f8d0;
+    }
+
+    body[data-theme="gameboy"] .sync-pill.error {
+      background: #8b1e4b;
+      border-color: #0f380f;
+      color: #ffffff;
+    }
+
+    body[data-theme="gameboy"] .step-tag {
+      background: #0f380f;
+      color: #9bbc0f;
+      border-color: #0f380f;
+    }
+
+    body[data-theme="gameboy"] .step-tag.step-2 {
+      background: #8b1e4b;
+      color: #f4f7ec;
+      border-color: #0f380f;
+    }
+
+    body[data-theme="gameboy"] .crt-screen {
+      background: #9bbc0f;
+      border-color: #0f380f;
+      box-shadow:
+        inset 0 0 0 3px #306230,
+        inset 0 6px 14px rgba(15, 56, 15, 0.28);
+    }
+
+    body[data-theme="gameboy"] .crt-screen::after {
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(15, 56, 15, 0.08) 0px,
+        rgba(15, 56, 15, 0.08) 2px,
+        transparent 2px,
+        transparent 4px
+      );
+    }
+
+    body[data-theme="gameboy"] .slot-value {
+      color: #0f380f;
+      text-shadow: 2px 2px 0px #8bac0f;
+    }
+
+    body[data-theme="gameboy"] .slot-value.placeholder {
+      color: #306230;
+    }
+
+    body[data-theme="gameboy"] .slot-value.spinning {
+      color: #0f380f;
+    }
+
+    body[data-theme="gameboy"] .slot-meta,
+    body[data-theme="gameboy"] .slot-dishes {
+      color: #0f380f;
+    }
+
+    body[data-theme="gameboy"] .meta-pill {
+      background: #8bac0f;
+      border-color: #0f380f;
+      color: #0f380f;
+    }
+
+    body[data-theme="gameboy"] .meta-pill.price {
+      background: #306230;
+      border-color: #0f380f;
+      color: #e0f8d0;
+    }
+
+    body[data-theme="gameboy"] .px-select,
+    body[data-theme="gameboy"] .px-input,
+    body[data-theme="gameboy"] .candidate-banner {
+      background: #e5ead6;
+      color: #0f380f;
+      border-color: #0f380f;
+    }
+
+    body[data-theme="gameboy"] .candidate-banner strong {
+      color: #8b1e4b;
+    }
+
+    body[data-theme="gameboy"] .candidate-banner.empty-warn {
+      background: #f2dce4;
+      color: #7a1c3b;
+      border-color: #7a1c3b;
+    }
+
+    body[data-theme="gameboy"] .px-btn {
+      border-color: #0f380f;
+      box-shadow:
+        inset -4px -4px 0px rgba(0, 0, 0, 0.22),
+        inset 4px 4px 0px rgba(255, 255, 255, 0.35),
+        4px 4px 0px #0f380f;
+    }
+
+    body[data-theme="gameboy"] .btn-yellow { background: #8b1e4b; color: #f4f7ec; }
+    body[data-theme="gameboy"] .btn-pink   { background: #306230; color: #e0f8d0; }
+    body[data-theme="gameboy"] .btn-cyan   { background: #8bac0f; color: #0f380f; }
+    body[data-theme="gameboy"] .btn-orange { background: #4a7828; color: #f4f7ec; }
+    body[data-theme="gameboy"] .btn-green  { background: #9bbc0f; color: #0f380f; }
+    body[data-theme="gameboy"] .btn-red    { background: #7a1c3b; color: #ffffff; }
+    body[data-theme="gameboy"] .btn-dark   { background: #42473f; color: #eef2e3; }
+
+    body[data-theme="gameboy"] .filter-utility-row,
+    body[data-theme="gameboy"] .gacha-three-header,
+    body[data-theme="gameboy"] .gacha-three-actions,
+    body[data-theme="gameboy"] .rpg-actions,
+    body[data-theme="gameboy"] .manager-footer,
+    body[data-theme="gameboy"] .editor-title-bar {
+      border-color: #306230;
+    }
+
+    body[data-theme="gameboy"] .excluded-bar {
+      background: #e9d5dc;
+      border-color: #8b1e4b;
+    }
+
+    body[data-theme="gameboy"] .excluded-label { color: #7a1c3b; }
+    body[data-theme="gameboy"] .excluded-chip {
+      background: #8b1e4b;
+      color: #ffffff;
+      border-color: #0f380f;
+    }
+
+    body[data-theme="gameboy"] .rpg-dialogue {
+      background: #9bbc0f;
+      border-color: #0f380f;
+      box-shadow: 0 0 0 4px #306230;
+    }
+
+    body[data-theme="gameboy"] .rpg-avatar {
+      background: #8bac0f;
+      border-color: #0f380f;
+    }
+
+    body[data-theme="gameboy"] .rpg-headline,
+    body[data-theme="gameboy"] .rpg-dishes,
+    body[data-theme="gameboy"] .rpg-subtext {
+      color: #0f380f;
+    }
+
+    body[data-theme="gameboy"] .gacha-three-panel {
+      background: #b9c39b;
+      border-color: #0f380f;
+      box-shadow: 0 0 0 4px #306230;
+    }
+
+    body[data-theme="gameboy"] .gacha-three-title {
+      color: #0f380f;
+    }
+
+    body[data-theme="gameboy"] .gacha-card {
+      background: #9bbc0f;
+      border-color: #0f380f;
+      box-shadow: inset 0 0 0 2px #306230, 4px 4px 0px #0f380f;
+    }
+
+    body[data-theme="gameboy"] .gacha-card.chosen {
+      background: #c7e05a;
+      box-shadow: 0 0 0 3px #8b1e4b, 4px 4px 0px #0f380f;
+    }
+
+    body[data-theme="gameboy"] .gacha-option-badge {
+      background: #0f380f;
+      color: #9bbc0f;
+      border-color: #0f380f;
+    }
+
+    body[data-theme="gameboy"] .gacha-district-badge {
+      background: #306230;
+      color: #e0f8d0;
+      border-color: #0f380f;
+    }
+
+    body[data-theme="gameboy"] .gacha-rest-name,
+    body[data-theme="gameboy"] .gacha-card.rolling .gacha-rest-name {
+      color: #0f380f;
+      text-shadow: 1px 1px 0px #8bac0f;
+    }
+
+    body[data-theme="gameboy"] .gacha-dishes {
+      color: #0f380f;
+    }
+
+    body[data-theme="gameboy"] .tab-btn {
+      background: #b6bca8;
+      color: #306230;
+      border-color: #0f380f;
+    }
+
+    body[data-theme="gameboy"] .tab-btn.active {
+      background: #d7dbd0;
+      color: #0f380f;
+    }
+
+    body[data-theme="gameboy"] .history-item,
+    body[data-theme="gameboy"] .district-row,
+    body[data-theme="gameboy"] .rest-item {
+      background: #e5ead6;
+      border-color: #0f380f;
+      color: #0f380f;
+    }
+
+    body[data-theme="gameboy"] .district-row.selected {
+      background: #9bbc0f;
+      border-color: #0f380f;
+    }
+
+    body[data-theme="gameboy"] .district-count { color: #306230; }
+    body[data-theme="gameboy"] .history-district { background: #306230; color: #e0f8d0; }
+    body[data-theme="gameboy"] .history-rest { color: #0f380f; }
+    body[data-theme="gameboy"] .history-dish,
+    body[data-theme="gameboy"] .rest-info-dishes { color: #306230; }
+    body[data-theme="gameboy"] .tiny-map-link {
+      background: #8bac0f;
+      color: #0f380f;
+      border-color: #0f380f;
+    }
+
+    body[data-theme="gameboy"] .sheets-status-box {
+      background: #e5ead6;
+      border-color: #0f380f;
+      color: #0f380f;
+    }
+
+    body[data-theme="gameboy"] .sheets-table-preview th {
+      background: #306230;
+      color: #e0f8d0;
+      border-color: #0f380f;
+    }
+
+    body[data-theme="gameboy"] .sheets-table-preview td {
+      background: #e5ead6;
+      color: #0f380f;
+      border-color: #306230;
+    }
+
+    body[data-theme="gameboy"] .empty-msg {
+      border-color: #306230;
+      color: #306230;
+    }
+
+    body[data-theme="gameboy"] input[type="checkbox"] {
+      accent-color: #8b1e4b;
+    }
+
+    /* =========================================================
+       RETRO THEME 3: FAMICOM RED & WHITE (紅白機)
+       ========================================================= */
+    body[data-theme="famicom"] {
+      --bg-dark: #ebe4d1;
+      --bg-grid: #ddd3b8;
+      --cabinet-body: #f7f3e8;
+      --cabinet-border: #3a0d16;
+      --cabinet-highlight: #ffffff;
+      --screen-bg: #1a0d11;
+      --screen-inner: #2a141b;
+      --accent-yellow: #eab308;
+      --accent-orange: #d9532f;
+      --accent-red: #a61c31;
+      --accent-green: #2a8a52;
+      --accent-cyan: #2b5b84;
+      --accent-pink: #a61c31;
+      --text-main: #2b1116;
+      --text-dim: #6e454d;
+    }
+
+    body[data-theme="famicom"] .pixel-box {
+      border-color: #3a0d16;
+      box-shadow:
+        inset -4px -4px 0px rgba(90, 18, 32, 0.16),
+        inset 4px 4px 0px rgba(255, 255, 255, 0.7),
+        6px 6px 0px rgba(58, 13, 22, 0.4);
+    }
+
+    body[data-theme="famicom"] .marquee {
+      background: linear-gradient(180deg, #a61c31 0%, #741020 100%);
+    }
+
+    body[data-theme="famicom"] .title-main {
+      color: #f4c430;
+      text-shadow: 3px 3px 0px #3a0d16;
+    }
+
+    body[data-theme="famicom"] .title-sub {
+      color: #fff3d1;
+    }
+
+    body[data-theme="famicom"] .status-strip,
+    body[data-theme="famicom"] .filter-deck,
+    body[data-theme="famicom"] .slot-card,
+    body[data-theme="famicom"] .district-sidebar,
+    body[data-theme="famicom"] .restaurant-editor,
+    body[data-theme="famicom"] .sheets-card {
+      background: #efe7d5;
+      border-color: #3a0d16;
+      color: #2b1116;
+    }
+
+    body[data-theme="famicom"] .filter-deck.has-active-filter {
+      border-color: #a61c31;
+      box-shadow: inset 0 0 0 2px rgba(166, 28, 49, 0.22);
+    }
+
+    body[data-theme="famicom"] .status-badge { color: #8c1629; font-weight: bold; }
+    body[data-theme="famicom"] .blink-dot {
+      background: #a61c31;
+      box-shadow: 0 0 6px #a61c31;
+    }
+
+    body[data-theme="famicom"] .filter-deck-title { color: #8c1629; }
+    body[data-theme="famicom"] .slot-label { color: #3a0d16; }
+    body[data-theme="famicom"] .utility-toggle { color: #2b1116; }
+    body[data-theme="famicom"] .pool-stats strong { color: #a61c31; }
+
+    body[data-theme="famicom"] .sync-pill {
+      background: #fff9ec;
+      border-color: #8c1629;
+      color: #8c1629;
+    }
+
+    body[data-theme="famicom"] .sync-pill.synced {
+      background: #2a8a52;
+      border-color: #1a5432;
+      color: #ffffff;
+    }
+
+    body[data-theme="famicom"] .sync-pill.error {
+      background: #a61c31;
+      border-color: #3a0d16;
+      color: #ffffff;
+    }
+
+    body[data-theme="famicom"] .step-tag {
+      background: #a61c31;
+      color: #f4c430;
+      border-color: #3a0d16;
+    }
+
+    body[data-theme="famicom"] .step-tag.step-2 {
+      background: #d9a01b;
+      color: #2b1116;
+      border-color: #3a0d16;
+    }
+
+    body[data-theme="famicom"] .crt-screen {
+      background: #1a0d11;
+      border-color: #3a0d16;
+      box-shadow:
+        inset 0 0 0 3px #6b1d2c,
+        inset 0 6px 18px rgba(0, 0, 0, 0.7);
+    }
+
+    body[data-theme="famicom"] .slot-value {
+      color: #ffd43b;
+    }
+
+    body[data-theme="famicom"] .slot-value.placeholder {
+      color: #9e757e;
+    }
+
+    body[data-theme="famicom"] .meta-pill {
+      background: #5c1623;
+      border-color: #8f2639;
+      color: #fff3d1;
+    }
+
+    body[data-theme="famicom"] .meta-pill.price {
+      background: #eab308;
+      border-color: #855f00;
+      color: #2b1116;
+      font-weight: bold;
+    }
+
+    body[data-theme="famicom"] .px-select,
+    body[data-theme="famicom"] .px-input,
+    body[data-theme="famicom"] .candidate-banner {
+      background: #fffcf5;
+      color: #2b1116;
+      border-color: #3a0d16;
+    }
+
+    body[data-theme="famicom"] .candidate-banner strong {
+      color: #a61c31;
+    }
+
+    body[data-theme="famicom"] .candidate-banner.empty-warn {
+      background: #fde8ec;
+      color: #8c1629;
+      border-color: #a61c31;
+    }
+
+    body[data-theme="famicom"] .px-btn {
+      border-color: #3a0d16;
+      box-shadow:
+        inset -4px -4px 0px rgba(0, 0, 0, 0.22),
+        inset 4px 4px 0px rgba(255, 255, 255, 0.4),
+        4px 4px 0px #3a0d16;
+    }
+
+    body[data-theme="famicom"] .btn-yellow { background: #eab308; color: #2b1116; }
+    body[data-theme="famicom"] .btn-pink   { background: #a61c31; color: #ffffff; }
+    body[data-theme="famicom"] .btn-cyan   { background: #2b5b84; color: #ffffff; }
+    body[data-theme="famicom"] .btn-orange { background: #d9532f; color: #ffffff; }
+    body[data-theme="famicom"] .btn-green  { background: #2a8a52; color: #ffffff; }
+    body[data-theme="famicom"] .btn-red    { background: #8c1629; color: #ffffff; }
+    body[data-theme="famicom"] .btn-dark   { background: #5c1623; color: #fdf6e3; }
+
+    body[data-theme="famicom"] .filter-utility-row,
+    body[data-theme="famicom"] .gacha-three-header,
+    body[data-theme="famicom"] .gacha-three-actions,
+    body[data-theme="famicom"] .manager-footer,
+    body[data-theme="famicom"] .editor-title-bar {
+      border-color: #c7b59a;
+    }
+
+    body[data-theme="famicom"] .excluded-bar {
+      background: #fae3e7;
+      border-color: #a61c31;
+    }
+
+    body[data-theme="famicom"] .excluded-label { color: #8c1629; }
+    body[data-theme="famicom"] .excluded-chip {
+      background: #a61c31;
+      color: #ffffff;
+      border-color: #3a0d16;
+    }
+
+    body[data-theme="famicom"] .rpg-dialogue {
+      background: #1a0d11;
+      border-color: #eab308;
+      box-shadow: 0 0 0 4px #3a0d16;
+    }
+
+    body[data-theme="famicom"] .rpg-avatar {
+      background: #741020;
+      border-color: #eab308;
+    }
+
+    body[data-theme="famicom"] .rpg-dishes { color: #ffd89b; }
+    body[data-theme="famicom"] .rpg-subtext { color: #f7ecee; }
+
+    body[data-theme="famicom"] .gacha-three-panel {
+      background: #efe7d5;
+      border-color: #a61c31;
+      box-shadow: 0 0 0 4px #3a0d16;
+    }
+
+    body[data-theme="famicom"] .gacha-three-title {
+      color: #8c1629;
+    }
+
+    body[data-theme="famicom"] .gacha-card {
+      background: #1c0e13;
+      border-color: #3a0d16;
+      box-shadow: inset 0 0 0 2px #7a1c2e, 4px 4px 0px #3a0d16;
+    }
+
+    body[data-theme="famicom"] .gacha-card.chosen {
+      background: #142a1e;
+      box-shadow: 0 0 0 3px #2a8a52, 4px 4px 0px #3a0d16;
+    }
+
+    body[data-theme="famicom"] .gacha-option-badge {
+      background: #eab308;
+      color: #2b1116;
+      border-color: #3a0d16;
+    }
+
+    body[data-theme="famicom"] .gacha-district-badge {
+      background: #a61c31;
+      color: #ffffff;
+      border-color: #3a0d16;
+    }
+
+    body[data-theme="famicom"] .tab-btn {
+      background: #dfd5be;
+      color: #6e454d;
+      border-color: #3a0d16;
+    }
+
+    body[data-theme="famicom"] .tab-btn.active {
+      background: #f7f3e8;
+      color: #a61c31;
+    }
+
+    body[data-theme="famicom"] .history-item,
+    body[data-theme="famicom"] .district-row,
+    body[data-theme="famicom"] .rest-item {
+      background: #fffcf5;
+      border-color: #3a0d16;
+      color: #2b1116;
+    }
+
+    body[data-theme="famicom"] .district-row.selected {
+      background: #fae3b0;
+      border-color: #a61c31;
+    }
+
+    body[data-theme="famicom"] .district-count { color: #8c1629; }
+    body[data-theme="famicom"] .history-district { background: #a61c31; color: #ffffff; }
+    body[data-theme="famicom"] .history-rest { color: #3a0d16; }
+    body[data-theme="famicom"] .history-dish,
+    body[data-theme="famicom"] .rest-info-dishes { color: #6e454d; }
+    body[data-theme="famicom"] .tiny-map-link {
+      background: #2b5b84;
+      color: #ffffff;
+      border-color: #3a0d16;
+    }
+
+    body[data-theme="famicom"] .sheets-status-box {
+      background: #fffcf5;
+      border-color: #8c1629;
+      color: #2b1116;
+    }
+
+    body[data-theme="famicom"] .sheets-table-preview th {
+      background: #8c1629;
+      color: #f4c430;
+      border-color: #3a0d16;
+    }
+
+    body[data-theme="famicom"] .sheets-table-preview td {
+      background: #fffcf5;
+      color: #2b1116;
+      border-color: #c7b59a;
+    }
+
+    body[data-theme="famicom"] .empty-msg {
+      border-color: #b89e8c;
+      color: #6e454d;
+    }
+
+    body[data-theme="famicom"] input[type="checkbox"] {
+      accent-color: #a61c31;
+    }
   </style>
 </head>
 <body>
@@ -1170,12 +1985,13 @@
         </svg>
         <div>
           <h1 class="title-main">香港午餐抽籤機</h1>
-          <div class="title-sub">HK LUNCH GACHA // 8-BIT EDITION v2.2</div>
+          <div class="title-sub">HK LUNCH GACHA // 8-BIT EDITION v3.0</div>
         </div>
       </div>
 
       <div class="header-actions">
         <button id="soundToggleBtn" class="px-btn px-btn-sm btn-cyan" type="button">🔊 音效：開</button>
+        <button id="themeToggleBtn" class="px-btn px-btn-sm btn-yellow" type="button">🎨 街機紫</button>
         <button id="quickSyncBtn" class="px-btn px-btn-sm btn-green" type="button" style="display:none;">🔄 同步名單</button>
         <button id="openSheetsQuickBtn" class="px-btn px-btn-sm btn-dark" type="button">☁️ Sheets 同步</button>
       </div>
@@ -1269,12 +2085,33 @@
         </section>
       </div>
 
-      <!-- Big Auto Combo Button -->
+      <!-- Big Auto Combo & 3-Choice Gacha Deck -->
       <div class="control-deck">
-        <button id="comboDrawBtn" class="px-btn btn-yellow combo-btn" type="button">
-          ⚡ 一鍵連抽（地區 ➔ 餐廳）
-        </button>
+        <div class="control-deck-grid">
+          <button id="comboDrawBtn" class="px-btn btn-yellow combo-btn" type="button">
+            ⚡ 一鍵連抽（地區 ➔ 餐廳）
+          </button>
+          <button id="threeGachaBtn" class="px-btn btn-pink combo-btn" type="button">
+            🎰 3 選 1 扭蛋
+          </button>
+        </div>
       </div>
+
+      <!-- 3-Choice Gacha Panel -->
+      <section id="gachaThreePanel" class="gacha-three-panel" aria-live="polite">
+        <div class="gacha-three-header">
+          <div class="gacha-three-title-wrap">
+            <span class="gacha-three-title">🎰 3 選 1 扭蛋</span>
+            <span id="gachaThreeScope" class="meta-pill">全池隨機</span>
+          </div>
+          <button id="closeThreeGachaBtn" class="px-btn px-btn-sm btn-dark" type="button">✕ 收起</button>
+        </div>
+        <div id="gachaThreeGrid" class="gacha-three-grid"></div>
+        <div class="gacha-three-actions">
+          <button id="shareThreeGachaBtn" class="px-btn px-btn-sm btn-yellow" type="button">📤 分享 3 選 1 投票</button>
+          <button id="rerollThreeGachaBtn" class="px-btn px-btn-sm btn-cyan" type="button">🔄 再扭 3 間</button>
+        </div>
+      </section>
 
       <!-- RPG Verdict Dialogue -->
       <div id="rpgDialogue" class="rpg-dialogue">
@@ -1288,7 +2125,7 @@
         </div>
         <div class="rpg-actions">
           <a id="mapsLinkBtn" class="px-btn px-btn-sm btn-cyan" href="#" target="_blank" rel="noopener noreferrer">📍 Maps 睇路</a>
-          <button id="copyInviteBtn" class="px-btn px-btn-sm btn-yellow" type="button">📋 複製約飯</button>
+          <button id="copyInviteBtn" class="px-btn px-btn-sm btn-yellow" type="button">📤 分享餐廳</button>
           <button id="excludeAndRerollBtn" class="px-btn px-btn-sm btn-red" type="button">🚫 唔想食・換一間</button>
           <button id="rerollRestBtn" class="px-btn px-btn-sm btn-green" type="button">🔄 再抽呢區</button>
         </div>
@@ -1420,7 +2257,7 @@
       </div>
     </section>
 
-    <div class="footer-note">PRESS START TO EAT • Maps 帶路 · 一鍵約飯 · 防重複及今日剔除 • 祝你今日食到好嘢！</div>
+    <div class="footer-note">PRESS START TO EAT • 3 選 1 扭蛋 · 復古換皮 · Maps 帶路 · 防重複 • 祝你今日食到好嘢！</div>
   </div>
 
   <script>
@@ -1437,6 +2274,28 @@
     const STORAGE_KEY_SHEET_URL = 'hk_lunch_gacha_sheet_url_v3';
     const STORAGE_KEY_AVOID_REPEAT = 'hk_lunch_gacha_avoid_repeat_v6';
     const STORAGE_KEY_EXCLUDED_TODAY = 'hk_lunch_gacha_excluded_today_v6';
+    const STORAGE_KEY_THEME = 'hk_lunch_gacha_theme_v9';
+
+    const RETRO_THEMES = [
+      {
+        id: 'arcade',
+        label: '🎨 街機紫',
+        metaColor: '#241b47',
+        confetti: ['#ffd43b', '#ff4757', '#2ed573', '#25ccf7', '#ff8c32', '#ffffff']
+      },
+      {
+        id: 'gameboy',
+        label: '🎨 Game Boy',
+        metaColor: '#306230',
+        confetti: ['#0f380f', '#306230', '#8bac0f', '#9bbc0f', '#8b1e4b', '#e0f8d0']
+      },
+      {
+        id: 'famicom',
+        label: '🎨 紅白機',
+        metaColor: '#741020',
+        confetti: ['#eab308', '#a61c31', '#f7f3e8', '#2b5b84', '#d9532f', '#ffffff']
+      }
+    ];
 
     const DEFAULT_DATA = [
       {
@@ -1682,10 +2541,51 @@
     let excludedToday = loadExcludedToday();
     let soundEnabled = true;
     let isSpinning = false;
+    let activeThemeId = loadThemeId();
     let selectedDistrictId = null;
+    let isManualDistrictLock = false;
     let lastDrawnResult = null;
+    let threeGachaResults = [];
+    let threeGachaScopeLabel = '全池隨機';
     let copyResetTimer = null;
+    let threeShareResetTimer = null;
     let editingDistrictId = districtsData[0]?.id || null;
+
+    function loadThemeId() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_THEME);
+        if (RETRO_THEMES.some(t => t.id === saved)) return saved;
+      } catch (e) {}
+      return 'arcade';
+    }
+
+    function applyTheme(themeId, persist = true) {
+      const theme = RETRO_THEMES.find(t => t.id === themeId) || RETRO_THEMES[0];
+      activeThemeId = theme.id;
+      if (theme.id === 'arcade') {
+        document.body.removeAttribute('data-theme');
+      } else {
+        document.body.setAttribute('data-theme', theme.id);
+      }
+      if (el.themeToggleBtn) {
+        el.themeToggleBtn.textContent = theme.label;
+      }
+      const metaTheme = document.getElementById('themeColorMeta');
+      if (metaTheme) {
+        metaTheme.setAttribute('content', theme.metaColor);
+      }
+      if (persist) {
+        try { localStorage.setItem(STORAGE_KEY_THEME, theme.id); } catch (e) {}
+      }
+    }
+
+    function cycleTheme() {
+      const idx = RETRO_THEMES.findIndex(t => t.id === activeThemeId);
+      const next = RETRO_THEMES[(idx + 1) % RETRO_THEMES.length];
+      applyTheme(next.id, true);
+      sfxDistrictLock();
+      el.machineStatus.textContent = `THEME — 已切換主機外觀：${next.label.replace(/^🎨\s*/, '')}！`;
+    }
 
     function getTodayDateKey() {
       const now = new Date();
@@ -1808,6 +2708,35 @@
       } catch (e) {
         return false;
       }
+    }
+
+    function canUseWebShare() {
+      return typeof navigator !== 'undefined' && typeof navigator.share === 'function';
+    }
+
+    function getShareButtonLabel() {
+      return canUseWebShare() ? '📤 分享餐廳' : '📋 複製約飯';
+    }
+
+    function getThreeShareButtonLabel() {
+      return canUseWebShare() ? '📤 分享 3 選 1 投票' : '📋 複製 3 選 1 投票';
+    }
+
+    function buildThreeGachaVoteMessage(items, scopeLabel) {
+      const optionIcons = ['🅰️', '🅱️', '🅲'];
+      const optionLetters = ['A', 'B', 'C'];
+      const lines = [`🎰 今日 LUNCH 3 選 1 投票！（${scopeLabel}）`, ''];
+      items.forEach((entry, i) => {
+        const badge = optionIcons[i] || `${i + 1}.`;
+        const mapsUrl = buildGoogleMapsUrl(entry.district.name, entry.rest.name);
+        lines.push(`${badge}【${entry.district.name}】${entry.rest.name}（${entry.rest.cuisine} · ${entry.rest.price}）`);
+        if (entry.rest.dishes) lines.push(`🍽️ 必試：${entry.rest.dishes}`);
+        lines.push(`🗺️ ${mapsUrl}`);
+        lines.push('');
+      });
+      const choiceList = optionLetters.slice(0, items.length).join(' / ');
+      lines.push(`大家想食邊間？留言投 ${choiceList}！🙌`);
+      return lines.join('\n');
     }
 
     function loadData() {
@@ -2161,7 +3090,8 @@
     resizeCanvas();
 
     function launchPixelConfetti() {
-      const colors = ['#ffd43b', '#ff4757', '#2ed573', '#25ccf7', '#ff8c32', '#ffffff'];
+      const activeThemeObj = RETRO_THEMES.find(t => t.id === activeThemeId) || RETRO_THEMES[0];
+      const colors = activeThemeObj.confetti;
       for (let i = 0; i < 65; i++) {
         confettiParticles.push({
           x: window.innerWidth * (0.25 + Math.random() * 0.5),
@@ -2204,6 +3134,7 @@
     // =========================================================
     const el = {
       soundToggleBtn: document.getElementById('soundToggleBtn'),
+      themeToggleBtn: document.getElementById('themeToggleBtn'),
       quickSyncBtn: document.getElementById('quickSyncBtn'),
       openSheetsQuickBtn: document.getElementById('openSheetsQuickBtn'),
       machineStatus: document.getElementById('machineStatus'),
@@ -2230,6 +3161,13 @@
       drawDistrictBtn: document.getElementById('drawDistrictBtn'),
       drawRestaurantBtn: document.getElementById('drawRestaurantBtn'),
       comboDrawBtn: document.getElementById('comboDrawBtn'),
+      threeGachaBtn: document.getElementById('threeGachaBtn'),
+      gachaThreePanel: document.getElementById('gachaThreePanel'),
+      gachaThreeScope: document.getElementById('gachaThreeScope'),
+      gachaThreeGrid: document.getElementById('gachaThreeGrid'),
+      closeThreeGachaBtn: document.getElementById('closeThreeGachaBtn'),
+      shareThreeGachaBtn: document.getElementById('shareThreeGachaBtn'),
+      rerollThreeGachaBtn: document.getElementById('rerollThreeGachaBtn'),
       rpgDialogue: document.getElementById('rpgDialogue'),
       rpgIcon: document.getElementById('rpgIcon'),
       rpgHeadline: document.getElementById('rpgHeadline'),
@@ -2487,6 +3425,13 @@
       }
     }
 
+    function updateThreeGachaButtonLabel() {
+      const lockedDist = isManualDistrictLock ? getDistrictById(selectedDistrictId) : null;
+      el.threeGachaBtn.textContent = lockedDist
+        ? `🎰【${lockedDist.name}】3 選 1 扭蛋`
+        : '🎰 3 選 1 扭蛋';
+    }
+
     function setControlsDisabled(disabled) {
       el.drawDistrictBtn.disabled = disabled;
       el.comboDrawBtn.disabled = disabled;
@@ -2502,6 +3447,13 @@
       el.rerollRestBtn.disabled = disabled || !dist || candidates.length === 0;
       el.excludeAndRerollBtn.disabled = disabled || !lastDrawnResult;
       el.copyInviteBtn.disabled = disabled || !lastDrawnResult;
+      el.threeGachaBtn.disabled = disabled;
+      el.rerollThreeGachaBtn.disabled = disabled;
+      el.closeThreeGachaBtn.disabled = disabled;
+      el.shareThreeGachaBtn.disabled = disabled || threeGachaResults.length === 0;
+      el.gachaThreeGrid.querySelectorAll('.gacha-pick-btn').forEach(btn => {
+        btn.disabled = disabled;
+      });
     }
 
     // =========================================================
@@ -2561,6 +3513,9 @@
         if (freshDistricts.length > 0) pool = freshDistricts;
       }
 
+      isManualDistrictLock = false;
+      updateThreeGachaButtonLabel();
+      el.gachaThreePanel.classList.remove('show');
       el.rpgDialogue.classList.remove('show');
       el.restaurantCard.classList.remove('winner-glow', 'active-glow');
       el.restaurantValue.textContent = '等待地區...';
@@ -2611,6 +3566,7 @@
         return;
       }
 
+      el.gachaThreePanel.classList.remove('show');
       el.rpgDialogue.classList.remove('show');
       el.machineStatus.textContent = drawInfo.avoidedCount > 0
         ? `SPINNING — 正在【${district.name}】避開近期紀錄抽午餐...`
@@ -2659,7 +3615,7 @@
         clearTimeout(copyResetTimer);
         copyResetTimer = null;
       }
-      el.copyInviteBtn.textContent = '📋 複製約飯';
+      el.copyInviteBtn.textContent = getShareButtonLabel();
 
       const remainingOthers = getMatchingRestaurantsInDistrict(district)
         .filter(r => r.name !== rest.name);
@@ -2668,6 +3624,261 @@
         : '🚫 今日唔想食';
 
       el.rpgDialogue.classList.add('show');
+    }
+
+    // =========================================================
+    // 9B. 3-Choice Gacha Mode (3 選 1 扭蛋)
+    // =========================================================
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function getThreeGachaPoolInfo() {
+      const lockedDist = isManualDistrictLock ? getDistrictById(selectedDistrictId) : null;
+      const targetDistricts = lockedDist ? [lockedDist] : getEligibleDistricts();
+      const scopeLabel = lockedDist ? `已鎖定【${lockedDist.name}】` : '全池隨機';
+      const allEntries = [];
+
+      targetDistricts.forEach(d => {
+        getMatchingRestaurantsInDistrict(d).forEach(r => {
+          const parsed = parseRestaurantFields(r);
+          allEntries.push({
+            key: makeRestKey(d.name, parsed.name),
+            district: d,
+            rest: parsed
+          });
+        });
+      });
+
+      return { allEntries, scopeLabel, isLocked: !!lockedDist };
+    }
+
+    function pickDistinctThree(allEntries, preferDifferentDistricts, avoidKeysSet) {
+      if (allEntries.length === 0) return [];
+      const recentKeys = avoidRepeatEnabled ? getRecentHistoryKeys(3) : new Set();
+
+      // Priority tiers:
+      // 1) neither recent nor in previous 3-choice roll
+      // 2) not recent (even if shown in previous 3-choice roll)
+      // 3) remaining entries (graceful fallback)
+      const tier1 = [];
+      const tier2 = [];
+      const tier3 = [];
+      allEntries.forEach(e => {
+        const isRecent = recentKeys.has(e.key);
+        const isPrev = avoidKeysSet && avoidKeysSet.has(e.key);
+        if (!isRecent && !isPrev) tier1.push(e);
+        else if (!isRecent) tier2.push(e);
+        else tier3.push(e);
+      });
+
+      const chosen = [];
+      const usedKeys = new Set();
+      const usedDistrictIds = new Set();
+
+      function pickFromList(list, requireNewDistrict) {
+        for (const item of shuffleArray(list)) {
+          if (chosen.length >= 3) break;
+          if (usedKeys.has(item.key)) continue;
+          if (requireNewDistrict && usedDistrictIds.has(item.district.id)) continue;
+          chosen.push(item);
+          usedKeys.add(item.key);
+          usedDistrictIds.add(item.district.id);
+        }
+      }
+
+      if (preferDifferentDistricts) {
+        pickFromList(tier1, true);
+        pickFromList(tier2, true);
+        pickFromList(tier3, true);
+      }
+      // Top up if fewer than 3 distinct districts were available
+      pickFromList(tier1, false);
+      pickFromList(tier2, false);
+      pickFromList(tier3, false);
+
+      return chosen;
+    }
+
+    function renderThreeGachaCards(items, lockedStates, chosenIndex = -1) {
+      const labels = ['OPTION A', 'OPTION B', 'OPTION C'];
+      el.gachaThreeGrid.innerHTML = '';
+
+      items.forEach((entry, idx) => {
+        const isLocked = lockedStates[idx];
+        const card = document.createElement('div');
+        card.className = 'gacha-card ' + (
+          chosenIndex === idx ? 'chosen' : (isLocked ? 'locked' : 'rolling')
+        );
+        card.dataset.idx = String(idx);
+
+        if (!isLocked) {
+          card.innerHTML = `
+            <div class="gacha-card-top">
+              <span class="gacha-option-badge">${labels[idx]}</span>
+              <span class="gacha-district-badge">${escapeHtml(entry.district.name)}</span>
+            </div>
+            <div class="gacha-rest-name">${escapeHtml(entry.rest.name)}</div>
+            <div class="gacha-meta-row"><span class="meta-pill">ROLLING...</span></div>
+            <div class="gacha-dishes">正在扭蛋抽取中...</div>
+            <div class="gacha-card-actions">
+              <button class="px-btn px-btn-sm btn-green gacha-pick-btn" type="button" disabled>⏳ 抽取中</button>
+              <a class="px-btn px-btn-sm btn-cyan" href="#" style="pointer-events:none; opacity:0.5;">📍 地圖</a>
+            </div>
+          `;
+        } else {
+          const isPicked = chosenIndex === idx;
+          card.innerHTML = `
+            <div class="gacha-card-top">
+              <span class="gacha-option-badge">${labels[idx]}</span>
+              <span class="gacha-district-badge">${escapeHtml(entry.district.name)}</span>
+            </div>
+            <div class="gacha-rest-name">${escapeHtml(entry.rest.name)}</div>
+            <div class="gacha-meta-row">
+              <span class="meta-pill">${escapeHtml(entry.rest.cuisine)}</span>
+              <span class="meta-pill price">${escapeHtml(entry.rest.price)}</span>
+            </div>
+            <div class="gacha-dishes">${entry.rest.dishes ? `🍽️ 招牌：${escapeHtml(entry.rest.dishes)}` : ''}</div>
+            <div class="gacha-card-actions">
+              <button class="px-btn px-btn-sm ${isPicked ? 'btn-yellow' : 'btn-green'} gacha-pick-btn" type="button" data-pick-idx="${idx}">
+                ${isPicked ? '🏆 已拍板' : '✅ 就食呢間'}
+              </button>
+              <a class="px-btn px-btn-sm btn-cyan" href="${buildGoogleMapsUrl(entry.district.name, entry.rest.name)}" target="_blank" rel="noopener noreferrer">📍 地圖</a>
+            </div>
+          `;
+        }
+
+        el.gachaThreeGrid.appendChild(card);
+      });
+
+      el.gachaThreeGrid.querySelectorAll('.gacha-pick-btn[data-pick-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.dataset.pickIdx, 10);
+          selectThreeGachaWinner(idx);
+        });
+      });
+    }
+
+    function runThreeGacha(isReroll = false) {
+      if (isSpinning) return;
+      const { allEntries, scopeLabel, isLocked } = getThreeGachaPoolInfo();
+      if (allEntries.length === 0) {
+        alert(hasActiveFilter() || excludedToday.length > 0
+          ? '喺目前嘅篩選或今日剔除名單下，冇任何符合條件嘅餐廳！請放寬條件或還原剔除名單。'
+          : '抽籤池冇任何已剔選而且有餐廳嘅地區！請去「名單檢視 & 編輯」剔選或同步 Google Sheets。');
+        return;
+      }
+
+      const prevKeys = isReroll ? new Set(threeGachaResults.map(e => e.key)) : new Set();
+      const finalItems = pickDistinctThree(allEntries, !isLocked, prevKeys);
+      const count = finalItems.length;
+
+      threeGachaResults = [];
+      threeGachaScopeLabel = scopeLabel;
+      isSpinning = true;
+      setControlsDisabled(true);
+
+      el.rpgDialogue.classList.remove('show');
+      el.gachaThreeScope.textContent = count < 3
+        ? `${scopeLabel}（共 ${count} 間符合）`
+        : scopeLabel;
+      el.shareThreeGachaBtn.textContent = getThreeShareButtonLabel();
+      el.gachaThreePanel.classList.add('show');
+      el.machineStatus.textContent = `GACHA x${count} — 正在扭出 ${count} 間候選餐廳...`;
+
+      const lockTimes = [620, 1020, 1420];
+      const lockedStates = finalItems.map(() => false);
+      const previewItems = finalItems.map(() => allEntries[Math.floor(Math.random() * allEntries.length)]);
+      let elapsed = 0;
+      let step = 0;
+      const tickMs = 75;
+
+      function tick() {
+        elapsed += tickMs;
+        let justLocked = false;
+
+        for (let i = 0; i < count; i++) {
+          if (!lockedStates[i] && elapsed >= lockTimes[i]) {
+            lockedStates[i] = true;
+            previewItems[i] = finalItems[i];
+            justLocked = true;
+          } else if (!lockedStates[i]) {
+            previewItems[i] = allEntries[Math.floor(Math.random() * allEntries.length)];
+          }
+        }
+
+        renderThreeGachaCards(previewItems, lockedStates, -1);
+
+        if (lockedStates.every(Boolean)) {
+          isSpinning = false;
+          threeGachaResults = finalItems;
+          sfxVictory();
+          launchPixelConfetti();
+          el.machineStatus.textContent = `GACHA READY — 已抽出 ${count} 間候選！撳「就食呢間」拍板或分享投票`;
+          setControlsDisabled(false);
+          return;
+        }
+
+        if (justLocked) {
+          sfxDistrictLock();
+        } else {
+          sfxTick(step++);
+        }
+
+        setTimeout(tick, tickMs);
+      }
+
+      renderThreeGachaCards(previewItems, lockedStates, -1);
+      setTimeout(tick, tickMs);
+    }
+
+    function selectThreeGachaWinner(idx) {
+      if (isSpinning) return;
+      const entry = threeGachaResults[idx];
+      if (!entry) return;
+
+      const { district, rest } = entry;
+      selectedDistrictId = district.id;
+      el.manualDistrictSelect.value = district.id;
+
+      // Sync Step 1 & Step 2 CRT screens
+      el.districtValue.textContent = district.name;
+      el.districtValue.className = 'slot-value';
+      el.districtCard.classList.add('winner-glow');
+
+      el.restaurantValue.textContent = rest.name;
+      el.restaurantValue.className = 'slot-value';
+      el.restaurantMeta.innerHTML = `
+        <span class="meta-pill">${escapeHtml(rest.cuisine)}</span>
+        <span class="meta-pill price">${escapeHtml(rest.price)}</span>
+      `;
+      el.restaurantDishes.textContent = rest.dishes ? `🍽️ 招牌：${rest.dishes}` : '';
+      el.restaurantCard.classList.add('winner-glow');
+
+      lastDrawnResult = {
+        districtId: district.id,
+        districtName: district.name,
+        rest
+      };
+
+      renderThreeGachaCards(threeGachaResults, threeGachaResults.map(() => true), idx);
+      addHistoryEntry(district, rest);
+      updateFilterUIAndStats();
+      updateSelectedDistrictAndCandidateUI();
+      showRpgVerdict(district, rest);
+      setControlsDisabled(false);
+      sfxVictory();
+      launchPixelConfetti();
+      el.machineStatus.textContent = `LOCKED — 已拍板去【${district.name}】食「${rest.name}」！`;
+
+      if (window.innerWidth <= 640) {
+        el.rpgDialogue.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
     }
 
     // =========================================================
@@ -2823,6 +4034,7 @@
       updateFilterUIAndStats();
       populateManualDistrictDropdown();
       updateSelectedDistrictAndCandidateUI();
+      updateThreeGachaButtonLabel();
       setControlsDisabled(isSpinning);
       renderManager();
       renderHistory();
@@ -2845,6 +4057,10 @@
       el.soundToggleBtn.textContent = soundEnabled ? '🔊 音效：開' : '🔇 音效：關';
       el.soundToggleBtn.className = 'px-btn px-btn-sm ' + (soundEnabled ? 'btn-cyan' : 'btn-dark');
       if (soundEnabled) sfxClick();
+    });
+
+    el.themeToggleBtn.addEventListener('click', () => {
+      cycleTheme();
     });
 
     el.quickSyncBtn.addEventListener('click', () => {
@@ -2882,6 +4098,45 @@
     el.drawDistrictBtn.addEventListener('click', () => { sfxClick(); runDrawDistrict(false); });
     el.drawRestaurantBtn.addEventListener('click', () => { sfxClick(); runDrawRestaurant(); });
     el.comboDrawBtn.addEventListener('click', () => { sfxClick(); runDrawDistrict(true); });
+    el.threeGachaBtn.addEventListener('click', () => { sfxClick(); runThreeGacha(false); });
+    el.rerollThreeGachaBtn.addEventListener('click', () => { sfxClick(); runThreeGacha(true); });
+    el.closeThreeGachaBtn.addEventListener('click', () => {
+      sfxClick();
+      el.gachaThreePanel.classList.remove('show');
+    });
+
+    el.shareThreeGachaBtn.addEventListener('click', async () => {
+      if (threeGachaResults.length === 0) return;
+      const msg = buildThreeGachaVoteMessage(threeGachaResults, threeGachaScopeLabel);
+
+      if (canUseWebShare()) {
+        try {
+          await navigator.share({
+            title: '今日 LUNCH 3 選 1 投票！',
+            text: msg
+          });
+          sfxDistrictLock();
+          el.machineStatus.textContent = 'SHARED — 已打開系統分享 3 選 1 投票！';
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      const ok = await copyTextToClipboard(msg);
+      if (ok) {
+        sfxDistrictLock();
+        el.shareThreeGachaBtn.textContent = '✅ 已複製投票！';
+        el.machineStatus.textContent = 'COPIED — 3 選 1 投票訊息已複製，可直接貼落群組！';
+        if (threeShareResetTimer) clearTimeout(threeShareResetTimer);
+        threeShareResetTimer = setTimeout(() => {
+          el.shareThreeGachaBtn.textContent = getThreeShareButtonLabel();
+          threeShareResetTimer = null;
+        }, 2000);
+      } else {
+        alert('無法自動複製，請手動複製以下訊息：\n\n' + msg);
+      }
+    });
     el.avoidRepeatToggle.addEventListener('change', () => {
       avoidRepeatEnabled = el.avoidRepeatToggle.checked;
       saveAvoidRepeat();
@@ -2896,7 +4151,23 @@
 
     el.copyInviteBtn.addEventListener('click', async () => {
       if (!lastDrawnResult) return;
-      const msg = buildInviteMessage(lastDrawnResult.districtName, lastDrawnResult.rest);
+      const { districtName, rest } = lastDrawnResult;
+      const msg = buildInviteMessage(districtName, rest);
+
+      if (canUseWebShare()) {
+        try {
+          await navigator.share({
+            title: `今日 LUNCH：【${districtName}】${rest.name}`,
+            text: msg
+          });
+          sfxDistrictLock();
+          el.machineStatus.textContent = 'SHARED — 已打開系統分享！';
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
       const ok = await copyTextToClipboard(msg);
       if (ok) {
         sfxDistrictLock();
@@ -2904,7 +4175,7 @@
         el.machineStatus.textContent = 'COPIED — 約飯訊息已複製，可直接貼落 WhatsApp！';
         if (copyResetTimer) clearTimeout(copyResetTimer);
         copyResetTimer = setTimeout(() => {
-          el.copyInviteBtn.textContent = '📋 複製約飯';
+          el.copyInviteBtn.textContent = getShareButtonLabel();
           copyResetTimer = null;
         }, 2000);
       } else {
@@ -2945,6 +4216,8 @@
       el.rpgDialogue.classList.remove('show');
       if (!id) {
         selectedDistrictId = null;
+        isManualDistrictLock = false;
+        updateThreeGachaButtonLabel();
         el.districtValue.textContent = '? ? ?';
         el.districtValue.className = 'slot-value placeholder';
         el.districtMeta.textContent = '先抽一個覓食地區';
@@ -2962,6 +4235,8 @@
       const dist = getDistrictById(id);
       if (dist) {
         selectedDistrictId = dist.id;
+        isManualDistrictLock = true;
+        updateThreeGachaButtonLabel();
         el.districtValue.textContent = dist.name;
         el.districtValue.className = 'slot-value';
         el.districtCard.classList.add('winner-glow');
@@ -3091,6 +4366,7 @@
       districtsData = normalizeDistrictsData(JSON.parse(JSON.stringify(DEFAULT_DATA)));
       editingDistrictId = districtsData[0]?.id || null;
       selectedDistrictId = null;
+      isManualDistrictLock = false;
       saveData();
       refreshAllUI();
       sfxClick();
@@ -3127,7 +4403,10 @@
     });
 
     // Init
+    applyTheme(activeThemeId, false);
     el.avoidRepeatToggle.checked = avoidRepeatEnabled;
+    el.copyInviteBtn.textContent = getShareButtonLabel();
+    el.shareThreeGachaBtn.textContent = getThreeShareButtonLabel();
     el.sheetUrlInput.value = activeSheetUrl;
     refreshAllUI();
     if (activeSheetUrl) {
