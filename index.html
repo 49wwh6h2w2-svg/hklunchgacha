@@ -2358,7 +2358,7 @@
         </svg>
         <div>
           <h1 class="title-main">香港午餐抽籤機</h1>
-          <div class="title-sub">HK LUNCH GACHA // 8-BIT EDITION v3.4</div>
+          <div class="title-sub">HK LUNCH GACHA // 8-BIT EDITION v3.6</div>
         </div>
       </div>
 
@@ -2396,10 +2396,10 @@
           </select>
           <select id="globalBudgetSelect" class="px-select" title="篩選人均預算">
             <option value="ALL">💰 全部預算（不限）</option>
-            <option value="UNDER_100">💵 平食（約 $100 以下）</option>
-            <option value="UNDER_150">🍜 抵食（約 $150 以下）</option>
-            <option value="MID_100_200">🍽️ 中價（約 $100–$200）</option>
-            <option value="OVER_200">🥂 豪食（約 $200 以上）</option>
+            <option value="BUDGET_LOW">💵 平食（$100 以下）</option>
+            <option value="BUDGET_MID">🍽️ 中價（$100–$200）</option>
+            <option value="BUDGET_HIGH">🥂 豪食（$201–$500）</option>
+            <option value="BUDGET_LUXURY">👑 超豪食（$500 以上）</option>
           </select>
           <button id="resetFilterBtn" class="px-btn px-btn-sm btn-dark" type="button" disabled>↺ 重設</button>
         </div>
@@ -2886,11 +2886,12 @@
         return { min: v, max: v, avg: v };
       }
 
-      // Legacy $ / $$ / $$$ fallback
+      // Legacy $ / $$ / $$$ / $$$$ fallback
       const dollarCount = (s.match(/\$/g) || []).length;
       if (dollarCount === 1) return { min: 50, max: 95, avg: 75 };
-      if (dollarCount === 2) return { min: 110, max: 190, avg: 150 };
-      if (dollarCount >= 3) return { min: 230, max: 450, avg: 340 };
+      if (dollarCount === 2) return { min: 100, max: 200, avg: 150 };
+      if (dollarCount === 3) return { min: 220, max: 450, avg: 335 };
+      if (dollarCount >= 4) return { min: 550, max: 900, avg: 725 };
       return null;
     }
 
@@ -2899,14 +2900,14 @@
       const range = parsePriceRange(priceStr);
       if (!range) return false;
       switch (budgetKey) {
-        case 'UNDER_100':
-          return range.avg <= 105;
-        case 'UNDER_150':
-          return range.avg <= 150;
-        case 'MID_100_200':
-          return range.avg >= 100 && range.avg <= 205;
-        case 'OVER_200':
-          return range.avg > 200;
+        case 'BUDGET_LOW':
+          return range.avg < 100;
+        case 'BUDGET_MID':
+          return range.avg >= 100 && range.avg <= 200;
+        case 'BUDGET_HIGH':
+          return range.avg > 200 && range.avg <= 500;
+        case 'BUDGET_LUXURY':
+          return range.avg > 500;
         default:
           return true;
       }
