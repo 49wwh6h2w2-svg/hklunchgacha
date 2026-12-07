@@ -2094,6 +2094,167 @@
       color: #fdf6e3;
       border-color: #3a0d16;
     }
+
+    /* Weather Pill (General HK Weather) & District Weather in Restaurant Box */
+    .weather-pill {
+      font-family: var(--pixel-font);
+      font-size: 12px;
+      padding: 2px 8px;
+      border: 2px solid #2e4b6b;
+      background: #152230;
+      color: #d6e9ff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      line-height: 1.3;
+    }
+
+    .weather-pill:hover {
+      filter: brightness(1.15);
+    }
+
+    .weather-pill.weather-sunny {
+      border-color: #9e7b18;
+      background: #2e2409;
+      color: var(--accent-yellow);
+    }
+
+    .weather-pill.weather-cloudy {
+      border-color: #4f6482;
+      background: #1b2433;
+      color: #cfe0f5;
+    }
+
+    .weather-pill.weather-rainy {
+      border-color: #1f7ca3;
+      background: #0e2838;
+      color: #7ee3ff;
+    }
+
+    .slot-weather {
+      margin-top: 8px;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .slot-weather:empty {
+      display: none;
+    }
+
+    .weather-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: bold;
+      border: 2px solid #2e4b6b;
+      background: #132232;
+      color: #d6e9ff;
+    }
+
+    .weather-badge.weather-sunny,
+    .meta-pill.weather-mini.weather-sunny {
+      border-color: #9e7b18;
+      background: #2e2409;
+      color: #ffe066;
+    }
+
+    .weather-badge.weather-cloudy,
+    .meta-pill.weather-mini.weather-cloudy {
+      border-color: #4f6482;
+      background: #1b2433;
+      color: #d6e4f5;
+    }
+
+    .weather-badge.weather-rainy,
+    .meta-pill.weather-mini.weather-rainy {
+      border-color: #1f7ca3;
+      background: #0e2838;
+      color: #7ee3ff;
+    }
+
+    /* Weather Theme Overrides: Retro Green (懷舊掌機) */
+    body[data-theme="retrogreen"] .weather-pill,
+    body[data-theme="retrogreen"] .weather-pill.weather-sunny,
+    body[data-theme="retrogreen"] .weather-pill.weather-cloudy,
+    body[data-theme="retrogreen"] .weather-pill.weather-rainy {
+      background: #9bbc0f;
+      border-color: #0f380f;
+      color: #0f380f;
+    }
+
+    body[data-theme="retrogreen"] .weather-pill.weather-rainy {
+      background: #306230;
+      color: #e0f8d0;
+    }
+
+    body[data-theme="retrogreen"] .weather-badge,
+    body[data-theme="retrogreen"] .weather-badge.weather-sunny,
+    body[data-theme="retrogreen"] .weather-badge.weather-cloudy,
+    body[data-theme="retrogreen"] .meta-pill.weather-mini.weather-sunny,
+    body[data-theme="retrogreen"] .meta-pill.weather-mini.weather-cloudy {
+      background: #8bac0f;
+      border-color: #0f380f;
+      color: #0f380f;
+    }
+
+    body[data-theme="retrogreen"] .weather-badge.weather-rainy,
+    body[data-theme="retrogreen"] .meta-pill.weather-mini.weather-rainy {
+      background: #0f380f;
+      border-color: #0f380f;
+      color: #9bbc0f;
+    }
+
+    /* Weather Theme Overrides: Classic Red & White (經典紅白) */
+    body[data-theme="redwhite"] .weather-pill {
+      background: #fff9ec;
+      border-color: #8c1629;
+      color: #2b1116;
+    }
+
+    body[data-theme="redwhite"] .weather-pill.weather-sunny {
+      background: #fef3c7;
+      border-color: #b45309;
+      color: #78350f;
+    }
+
+    body[data-theme="redwhite"] .weather-pill.weather-cloudy {
+      background: #f3ece1;
+      border-color: #6e454d;
+      color: #2b1116;
+    }
+
+    body[data-theme="redwhite"] .weather-pill.weather-rainy {
+      background: #2b5b84;
+      border-color: #1a3a54;
+      color: #ffffff;
+    }
+
+    body[data-theme="redwhite"] .weather-badge.weather-sunny,
+    body[data-theme="redwhite"] .meta-pill.weather-mini.weather-sunny {
+      background: #4a3506;
+      border-color: #eab308;
+      color: #fde68a;
+    }
+
+    body[data-theme="redwhite"] .weather-badge.weather-cloudy,
+    body[data-theme="redwhite"] .meta-pill.weather-mini.weather-cloudy {
+      background: #3d242a;
+      border-color: #8f636c;
+      color: #f5e6e8;
+    }
+
+    body[data-theme="redwhite"] .weather-badge.weather-rainy,
+    body[data-theme="redwhite"] .meta-pill.weather-mini.weather-rainy {
+      background: #173a54;
+      border-color: #5ea9de;
+      color: #cceeff;
+    }
   </style>
 </head>
 <body>
@@ -2121,7 +2282,7 @@
         </svg>
         <div>
           <h1 class="title-main">香港午餐抽籤機</h1>
-          <div class="title-sub">HK LUNCH GACHA // 8-BIT EDITION v3.2</div>
+          <div class="title-sub">HK LUNCH GACHA // 8-BIT EDITION v3.3</div>
         </div>
       </div>
 
@@ -2141,6 +2302,7 @@
           <span id="machineStatus">READY — 準備抽今日 LUNCH！</span>
         </div>
         <div class="pool-stats" id="poolStatsWrap">
+          <button id="hkWeatherPill" class="weather-pill" type="button" title="點擊重新整理香港天文台即時天氣">🌦️ 香港天氣...</button>
           <span id="poolStats">載入中...</span>
           <span id="syncPill" class="sync-pill">本機模式</span>
         </div>
@@ -2215,6 +2377,7 @@
             <div id="restaurantValue" class="slot-value placeholder">等待地區...</div>
             <div id="restaurantMeta" class="slot-meta"></div>
             <div id="restaurantDishes" class="slot-dishes"></div>
+            <div id="restaurantWeather" class="slot-weather"></div>
           </div>
 
           <div class="quick-select-row">
@@ -2404,7 +2567,7 @@
       </div>
     </section>
 
-    <div class="footer-note">PRESS START TO EAT • 食過打卡 · 3 選 1 扭蛋 · 復古換皮 · Maps 帶路 • 祝你今日食到好嘢！</div>
+    <div class="footer-note">PRESS START TO EAT • 天文台分區天氣 · 食過打卡 · 3 選 1 扭蛋 · Maps 帶路 • 祝你今日食到好嘢！</div>
   </div>
 
   <script>
@@ -3253,6 +3416,263 @@
     }
 
     // =========================================================
+    // 4B. Hong Kong Observatory (HKO) Real-Time Weather Engine
+    // =========================================================
+    const HKO_RHRREAD_URL = 'https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=tc';
+    const WEATHER_CACHE_MS = 10 * 60 * 1000; // 10 mins
+
+    // Map common HK lunch districts to nearest HKO temperature stations & 18-district rainfall areas
+    const DISTRICT_WEATHER_MAP = [
+      { keys: ['旺角', '太子', '油麻地', '佐敦', '大角咀', '奧運'], tempStations: ['京士柏', '香港天文台'], rainDistrict: '油尖旺' },
+      { keys: ['尖沙咀', '尖東'], tempStations: ['香港天文台', '京士柏'], rainDistrict: '油尖旺' },
+      { keys: ['深水埗', '長沙灣', '荔枝角', '美孚', '石硤尾'], tempStations: ['深水埗', '京士柏'], rainDistrict: '深水埗' },
+      { keys: ['九龍城', '紅磡', '黃埔', '土瓜灣', '何文田', '九龍塘'], tempStations: ['九龍城', '京士柏'], rainDistrict: '九龍城' },
+      { keys: ['啟德'], tempStations: ['啟德跑道公園', '九龍城', '觀塘'], rainDistrict: '九龍城' },
+      { keys: ['觀塘', '九龍灣', '牛頭角', '藍田', '油塘', '秀茂坪'], tempStations: ['觀塘', '啟德跑道公園'], rainDistrict: '觀塘' },
+      { keys: ['黃大仙', '鑽石山', '樂富', '新蒲崗', '慈雲山', '彩虹'], tempStations: ['黃大仙', '九龍城'], rainDistrict: '黃大仙' },
+      { keys: ['沙田', '大圍', '火炭', '馬鞍山', '烏溪沙', '石門', '大學'], tempStations: ['沙田', '大埔'], rainDistrict: '沙田' },
+      { keys: ['荃灣', '深井'], tempStations: ['荃灣城門谷', '荃灣可觀'], rainDistrict: '荃灣' },
+      { keys: ['葵芳', '葵涌', '葵興', '青衣'], tempStations: ['青衣', '荃灣城門谷', '深水埗'], rainDistrict: '葵青' },
+      { keys: ['元朗', '天水圍', '錦上路', '朗屏'], tempStations: ['元朗公園', '濕地公園'], rainDistrict: '元朗' },
+      { keys: ['屯門'], tempStations: ['屯門', '元朗公園'], rainDistrict: '屯門' },
+      { keys: ['大埔', '太和'], tempStations: ['大埔', '沙田'], rainDistrict: '大埔' },
+      { keys: ['上水', '粉嶺', '北區'], tempStations: ['上水', '打鼓嶺', '大埔'], rainDistrict: '北區' },
+      { keys: ['將軍澳', '坑口', '寶琳', '調景嶺', '康城', '西貢'], tempStations: ['將軍澳', '西貢'], rainDistrict: '西貢' },
+      { keys: ['中環', '上環', '金鐘', '西環', '堅尼地城', '西營盤', '半山', '中西區'], tempStations: ['香港公園', '香港天文台'], rainDistrict: '中西區' },
+      { keys: ['灣仔', '銅鑼灣', '跑馬地', '大坑', '天后'], tempStations: ['跑馬地', '香港公園', '香港天文台'], rainDistrict: '灣仔' },
+      { keys: ['太古', '鰂魚涌', '北角', '炮台山', '西灣河', '筲箕灣', '柴灣', '杏花邨', '東區'], tempStations: ['筲箕灣', '跑馬地', '香港天文台'], rainDistrict: '東區' },
+      { keys: ['香港仔', '黃竹坑', '鴨脷洲', '赤柱', '薄扶林', '南區'], tempStations: ['黃竹坑', '赤柱', '香港公園'], rainDistrict: '南區' },
+      { keys: ['東涌', '機場', '離島', '長洲', '大嶼山', '愉景灣'], tempStations: ['赤鱲角', '長洲'], rainDistrict: '離島區' }
+    ];
+
+    let weatherState = {
+      loaded: false,
+      loading: false,
+      fetchedAt: 0,
+      updateTimeText: '',
+      icons: [],
+      generalType: 'sunny',   // 'sunny' | 'cloudy' | 'rainy'
+      generalLabel: '晴天',
+      generalIcon: '☀️',
+      generalTemp: null,
+      tempByPlace: new Map(),
+      rainByDistrict: new Map()
+    };
+
+    function weatherMetaForType(type) {
+      if (type === 'rainy') return { type: 'rainy', label: '落雨', icon: '🌧️' };
+      if (type === 'cloudy') return { type: 'cloudy', label: '陰天', icon: '☁️' };
+      return { type: 'sunny', label: '晴天', icon: '☀️' };
+    }
+
+    function classifyGeneralWeatherType(icons, rainMap) {
+      const iconList = Array.isArray(icons) ? icons.map(Number) : [];
+      const RAIN_ICONS = new Set([53, 54, 62, 63, 64, 65]);
+      const CLOUDY_ICONS = new Set([60, 61, 76, 82, 83, 84, 85]);
+      const SUNNY_ICONS = new Set([50, 51, 52, 70, 71, 72, 73, 74, 75, 77]);
+
+      if (iconList.some(c => RAIN_ICONS.has(c))) return 'rainy';
+
+      let rainingDistrictCount = 0;
+      rainMap.forEach(mm => {
+        if (mm > 0) rainingDistrictCount++;
+      });
+      if (rainingDistrictCount >= 4) return 'rainy';
+
+      if (iconList.some(c => CLOUDY_ICONS.has(c))) return 'cloudy';
+      if (iconList.some(c => SUNNY_ICONS.has(c))) return 'sunny';
+      return 'sunny';
+    }
+
+    function lookupDistrictWeatherMapping(districtName) {
+      const name = String(districtName || '').trim();
+      if (!name) return null;
+      for (const entry of DISTRICT_WEATHER_MAP) {
+        if (entry.keys.some(k => name.includes(k) || k.includes(name))) {
+          return entry;
+        }
+      }
+      return null;
+    }
+
+    function getDistrictWeatherInfo(districtName) {
+      if (!weatherState.loaded) return null;
+      const mapping = lookupDistrictWeatherMapping(districtName);
+
+      // 1. District temperature (nearest HKO station -> fallback to Observatory/King's Park)
+      let temp = null;
+      if (mapping) {
+        for (const st of mapping.tempStations) {
+          if (weatherState.tempByPlace.has(st)) {
+            temp = weatherState.tempByPlace.get(st);
+            break;
+          }
+        }
+      } else if (weatherState.tempByPlace.has(districtName)) {
+        temp = weatherState.tempByPlace.get(districtName);
+      }
+      if (temp === null) temp = weatherState.generalTemp;
+
+      // 2. District past-hour rainfall (mm)
+      let rainMm = 0;
+      if (mapping && weatherState.rainByDistrict.has(mapping.rainDistrict)) {
+        rainMm = weatherState.rainByDistrict.get(mapping.rainDistrict);
+      } else if (weatherState.rainByDistrict.has(districtName)) {
+        rainMm = weatherState.rainByDistrict.get(districtName);
+      }
+
+      // 3. Classify district weather strictly into (晴天 / 陰天 / 落雨)
+      const iconList = weatherState.icons || [];
+      const HEAVY_OR_STEADY_RAIN = new Set([62, 63, 64, 65]);
+      const BRIEF_SHOWER_ICONS = new Set([53, 54]);
+
+      let type = weatherState.generalType;
+      if (rainMm > 0) {
+        type = 'rainy';
+      } else if (iconList.some(c => HEAVY_OR_STEADY_RAIN.has(c))) {
+        type = 'rainy';
+      } else if (iconList.some(c => BRIEF_SHOWER_ICONS.has(c))) {
+        // Brief showers elsewhere in HK, currently dry in this district -> 陰天
+        type = 'cloudy';
+      }
+
+      const meta = weatherMetaForType(type);
+      return {
+        ...meta,
+        temp,
+        rainMm,
+        districtName: String(districtName || '').trim()
+      };
+    }
+
+    function renderGeneralWeatherPill() {
+      if (!el.hkWeatherPill) return;
+      if (!weatherState.loaded) {
+        el.hkWeatherPill.className = 'weather-pill';
+        el.hkWeatherPill.textContent = weatherState.loading ? '🌦️ 讀取天氣...' : '🌦️ 天氣未載入';
+        return;
+      }
+      const tempText = weatherState.generalTemp !== null ? ` ${weatherState.generalTemp}°C` : '';
+      el.hkWeatherPill.className = `weather-pill weather-${weatherState.generalType}`;
+      el.hkWeatherPill.textContent = `${weatherState.generalIcon} 香港：${weatherState.generalLabel}${tempText}`;
+      el.hkWeatherPill.title = `香港天文台即時天氣（${weatherState.updateTimeText || '剛更新'}）· 點擊重新整理`;
+    }
+
+    function renderRestaurantDistrictWeather(districtName) {
+      if (!el.restaurantWeather) return;
+      if (!districtName || !weatherState.loaded) {
+        el.restaurantWeather.innerHTML = '';
+        return;
+      }
+      const info = getDistrictWeatherInfo(districtName);
+      if (!info) {
+        el.restaurantWeather.innerHTML = '';
+        return;
+      }
+      const tempText = info.temp !== null ? ` ${info.temp}°C` : '';
+      const rainText = info.rainMm > 0 ? `（雨量 ${info.rainMm}mm）` : '';
+      el.restaurantWeather.innerHTML = `
+        <span class="weather-badge weather-${info.type}">
+          ${info.icon} ${escapeHtml(info.districtName)}天氣：${info.label}${tempText}${rainText}
+        </span>
+      `;
+    }
+
+    function renderMiniWeatherPillHtml(districtName) {
+      const info = getDistrictWeatherInfo(districtName);
+      if (!info) return '';
+      const tempText = info.temp !== null ? ` ${info.temp}°C` : '';
+      return `<span class="meta-pill weather-mini weather-${info.type}">${info.icon} ${info.label}${tempText}</span>`;
+    }
+
+    async function fetchHkWeather(force = false) {
+      if (weatherState.loading) return;
+      if (!force && weatherState.loaded && (Date.now() - weatherState.fetchedAt < WEATHER_CACHE_MS)) {
+        return;
+      }
+
+      weatherState.loading = true;
+      if (!weatherState.loaded) renderGeneralWeatherPill();
+
+      try {
+        const res = await fetch(HKO_RHRREAD_URL + '&_t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        const tempByPlace = new Map();
+        if (data.temperature && Array.isArray(data.temperature.data)) {
+          data.temperature.data.forEach(item => {
+            if (item && item.place && typeof item.value === 'number') {
+              tempByPlace.set(item.place, item.value);
+            }
+          });
+        }
+
+        const rainByDistrict = new Map();
+        if (data.rainfall && Array.isArray(data.rainfall.data)) {
+          data.rainfall.data.forEach(item => {
+            if (item && item.place) {
+              const val = typeof item.max === 'number' ? item.max : 0;
+              rainByDistrict.set(item.place, val);
+            }
+          });
+        }
+
+        let generalTemp = null;
+        if (tempByPlace.has('香港天文台')) generalTemp = tempByPlace.get('香港天文台');
+        else if (tempByPlace.has('京士柏')) generalTemp = tempByPlace.get('京士柏');
+        else if (tempByPlace.size > 0) generalTemp = tempByPlace.values().next().value;
+
+        const icons = Array.isArray(data.icon) ? data.icon.map(Number) : [];
+        const generalType = classifyGeneralWeatherType(icons, rainByDistrict);
+        const generalMeta = weatherMetaForType(generalType);
+
+        const now = new Date();
+        const pad = n => String(n).padStart(2, '0');
+
+        weatherState = {
+          loaded: true,
+          loading: false,
+          fetchedAt: Date.now(),
+          updateTimeText: `${pad(now.getHours())}:${pad(now.getMinutes())}`,
+          icons,
+          generalType: generalMeta.type,
+          generalLabel: generalMeta.label,
+          generalIcon: generalMeta.icon,
+          generalTemp,
+          tempByPlace,
+          rainByDistrict
+        };
+
+        renderGeneralWeatherPill();
+
+        // Refresh displayed restaurant district weather if a restaurant is already shown
+        if (lastDrawnResult && lastDrawnResult.districtName) {
+          renderRestaurantDistrictWeather(lastDrawnResult.districtName);
+        }
+        // Refresh 3-choice gacha cards if currently visible and not spinning
+        if (!isSpinning && threeGachaResults.length > 0 && el.gachaThreePanel.classList.contains('show')) {
+          const pickedIdx = lastDrawnResult
+            ? threeGachaResults.findIndex(e => e.key === makeRestKey(lastDrawnResult.districtName, lastDrawnResult.rest.name))
+            : -1;
+          renderThreeGachaCards(threeGachaResults, threeGachaResults.map(() => true), pickedIdx);
+        }
+
+        if (force) {
+          sfxDistrictLock();
+          el.machineStatus.textContent = `WEATHER — 已更新香港天文台天氣：${generalMeta.label}${generalTemp !== null ? ` ${generalTemp}°C` : ''}`;
+        }
+      } catch (err) {
+        weatherState.loading = false;
+        if (!weatherState.loaded && el.hkWeatherPill) {
+          el.hkWeatherPill.className = 'weather-pill';
+          el.hkWeatherPill.textContent = '🌦️ 天氣暫無法讀取';
+          el.hkWeatherPill.title = '無法連接香港天文台，點擊重試';
+        }
+      }
+    }
+
+    // =========================================================
     // 5. 8-Bit Web Audio Synthesizer (with iOS Chrome/Safari Interrupted Fix)
     // =========================================================
     let audioCtx = null;
@@ -3392,6 +3812,7 @@
       machineStatus: document.getElementById('machineStatus'),
       poolStatsWrap: document.getElementById('poolStatsWrap'),
       poolStats: document.getElementById('poolStats'),
+      hkWeatherPill: document.getElementById('hkWeatherPill'),
       syncPill: document.getElementById('syncPill'),
       filterDeck: document.getElementById('filterDeck'),
       filterSummaryHint: document.getElementById('filterSummaryHint'),
@@ -3409,6 +3830,7 @@
       restaurantValue: document.getElementById('restaurantValue'),
       restaurantMeta: document.getElementById('restaurantMeta'),
       restaurantDishes: document.getElementById('restaurantDishes'),
+      restaurantWeather: document.getElementById('restaurantWeather'),
       manualDistrictSelect: document.getElementById('manualDistrictSelect'),
       candidateBanner: document.getElementById('candidateBanner'),
       drawDistrictBtn: document.getElementById('drawDistrictBtn'),
@@ -3729,6 +4151,7 @@
       displayEl.classList.add('spinning');
       metaEl.innerHTML = '<span class="meta-pill">ROLLING...</span>';
       if (dishesEl) dishesEl.textContent = '';
+      if (displayEl === el.restaurantValue && el.restaurantWeather) el.restaurantWeather.innerHTML = '';
 
       const finalItem = items[Math.floor(Math.random() * items.length)];
       let elapsed = 0;
@@ -3783,6 +4206,7 @@
       el.restaurantValue.className = 'slot-value placeholder';
       el.restaurantMeta.innerHTML = '';
       el.restaurantDishes.textContent = '';
+      el.restaurantWeather.innerHTML = '';
       el.machineStatus.textContent = hasActiveFilter()
         ? `SPINNING — 正在 ${pool.length} 個符合條件嘅地區中抽取...`
         : 'SPINNING — 正在抽取地區...';
@@ -3870,6 +4294,7 @@
         <span class="meta-pill price">${escapeHtml(rest.price)}</span>
         ${vCnt > 0 ? `<span class="meta-pill visited">✅ 食過 ${vCnt} 次</span>` : ''}
       `;
+      renderRestaurantDistrictWeather(districtName);
     }
 
     function updateCheckInBtnUI() {
@@ -4031,6 +4456,7 @@
             <div class="gacha-meta-row">
               <span class="meta-pill">${escapeHtml(entry.rest.cuisine)}</span>
               <span class="meta-pill price">${escapeHtml(entry.rest.price)}</span>
+              ${renderMiniWeatherPillHtml(entry.district.name)}
               ${getVisitedCount(entry.district.name, entry.rest.name) > 0 ? `<span class="meta-pill visited">✅ 食過 ${getVisitedCount(entry.district.name, entry.rest.name)} 次</span>` : ''}
             </div>
             <div class="gacha-dishes">${entry.rest.dishes ? `🍽️ 招牌：${escapeHtml(entry.rest.dishes)}` : ''}</div>
@@ -4453,6 +4879,11 @@
       syncFromGoogleSheets(true);
     });
 
+    el.hkWeatherPill.addEventListener('click', () => {
+      sfxClick();
+      fetchHkWeather(true);
+    });
+
     // Global Filter Events (Reverse filters districts in real time!)
     function onGlobalFilterChanged() {
       sfxClick();
@@ -4633,6 +5064,8 @@
         el.restaurantValue.className = 'slot-value placeholder';
         el.restaurantMeta.innerHTML = '<span class="meta-pill">可轉其他區或還原剔除</span>';
         el.restaurantDishes.textContent = '';
+        el.restaurantWeather.innerHTML = '';
+      el.restaurantWeather.innerHTML = '';
         el.machineStatus.textContent = `EXCLUDED — 已剔走「${rest.name}」，【${districtName}】今日冇其他候選，試下撳一鍵連抽！`;
         setControlsDisabled(false);
       }
@@ -4656,6 +5089,8 @@
         el.restaurantValue.className = 'slot-value placeholder';
         el.restaurantMeta.innerHTML = '';
         el.restaurantDishes.textContent = '';
+        el.restaurantWeather.innerHTML = '';
+      el.restaurantWeather.innerHTML = '';
         el.machineStatus.textContent = 'READY — 準備抽今日 LUNCH！';
         updateSelectedDistrictAndCandidateUI();
         setControlsDisabled(false);
@@ -4674,6 +5109,8 @@
         el.restaurantValue.className = 'slot-value placeholder';
         el.restaurantMeta.innerHTML = '撳下面抽呢區嘅餐廳！';
         el.restaurantDishes.textContent = '';
+        el.restaurantWeather.innerHTML = '';
+      el.restaurantWeather.innerHTML = '';
         el.restaurantCard.classList.remove('winner-glow');
         updateSelectedDistrictAndCandidateUI();
         const cnt = getMatchingRestaurantsInDistrict(dist).length;
@@ -4863,6 +5300,7 @@
     if (activeSheetUrl) {
       syncFromGoogleSheets(false);
     }
+    fetchHkWeather(false);
   </script>
 </body>
 </html>
