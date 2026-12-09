@@ -2331,6 +2331,296 @@
       border-color: #5ea9de;
       color: #cceeff;
     }
+
+    /* Region Quick Filter Bar (大區快捷掣) */
+    .region-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .region-pill-btn {
+      font-family: var(--pixel-font);
+      font-size: 13px;
+      font-weight: bold;
+      padding: 5px 10px;
+      background: #121224;
+      color: var(--text-dim);
+      border: 3px solid #0b0b14;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 2px 2px 0px #0b0b14;
+      transition: transform 0.06s steps(1);
+    }
+
+    .region-pill-btn:hover:not(:disabled) {
+      color: #ffffff;
+      border-color: var(--accent-cyan);
+    }
+
+    .region-pill-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+
+    .region-pill-btn.active {
+      background: var(--accent-cyan);
+      color: #08202c;
+      border-color: #0b0b14;
+      box-shadow: inset -2px -2px 0px rgba(0,0,0,0.2), inset 2px 2px 0px rgba(255,255,255,0.4), 2px 2px 0px #0b0b14;
+    }
+
+    .region-pill-btn.empty-region:not(.active) {
+      opacity: 0.55;
+    }
+
+    .region-pill-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .region-pill-count {
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    /* STEP 01 Pin Button & Quick Favorite/Recent Chips */
+    .pin-dist-btn {
+      flex-shrink: 0;
+      min-width: 40px;
+      padding: 7px 10px;
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .pin-dist-btn.pinned {
+      background: var(--accent-yellow);
+      color: #161626;
+    }
+
+    .quick-dist-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      min-height: 26px;
+    }
+
+    .quick-dist-hint {
+      font-size: 12px;
+      color: var(--text-dim);
+      line-height: 1.35;
+    }
+
+    .quick-dist-chip {
+      font-family: var(--pixel-font);
+      font-size: 12px;
+      padding: 3px 8px;
+      background: #14192e;
+      color: #d6e9ff;
+      border: 2px solid #2e4b6b;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      line-height: 1.25;
+      box-shadow: 2px 2px 0px #0b0b14;
+    }
+
+    .quick-dist-chip:hover:not(:disabled) {
+      filter: brightness(1.18);
+      border-color: var(--accent-cyan);
+    }
+
+    .quick-dist-chip.is-pinned {
+      border-color: #8f741c;
+      background: #2b240c;
+      color: var(--accent-yellow);
+    }
+
+    .quick-dist-chip.is-active {
+      background: var(--accent-green);
+      color: #0b1f13;
+      border-color: #0b0b14;
+      font-weight: bold;
+    }
+
+    .quick-dist-chip.is-zero:not(.is-active) {
+      opacity: 0.48;
+    }
+
+    .quick-dist-chip:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Manager Region Section Headers & Tiny Pin Button */
+    .mgr-region-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 6px;
+      margin-top: 4px;
+      background: #121224;
+      border: 2px solid #303055;
+      font-size: 12px;
+      font-weight: bold;
+      color: var(--accent-cyan);
+    }
+
+    .mgr-region-header:first-child {
+      margin-top: 0;
+    }
+
+    .mgr-region-toggle {
+      font-family: var(--pixel-font);
+      font-size: 11px;
+      padding: 1px 6px;
+      background: #2b2b4d;
+      color: #d6e9ff;
+      border: 2px solid #0b0b14;
+      cursor: pointer;
+    }
+
+    .mgr-region-toggle:hover {
+      filter: brightness(1.18);
+    }
+
+    .tiny-pin-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      font-size: 14px;
+      line-height: 1;
+      padding: 0 2px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .tiny-pin-btn.pinned {
+      color: var(--accent-yellow);
+    }
+
+    .tiny-pin-btn:hover {
+      transform: scale(1.15);
+    }
+
+    /* Region & Quick Chips Theme Overrides: Retro Green (懷舊掌機) */
+    body[data-theme="retrogreen"] .region-pill-btn {
+      background: #e5ead6;
+      color: #306230;
+      border-color: #0f380f;
+      box-shadow: 2px 2px 0px #0f380f;
+    }
+
+    body[data-theme="retrogreen"] .region-pill-btn.active {
+      background: #306230;
+      color: #e0f8d0;
+      border-color: #0f380f;
+    }
+
+    body[data-theme="retrogreen"] .pin-dist-btn.pinned {
+      background: #8b1e4b;
+      color: #f4f7ec;
+    }
+
+    body[data-theme="retrogreen"] .quick-dist-chip {
+      background: #e5ead6;
+      color: #0f380f;
+      border-color: #0f380f;
+      box-shadow: 2px 2px 0px #0f380f;
+    }
+
+    body[data-theme="retrogreen"] .quick-dist-chip.is-pinned {
+      background: #9bbc0f;
+      color: #0f380f;
+      border-color: #0f380f;
+    }
+
+    body[data-theme="retrogreen"] .quick-dist-chip.is-active {
+      background: #306230;
+      color: #e0f8d0;
+      border-color: #0f380f;
+    }
+
+    body[data-theme="retrogreen"] .mgr-region-header {
+      background: #9bbc0f;
+      border-color: #0f380f;
+      color: #0f380f;
+    }
+
+    body[data-theme="retrogreen"] .mgr-region-toggle {
+      background: #306230;
+      color: #e0f8d0;
+      border-color: #0f380f;
+    }
+
+    body[data-theme="retrogreen"] .tiny-pin-btn.pinned {
+      color: #8b1e4b;
+    }
+
+    /* Region & Quick Chips Theme Overrides: Classic Red & White (經典紅白) */
+    body[data-theme="redwhite"] .region-pill-btn {
+      background: #fffcf5;
+      color: #6e454d;
+      border-color: #3a0d16;
+      box-shadow: 2px 2px 0px #3a0d16;
+    }
+
+    body[data-theme="redwhite"] .region-pill-btn:hover:not(:disabled) {
+      color: #3a0d16;
+      border-color: #a61c31;
+    }
+
+    body[data-theme="redwhite"] .region-pill-btn.active {
+      background: #a61c31;
+      color: #ffffff;
+      border-color: #3a0d16;
+    }
+
+    body[data-theme="redwhite"] .pin-dist-btn.pinned {
+      background: #eab308;
+      color: #2b1116;
+    }
+
+    body[data-theme="redwhite"] .quick-dist-chip {
+      background: #fffcf5;
+      color: #2b1116;
+      border-color: #3a0d16;
+      box-shadow: 2px 2px 0px #3a0d16;
+    }
+
+    body[data-theme="redwhite"] .quick-dist-chip.is-pinned {
+      background: #fef3c7;
+      color: #78350f;
+      border-color: #b45309;
+    }
+
+    body[data-theme="redwhite"] .quick-dist-chip.is-active {
+      background: #2a8a52;
+      color: #ffffff;
+      border-color: #3a0d16;
+    }
+
+    body[data-theme="redwhite"] .mgr-region-header {
+      background: #8c1629;
+      border-color: #3a0d16;
+      color: #f4c430;
+    }
+
+    body[data-theme="redwhite"] .mgr-region-toggle {
+      background: #eab308;
+      color: #2b1116;
+      border-color: #3a0d16;
+    }
+
+    body[data-theme="redwhite"] .tiny-pin-btn.pinned {
+      color: #d97706;
+    }
   </style>
 </head>
 <body>
@@ -2358,7 +2648,7 @@
         </svg>
         <div>
           <h1 class="title-main">香港午餐抽籤機</h1>
-          <div class="title-sub">HK LUNCH GACHA // 8-BIT EDITION v3.6</div>
+          <div class="title-sub">HK LUNCH GACHA // 8-BIT EDITION v3.7</div>
         </div>
       </div>
 
@@ -2387,9 +2677,10 @@
       <!-- NEW: Global Smart Filter Deck (Cuisine + Budget -> Reverse Filters Districts) -->
       <section class="filter-deck" id="filterDeck">
         <div class="filter-deck-header">
-          <span class="filter-deck-title">🎯 條件篩選（先揀菜式／預算，自動反推符合地區）</span>
+          <span class="filter-deck-title">🎯 條件篩選（揀大區／菜式／預算，自動反推地區）</span>
           <span class="filter-deck-hint" id="filterSummaryHint">目前不限條件</span>
         </div>
+        <div id="regionFilterBar" class="region-filter-bar" role="group" aria-label="大區快捷篩選"></div>
         <div class="filter-controls-row">
           <select id="globalCuisineSelect" class="px-select" title="篩選菜式">
             <option value="ALL">🍴 全部菜式（不限）</option>
@@ -2437,7 +2728,10 @@
             <select id="manualDistrictSelect" class="px-select" title="手動指定地區">
               <option value="">-- 或手動鎖定地區 --</option>
             </select>
+            <button id="pinDistrictBtn" class="px-btn px-btn-sm btn-dark pin-dist-btn" type="button" title="將目前地區釘選為常用" disabled>☆</button>
           </div>
+
+          <div id="quickDistrictChips" class="quick-dist-chips"></div>
 
           <button id="drawDistrictBtn" class="px-btn btn-cyan" type="button">🎲 淨抽地區</button>
         </section>
@@ -2643,7 +2937,7 @@
       </div>
     </section>
 
-    <div class="footer-note">PRESS START TO EAT • 天文台分區天氣 · 食過打卡 · 3 選 1 扭蛋 · Maps 帶路 • 祝你今日食到好嘢！</div>
+    <div class="footer-note">PRESS START TO EAT • 大區快選 · 常用置頂 · 天文台天氣 · 3 選 1 扭蛋 • 祝你今日食到好嘢！</div>
   </div>
 
   <script>
@@ -2663,6 +2957,67 @@
     const STORAGE_KEY_THEME = 'hk_lunch_gacha_theme_v9';
     const STORAGE_KEY_VISITED = 'hk_lunch_gacha_visited_v11';
     const STORAGE_KEY_ONLY_UNVISITED = 'hk_lunch_gacha_only_unvisited_v11';
+    const STORAGE_KEY_ACTIVE_REGION = 'hk_lunch_gacha_region_v17';
+    const STORAGE_KEY_PINNED_DISTRICTS = 'hk_lunch_gacha_pinned_districts_v17';
+    const STORAGE_KEY_RECENT_DISTRICTS = 'hk_lunch_gacha_recent_districts_v17';
+
+    const HK_REGIONS = [
+      { id: 'ALL', label: '🗺️ 全部', shortLabel: '全港' },
+      {
+        id: 'KLN',
+        label: '九龍',
+        shortLabel: '九龍',
+        keys: [
+          '旺角', '太子', '油麻地', '佐敦', '大角咀', '奧運', '尖沙咀', '尖東', '柯士甸', '九龍站',
+          '深水埗', '長沙灣', '荔枝角', '美孚', '石硤尾', '南昌',
+          '九龍城', '紅磡', '黃埔', '土瓜灣', '何文田', '九龍塘', '啟德',
+          '觀塘', '九龍灣', '牛頭角', '藍田', '油塘', '秀茂坪', '茶果嶺', '鯉魚門',
+          '黃大仙', '鑽石山', '樂富', '新蒲崗', '慈雲山', '彩虹', '坪石', '牛池灣', '九龍'
+        ]
+      },
+      {
+        id: 'HKI',
+        label: '港島',
+        shortLabel: '港島',
+        keys: [
+          '中環', '上環', '金鐘', '西環', '堅尼地城', '西營盤', '石塘咀', '半山', '山頂', '中西區',
+          '灣仔', '銅鑼灣', '跑馬地', '大坑', '天后',
+          '太古', '鰂魚涌', '北角', '炮台山', '西灣河', '筲箕灣', '柴灣', '小西灣', '杏花邨', '東區',
+          '香港仔', '黃竹坑', '鴨脷洲', '赤柱', '薄扶林', '淺水灣', '南區', '數碼港', '港島'
+        ]
+      },
+      {
+        id: 'NT',
+        label: '新界',
+        shortLabel: '新界',
+        keys: [
+          '沙田', '大圍', '火炭', '馬鞍山', '烏溪沙', '石門', '大學', '科學園', '白石角', '第一城',
+          '荃灣', '深井', '葵芳', '葵涌', '葵興', '青衣', '荔景',
+          '元朗', '天水圍', '錦上路', '朗屏', '洪水橋', '屯門',
+          '大埔', '太和', '大美督', '上水', '粉嶺', '北區',
+          '將軍澳', '坑口', '寶琳', '調景嶺', '康城', '日出康城', '西貢', '清水灣',
+          '東涌', '機場', '離島', '長洲', '大嶼山', '愉景灣', '南丫島', '坪洲', '馬灣', '新界'
+        ]
+      },
+      { id: 'OTHER', label: '其他', shortLabel: '其他', keys: [] }
+    ];
+
+    function getDistrictRegion(districtName) {
+      const name = String(districtName || '').trim();
+      if (!name) return 'OTHER';
+      for (const reg of HK_REGIONS) {
+        if (!reg.keys || reg.keys.length === 0) continue;
+        if (reg.keys.some(k => name.includes(k) || k.includes(name))) {
+          return reg.id;
+        }
+      }
+      return 'OTHER';
+    }
+
+    function getRegionLabelById(regionId) {
+      const r = HK_REGIONS.find(x => x.id === regionId);
+      return r ? r.shortLabel : '其他';
+    }
 
     const RETRO_THEMES = [
       {
@@ -2928,6 +3283,9 @@
     let activeSheetUrl = loadSheetUrl();
     let avoidRepeatEnabled = loadAvoidRepeat();
     let onlyUnvisitedEnabled = loadOnlyUnvisited();
+    let activeRegionFilter = loadActiveRegion();
+    let pinnedDistricts = loadPinnedDistricts();
+    let recentDistricts = loadRecentDistricts();
     let excludedToday = loadExcludedToday();
     let visitedMap = loadVisitedMap();
     let soundEnabled = true;
@@ -3018,6 +3376,80 @@
       try {
         localStorage.setItem(STORAGE_KEY_ONLY_UNVISITED, onlyUnvisitedEnabled ? 'true' : 'false');
       } catch (e) {}
+    }
+
+    function loadActiveRegion() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_ACTIVE_REGION);
+        if (HK_REGIONS.some(r => r.id === saved)) return saved;
+      } catch (e) {}
+      return 'ALL';
+    }
+
+    function saveActiveRegion() {
+      try {
+        localStorage.setItem(STORAGE_KEY_ACTIVE_REGION, activeRegionFilter || 'ALL');
+      } catch (e) {}
+    }
+
+    function loadPinnedDistricts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_PINNED_DISTRICTS);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) return arr.filter(x => typeof x === 'string' && x.trim());
+        }
+      } catch (e) {}
+      return [];
+    }
+
+    function savePinnedDistricts() {
+      try {
+        localStorage.setItem(STORAGE_KEY_PINNED_DISTRICTS, JSON.stringify(pinnedDistricts));
+      } catch (e) {}
+    }
+
+    function isDistrictPinned(distName) {
+      return pinnedDistricts.includes(String(distName || '').trim());
+    }
+
+    function togglePinDistrict(distName) {
+      const name = String(distName || '').trim();
+      if (!name) return false;
+      const idx = pinnedDistricts.indexOf(name);
+      if (idx >= 0) {
+        pinnedDistricts.splice(idx, 1);
+        savePinnedDistricts();
+        return false;
+      } else {
+        pinnedDistricts.unshift(name);
+        savePinnedDistricts();
+        return true;
+      }
+    }
+
+    function loadRecentDistricts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_RECENT_DISTRICTS);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) return arr.filter(x => typeof x === 'string' && x.trim()).slice(0, 5);
+        }
+      } catch (e) {}
+      return [];
+    }
+
+    function saveRecentDistricts() {
+      try {
+        localStorage.setItem(STORAGE_KEY_RECENT_DISTRICTS, JSON.stringify(recentDistricts.slice(0, 5)));
+      } catch (e) {}
+    }
+
+    function recordRecentDistrict(distName) {
+      const name = String(distName || '').trim();
+      if (!name) return;
+      recentDistricts = [name, ...recentDistricts.filter(n => n !== name)].slice(0, 5);
+      saveRecentDistricts();
     }
 
     function loadVisitedMap() {
@@ -3501,18 +3933,18 @@
     // Map common HK lunch districts to nearest HKO temperature stations & 18-district rainfall areas
     const DISTRICT_WEATHER_MAP = [
       { keys: ['旺角', '太子', '油麻地', '佐敦', '大角咀', '奧運'], tempStations: ['京士柏', '香港天文台'], rainDistrict: '油尖旺' },
-      { keys: ['尖沙咀', '尖東'], tempStations: ['香港天文台', '京士柏'], rainDistrict: '油尖旺' },
-      { keys: ['深水埗', '長沙灣', '荔枝角', '美孚', '石硤尾'], tempStations: ['深水埗', '京士柏'], rainDistrict: '深水埗' },
+      { keys: ['尖沙咀', '尖東', '柯士甸', '九龍站'], tempStations: ['香港天文台', '京士柏'], rainDistrict: '油尖旺' },
+      { keys: ['深水埗', '長沙灣', '荔枝角', '美孚', '石硤尾', '南昌'], tempStations: ['深水埗', '京士柏'], rainDistrict: '深水埗' },
       { keys: ['九龍城', '紅磡', '黃埔', '土瓜灣', '何文田', '九龍塘'], tempStations: ['九龍城', '京士柏'], rainDistrict: '九龍城' },
       { keys: ['啟德'], tempStations: ['啟德跑道公園', '九龍城', '觀塘'], rainDistrict: '九龍城' },
       { keys: ['觀塘', '九龍灣', '牛頭角', '藍田', '油塘', '秀茂坪'], tempStations: ['觀塘', '啟德跑道公園'], rainDistrict: '觀塘' },
       { keys: ['黃大仙', '鑽石山', '樂富', '新蒲崗', '慈雲山', '彩虹'], tempStations: ['黃大仙', '九龍城'], rainDistrict: '黃大仙' },
-      { keys: ['沙田', '大圍', '火炭', '馬鞍山', '烏溪沙', '石門', '大學'], tempStations: ['沙田', '大埔'], rainDistrict: '沙田' },
+      { keys: ['沙田', '大圍', '火炭', '馬鞍山', '烏溪沙', '石門', '大學', '第一城'], tempStations: ['沙田', '大埔'], rainDistrict: '沙田' },
       { keys: ['荃灣', '深井'], tempStations: ['荃灣城門谷', '荃灣可觀'], rainDistrict: '荃灣' },
       { keys: ['葵芳', '葵涌', '葵興', '青衣'], tempStations: ['青衣', '荃灣城門谷', '深水埗'], rainDistrict: '葵青' },
-      { keys: ['元朗', '天水圍', '錦上路', '朗屏'], tempStations: ['元朗公園', '濕地公園'], rainDistrict: '元朗' },
+      { keys: ['元朗', '天水圍', '錦上路', '朗屏', '洪水橋'], tempStations: ['元朗公園', '濕地公園'], rainDistrict: '元朗' },
       { keys: ['屯門'], tempStations: ['屯門', '元朗公園'], rainDistrict: '屯門' },
-      { keys: ['大埔', '太和'], tempStations: ['大埔', '沙田'], rainDistrict: '大埔' },
+      { keys: ['大埔', '太和', '科學園', '白石角', '大美督'], tempStations: ['大埔', '沙田'], rainDistrict: '大埔' },
       { keys: ['上水', '粉嶺', '北區'], tempStations: ['上水', '打鼓嶺', '大埔'], rainDistrict: '北區' },
       { keys: ['將軍澳', '坑口', '寶琳', '調景嶺', '康城', '西貢'], tempStations: ['將軍澳', '西貢'], rainDistrict: '西貢' },
       { keys: ['中環', '上環', '金鐘', '西環', '堅尼地城', '西營盤', '半山', '中西區'], tempStations: ['香港公園', '香港天文台'], rainDistrict: '中西區' },
@@ -3904,6 +4336,7 @@
       syncPill: document.getElementById('syncPill'),
       filterDeck: document.getElementById('filterDeck'),
       filterSummaryHint: document.getElementById('filterSummaryHint'),
+      regionFilterBar: document.getElementById('regionFilterBar'),
       globalCuisineSelect: document.getElementById('globalCuisineSelect'),
       globalBudgetSelect: document.getElementById('globalBudgetSelect'),
       resetFilterBtn: document.getElementById('resetFilterBtn'),
@@ -3920,6 +4353,8 @@
       restaurantDishes: document.getElementById('restaurantDishes'),
       restaurantWeather: document.getElementById('restaurantWeather'),
       manualDistrictSelect: document.getElementById('manualDistrictSelect'),
+      pinDistrictBtn: document.getElementById('pinDistrictBtn'),
+      quickDistrictChips: document.getElementById('quickDistrictChips'),
       candidateBanner: document.getElementById('candidateBanner'),
       drawDistrictBtn: document.getElementById('drawDistrictBtn'),
       drawRestaurantBtn: document.getElementById('drawRestaurantBtn'),
@@ -3977,7 +4412,18 @@
 
     function hasActiveFilter() {
       const { cuisine, budget } = getActiveFilterKeys();
+      return activeRegionFilter !== 'ALL' || cuisine !== 'ALL' || budget !== 'ALL' || onlyUnvisitedEnabled;
+    }
+
+    function hasRestaurantFilter() {
+      const { cuisine, budget } = getActiveFilterKeys();
       return cuisine !== 'ALL' || budget !== 'ALL' || onlyUnvisitedEnabled;
+    }
+
+    function matchesRegionFilter(district, overrideRegion) {
+      const reg = overrideRegion !== undefined ? overrideRegion : activeRegionFilter;
+      if (!reg || reg === 'ALL') return true;
+      return getDistrictRegion(district.name) === reg;
     }
 
     function getDistrictById(id) {
@@ -4010,9 +4456,52 @@
       return { items: base, avoidedCount: 0, fellBack: true };
     }
 
-    // Only enabled districts that have >= 1 restaurant matching active global filters (and not excluded today)
+    // Only enabled districts in active region that have >= 1 restaurant matching active global filters (and not excluded today)
     function getEligibleDistricts() {
-      return districtsData.filter(d => d.enabled && getMatchingRestaurantsInDistrict(d).length > 0);
+      return districtsData.filter(d => d.enabled && matchesRegionFilter(d) && getMatchingRestaurantsInDistrict(d).length > 0);
+    }
+
+    function renderRegionFilterBar() {
+      if (!el.regionFilterBar) return;
+      el.regionFilterBar.innerHTML = '';
+
+      const hasOther = districtsData.some(d => getDistrictRegion(d.name) === 'OTHER');
+      if (activeRegionFilter === 'OTHER' && !hasOther) {
+        activeRegionFilter = 'ALL';
+        saveActiveRegion();
+      }
+
+      const regionsToShow = HK_REGIONS.filter(r => r.id !== 'OTHER' || hasOther);
+      regionsToShow.forEach(reg => {
+        const matchedDistricts = districtsData.filter(d =>
+          d.enabled && matchesRegionFilter(d, reg.id) && getMatchingRestaurantsInDistrict(d).length > 0
+        );
+        const totalInRegion = districtsData.filter(d => matchesRegionFilter(d, reg.id)).length;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'region-pill-btn'
+          + (activeRegionFilter === reg.id ? ' active' : '')
+          + (matchedDistricts.length === 0 ? ' empty-region' : '');
+        btn.disabled = isSpinning;
+        btn.dataset.region = reg.id;
+        btn.title = totalInRegion > 0
+          ? `篩選${reg.shortLabel}地區（符合條件 ${matchedDistricts.length} / 收錄 ${totalInRegion} 區）`
+          : `目前名單尚未收錄${reg.shortLabel}地區`;
+        btn.innerHTML = `<span>${escapeHtml(reg.label)}</span><span class="region-pill-count">(${matchedDistricts.length})</span>`;
+        btn.addEventListener('click', () => {
+          if (isSpinning || activeRegionFilter === reg.id) return;
+          activeRegionFilter = reg.id;
+          saveActiveRegion();
+          // If locked district is outside the newly selected region, gracefully unlock it
+          const curDist = getDistrictById(selectedDistrictId);
+          if (curDist && !matchesRegionFilter(curDist)) {
+            unlockDistrictSelection(false);
+          }
+          onGlobalFilterChanged();
+        });
+        el.regionFilterBar.appendChild(btn);
+      });
     }
 
     function renderExcludedBar() {
@@ -4064,7 +4553,7 @@
       const allCuisineTotal = new Map();
       const budgetMatchedCounts = new Map();
 
-      districtsData.filter(d => d.enabled).forEach(d => {
+      districtsData.filter(d => d.enabled && matchesRegionFilter(d)).forEach(d => {
         d.restaurants.forEach(r => {
           const p = parseRestaurantFields(r);
           allCuisineTotal.set(p.cuisine, (allCuisineTotal.get(p.cuisine) || 0) + 1);
@@ -4111,8 +4600,11 @@
       el.filterDeck.classList.toggle('has-active-filter', filtering);
       el.resetFilterBtn.disabled = !filtering || isSpinning;
 
+      renderRegionFilterBar();
+
       if (filtering) {
         const parts = [];
+        if (activeRegionFilter !== 'ALL') parts.push(`大區：${getRegionLabelById(activeRegionFilter)}`);
         if (cuisine !== 'ALL') parts.push(`菜式：${cuisine}`);
         if (budget !== 'ALL') {
           const bText = el.globalBudgetSelect.options[el.globalBudgetSelect.selectedIndex]?.textContent || budget;
@@ -4140,31 +4632,171 @@
       renderExcludedBar();
     }
 
+    function getTopPinnedAndRecentDistricts(visibleDistricts) {
+      const byName = new Map(visibleDistricts.map(d => [d.name, d]));
+      const result = [];
+      const seen = new Set();
+
+      // Pinned favorites first (up to 4)
+      for (const name of pinnedDistricts) {
+        if (result.length >= 4) break;
+        const d = byName.get(name);
+        if (d && !seen.has(d.id)) {
+          result.push({ district: d, kind: 'pinned' });
+          seen.add(d.id);
+        }
+      }
+
+      // Recent manually selected districts next (total up to 6)
+      for (const name of recentDistricts) {
+        if (result.length >= 6) break;
+        const d = byName.get(name);
+        if (d && !seen.has(d.id)) {
+          result.push({ district: d, kind: 'recent' });
+          seen.add(d.id);
+        }
+      }
+
+      return result;
+    }
+
+    function updatePinDistrictBtnUI() {
+      if (!el.pinDistrictBtn) return;
+      const dist = getDistrictById(selectedDistrictId);
+      if (!dist) {
+        el.pinDistrictBtn.disabled = true;
+        el.pinDistrictBtn.textContent = '☆';
+        el.pinDistrictBtn.classList.remove('pinned');
+        el.pinDistrictBtn.title = '先抽中或鎖定一個地區，再撳 ☆ 釘選為常用';
+        return;
+      }
+      const pinned = isDistrictPinned(dist.name);
+      el.pinDistrictBtn.disabled = isSpinning;
+      el.pinDistrictBtn.textContent = pinned ? '★' : '☆';
+      el.pinDistrictBtn.classList.toggle('pinned', pinned);
+      el.pinDistrictBtn.title = pinned
+        ? `取消釘選【${dist.name}】`
+        : `將【${dist.name}】釘選為常用地區`;
+    }
+
+    function renderQuickDistrictChips(visibleDistricts) {
+      if (!el.quickDistrictChips) return;
+      const topItems = getTopPinnedAndRecentDistricts(visibleDistricts);
+      el.quickDistrictChips.innerHTML = '';
+
+      if (topItems.length === 0) {
+        const hint = document.createElement('span');
+        hint.className = 'quick-dist-hint';
+        hint.textContent = '💡 鎖定地區後撳右邊 ☆ 可釘選常用區（亦會自動記住最近揀過嘅區）';
+        el.quickDistrictChips.appendChild(hint);
+        return;
+      }
+
+      const restFiltering = hasRestaurantFilter();
+      topItems.forEach(({ district: d, kind }) => {
+        const matchCnt = getMatchingRestaurantsInDistrict(d).length;
+        const isLockedActive = isManualDistrictLock && selectedDistrictId === d.id;
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'quick-dist-chip'
+          + (kind === 'pinned' ? ' is-pinned' : '')
+          + (isLockedActive ? ' is-active' : '')
+          + (matchCnt === 0 ? ' is-zero' : '');
+        chip.disabled = isSpinning;
+        const prefix = kind === 'pinned' ? '★' : '🕒';
+        const cntLabel = restFiltering ? ` ${matchCnt}` : '';
+        chip.textContent = `${prefix} ${d.name}${cntLabel}`;
+        chip.title = isLockedActive
+          ? `點擊解除鎖定【${d.name}】`
+          : `一鍵鎖定【${d.name}】（${matchCnt} 間可抽）`;
+        chip.addEventListener('click', () => {
+          if (isSpinning) return;
+          sfxClick();
+          if (isLockedActive) {
+            unlockDistrictSelection(true);
+          } else {
+            lockManualDistrictById(d.id);
+          }
+        });
+        el.quickDistrictChips.appendChild(chip);
+      });
+    }
+
+    function syncManualDistrictSelectValue(distId) {
+      if (!distId) {
+        el.manualDistrictSelect.value = '';
+        return;
+      }
+      const topVal = 'top::' + distId;
+      const hasTopOpt = Array.from(el.manualDistrictSelect.options).some(o => o.value === topVal);
+      if (hasTopOpt) {
+        el.manualDistrictSelect.value = topVal;
+      } else {
+        el.manualDistrictSelect.value = distId;
+      }
+    }
+
     function populateManualDistrictDropdown() {
       const prev = selectedDistrictId || '';
-      const filtering = hasActiveFilter();
-      el.manualDistrictSelect.innerHTML = '<option value="">-- 或手動鎖定地區 --</option>';
+      const restFiltering = hasRestaurantFilter();
+      const visibleDistricts = districtsData.filter(d => matchesRegionFilter(d) || d.id === prev);
 
-      districtsData.forEach(d => {
+      el.manualDistrictSelect.innerHTML = '';
+      const defaultOpt = document.createElement('option');
+      defaultOpt.value = '';
+      defaultOpt.textContent = activeRegionFilter !== 'ALL'
+        ? `-- 手動鎖定${getRegionLabelById(activeRegionFilter)}地區 --`
+        : '-- 或手動鎖定地區 --';
+      el.manualDistrictSelect.appendChild(defaultOpt);
+
+      function buildOption(d, valuePrefix, badgePrefix) {
         const matchCnt = getMatchingRestaurantsInDistrict(d).length;
         const opt = document.createElement('option');
-        opt.value = d.id;
-        if (filtering) {
+        opt.value = valuePrefix + d.id;
+        const labelPrefix = badgePrefix ? `${badgePrefix} ` : '';
+        if (restFiltering) {
           opt.textContent = matchCnt > 0
-            ? `${d.name} (${matchCnt}間符合)`
-            : `${d.name} (0間符合)`;
+            ? `${labelPrefix}${d.name} (${matchCnt}間符合)`
+            : `${labelPrefix}${d.name} (0間符合)`;
           if (matchCnt === 0 && d.id !== prev) opt.disabled = true;
         } else {
-          opt.textContent = `${d.name} (${d.restaurants.length}間)`;
+          opt.textContent = `${labelPrefix}${d.name} (${d.restaurants.length}間)`;
         }
-        if (d.id === prev) opt.selected = true;
-        el.manualDistrictSelect.appendChild(opt);
+        return opt;
+      }
+
+      // 1. Top optgroup: ⭐ 常用 / 最近地區
+      const topItems = getTopPinnedAndRecentDistricts(visibleDistricts);
+      if (topItems.length > 0) {
+        const topGroup = document.createElement('optgroup');
+        topGroup.label = '⭐ 常用 / 最近地區';
+        topItems.forEach(({ district: d, kind }) => {
+          topGroup.appendChild(buildOption(d, 'top::', kind === 'pinned' ? '★' : '🕒'));
+        });
+        el.manualDistrictSelect.appendChild(topGroup);
+      }
+
+      // 2. Region-grouped optgroups: 九龍 / 港島 / 新界 / 其他
+      const regionOrder = ['KLN', 'HKI', 'NT', 'OTHER'];
+      regionOrder.forEach(regId => {
+        const list = visibleDistricts.filter(d => getDistrictRegion(d.name) === regId);
+        if (list.length === 0) return;
+        const grp = document.createElement('optgroup');
+        grp.label = `── ${getRegionLabelById(regId)} (${list.length}區) ──`;
+        list.forEach(d => {
+          grp.appendChild(buildOption(d, '', isDistrictPinned(d.name) ? '★' : ''));
+        });
+        el.manualDistrictSelect.appendChild(grp);
       });
+
+      syncManualDistrictSelectValue(prev);
+      updatePinDistrictBtnUI();
+      renderQuickDistrictChips(visibleDistricts);
     }
 
     function updateSelectedDistrictAndCandidateUI() {
       const dist = getDistrictById(selectedDistrictId);
-      const filtering = hasActiveFilter();
+      const filtering = hasRestaurantFilter();
 
       if (!dist) {
         el.candidateBanner.className = 'candidate-banner';
@@ -4225,6 +4857,17 @@
       el.gachaThreeGrid.querySelectorAll('.gacha-pick-btn').forEach(btn => {
         btn.disabled = disabled;
       });
+      if (el.regionFilterBar) {
+        el.regionFilterBar.querySelectorAll('.region-pill-btn').forEach(btn => {
+          btn.disabled = disabled;
+        });
+      }
+      if (el.quickDistrictChips) {
+        el.quickDistrictChips.querySelectorAll('.quick-dist-chip').forEach(btn => {
+          btn.disabled = disabled;
+        });
+      }
+      updatePinDistrictBtnUI();
     }
 
     // =========================================================
@@ -4308,7 +4951,8 @@
         durationMs: 1150,
         onFinish: (chosenDistrict) => {
           selectedDistrictId = chosenDistrict.id;
-          el.manualDistrictSelect.value = chosenDistrict.id;
+          syncManualDistrictSelectValue(chosenDistrict.id);
+          updatePinDistrictBtnUI();
           updateSelectedDistrictAndCandidateUI();
           sfxDistrictLock();
 
@@ -4443,7 +5087,7 @@
     function getThreeGachaPoolInfo() {
       const lockedDist = isManualDistrictLock ? getDistrictById(selectedDistrictId) : null;
       const targetDistricts = lockedDist ? [lockedDist] : getEligibleDistricts();
-      const scopeLabel = lockedDist ? `已鎖定【${lockedDist.name}】` : '全池隨機';
+      const scopeLabel = lockedDist ? `已鎖定【${lockedDist.name}】` : (activeRegionFilter !== 'ALL' ? `${getRegionLabelById(activeRegionFilter)}隨機` : '全池隨機');
       const allEntries = [];
 
       targetDistricts.forEach(d => {
@@ -4648,7 +5292,8 @@
 
       const { district, rest } = entry;
       selectedDistrictId = district.id;
-      el.manualDistrictSelect.value = district.id;
+      syncManualDistrictSelectValue(district.id);
+      updatePinDistrictBtnUI();
 
       // Sync Step 1 & Step 2 CRT screens
       el.districtValue.textContent = district.name;
@@ -4789,49 +5434,92 @@
       }
 
       el.districtList.innerHTML = '';
-      districtsData.forEach(d => {
-        const row = document.createElement('div');
-        row.className = 'district-row' + (d.id === editingDistrictId ? ' selected' : '');
+      const mgrRegionOrder = ['KLN', 'HKI', 'NT', 'OTHER'];
+      mgrRegionOrder.forEach(regId => {
+        const groupList = districtsData.filter(d => getDistrictRegion(d.name) === regId);
+        if (groupList.length === 0) return;
 
-        const left = document.createElement('div');
-        left.className = 'district-row-left';
+        const allOn = groupList.every(d => d.enabled);
+        const header = document.createElement('div');
+        header.className = 'mgr-region-header';
+        header.innerHTML = `<span>${escapeHtml(getRegionLabelById(regId))} (${groupList.length}區)</span>`;
 
-        const cb = document.createElement('input');
-        cb.type = 'checkbox';
-        cb.checked = d.enabled;
-        cb.title = '勾選將此地區納入隨機抽籤';
-        cb.addEventListener('click', (e) => {
-          e.stopPropagation();
-          d.enabled = cb.checked;
+        const toggleBtn = document.createElement('button');
+        toggleBtn.type = 'button';
+        toggleBtn.className = 'mgr-region-toggle';
+        toggleBtn.textContent = allOn ? '全關' : '全選';
+        toggleBtn.title = allOn ? `取消勾選全部${getRegionLabelById(regId)}地區` : `勾選全部${getRegionLabelById(regId)}地區`;
+        toggleBtn.addEventListener('click', () => {
+          const targetState = !allOn;
+          groupList.forEach(d => { d.enabled = targetState; });
           saveData();
           refreshAllUI();
           sfxClick();
         });
+        header.appendChild(toggleBtn);
+        el.districtList.appendChild(header);
 
-        const nameSpan = document.createElement('span');
-        nameSpan.className = 'district-name-text';
-        nameSpan.textContent = d.name;
+        groupList.forEach(d => {
+          const row = document.createElement('div');
+          row.className = 'district-row' + (d.id === editingDistrictId ? ' selected' : '');
 
-        left.appendChild(cb);
-        left.appendChild(nameSpan);
+          const left = document.createElement('div');
+          left.className = 'district-row-left';
 
-        const visitedInDist = d.restaurants.filter(r => isVisited(d.name, r.name)).length;
-        const countSpan = document.createElement('span');
-        countSpan.className = 'district-count';
-        countSpan.textContent = visitedInDist > 0
-          ? `✅${visitedInDist}/${d.restaurants.length}`
-          : `${d.restaurants.length}間`;
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = d.enabled;
+          cb.title = '勾選將此地區納入隨機抽籤';
+          cb.addEventListener('click', (e) => {
+            e.stopPropagation();
+            d.enabled = cb.checked;
+            saveData();
+            refreshAllUI();
+            sfxClick();
+          });
 
-        row.appendChild(left);
-        row.appendChild(countSpan);
+          const pinBtn = document.createElement('button');
+          pinBtn.type = 'button';
+          const isPinned = isDistrictPinned(d.name);
+          pinBtn.className = 'tiny-pin-btn' + (isPinned ? ' pinned' : '');
+          pinBtn.textContent = isPinned ? '★' : '☆';
+          pinBtn.title = isPinned ? `取消常用釘選【${d.name}】` : `釘選【${d.name}】為常用地區`;
+          pinBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const nowPinned = togglePinDistrict(d.name);
+            sfxClick();
+            refreshAllUI();
+            el.machineStatus.textContent = nowPinned
+              ? `PINNED — 已將【${d.name}】釘選為常用地區！`
+              : `UNPINNED — 已取消釘選【${d.name}】`;
+          });
 
-        row.addEventListener('click', () => {
-          editingDistrictId = d.id;
-          sfxClick();
-          renderManager();
+          const nameSpan = document.createElement('span');
+          nameSpan.className = 'district-name-text';
+          nameSpan.textContent = d.name;
+
+          left.appendChild(cb);
+          left.appendChild(pinBtn);
+          left.appendChild(nameSpan);
+
+          const visitedInDist = d.restaurants.filter(r => isVisited(d.name, r.name)).length;
+          const countSpan = document.createElement('span');
+          countSpan.className = 'district-count';
+          countSpan.textContent = visitedInDist > 0
+            ? `✅${visitedInDist}/${d.restaurants.length}`
+            : `${d.restaurants.length}間`;
+
+          row.appendChild(left);
+          row.appendChild(countSpan);
+
+          row.addEventListener('click', () => {
+            editingDistrictId = d.id;
+            sfxClick();
+            renderManager();
+          });
+
+          el.districtList.appendChild(row);
         });
-
-        el.districtList.appendChild(row);
       });
 
       const activeDist = getDistrictById(editingDistrictId);
@@ -4994,6 +5682,8 @@
     el.globalCuisineSelect.addEventListener('change', onGlobalFilterChanged);
     el.globalBudgetSelect.addEventListener('change', onGlobalFilterChanged);
     el.resetFilterBtn.addEventListener('click', () => {
+      activeRegionFilter = 'ALL';
+      saveActiveRegion();
       el.globalCuisineSelect.value = 'ALL';
       el.globalBudgetSelect.value = 'ALL';
       onlyUnvisitedEnabled = false;
@@ -5160,50 +5850,80 @@
 
     el.rerollRestBtn.addEventListener('click', () => { sfxClick(); runDrawRestaurant(); });
 
-    el.manualDistrictSelect.addEventListener('change', (e) => {
-      const id = e.target.value;
-      sfxClick();
+    function unlockDistrictSelection(updateStatus = true) {
+      selectedDistrictId = null;
+      isManualDistrictLock = false;
+      updateThreeGachaButtonLabel();
       el.rpgDialogue.classList.remove('show');
-      if (!id) {
-        selectedDistrictId = null;
-        isManualDistrictLock = false;
-        updateThreeGachaButtonLabel();
-        el.districtValue.textContent = '? ? ?';
-        el.districtValue.className = 'slot-value placeholder';
-        el.districtMeta.textContent = '先抽一個覓食地區';
-        el.districtCard.classList.remove('winner-glow');
-        el.restaurantValue.textContent = '等待地區...';
-        el.restaurantValue.className = 'slot-value placeholder';
-        el.restaurantMeta.innerHTML = '';
-        el.restaurantDishes.textContent = '';
-        el.restaurantWeather.innerHTML = '';
+      el.districtValue.textContent = '? ? ?';
+      el.districtValue.className = 'slot-value placeholder';
+      el.districtMeta.textContent = '先抽一個覓食地區';
+      el.districtCard.classList.remove('winner-glow');
+      el.restaurantValue.textContent = '等待地區...';
+      el.restaurantValue.className = 'slot-value placeholder';
+      el.restaurantMeta.innerHTML = '';
+      el.restaurantDishes.textContent = '';
+      el.restaurantWeather.innerHTML = '';
+      el.restaurantCard.classList.remove('winner-glow');
+      if (updateStatus) {
         el.machineStatus.textContent = 'READY — 準備抽今日 LUNCH！';
-        updateSelectedDistrictAndCandidateUI();
-        setControlsDisabled(false);
+      }
+      populateManualDistrictDropdown();
+      updateSelectedDistrictAndCandidateUI();
+      setControlsDisabled(false);
+    }
+
+    function lockManualDistrictById(id) {
+      const dist = getDistrictById(id);
+      if (!dist) {
+        unlockDistrictSelection(true);
         return;
       }
+      selectedDistrictId = dist.id;
+      isManualDistrictLock = true;
+      recordRecentDistrict(dist.name);
+      updateThreeGachaButtonLabel();
+      el.rpgDialogue.classList.remove('show');
+      el.districtValue.textContent = dist.name;
+      el.districtValue.className = 'slot-value';
+      el.districtCard.classList.add('winner-glow');
+      el.restaurantValue.textContent = '? ? ?';
+      el.restaurantValue.className = 'slot-value placeholder';
+      el.restaurantMeta.innerHTML = '撳下面抽呢區嘅餐廳！';
+      el.restaurantDishes.textContent = '';
+      el.restaurantWeather.innerHTML = '';
+      el.restaurantCard.classList.remove('winner-glow');
+      populateManualDistrictDropdown();
+      updateSelectedDistrictAndCandidateUI();
+      const cnt = getMatchingRestaurantsInDistrict(dist).length;
+      el.machineStatus.textContent = cnt > 0
+        ? `已鎖定【${dist.name}】！共有 ${cnt} 間候選餐廳`
+        : `【${dist.name}】目前冇符合條件嘅餐廳，請重設條件`;
+      setControlsDisabled(false);
+    }
 
-      const dist = getDistrictById(id);
-      if (dist) {
-        selectedDistrictId = dist.id;
-        isManualDistrictLock = true;
-        updateThreeGachaButtonLabel();
-        el.districtValue.textContent = dist.name;
-        el.districtValue.className = 'slot-value';
-        el.districtCard.classList.add('winner-glow');
-        el.restaurantValue.textContent = '? ? ?';
-        el.restaurantValue.className = 'slot-value placeholder';
-        el.restaurantMeta.innerHTML = '撳下面抽呢區嘅餐廳！';
-        el.restaurantDishes.textContent = '';
-        el.restaurantWeather.innerHTML = '';
-        el.restaurantCard.classList.remove('winner-glow');
-        updateSelectedDistrictAndCandidateUI();
-        const cnt = getMatchingRestaurantsInDistrict(dist).length;
-        el.machineStatus.textContent = cnt > 0
-          ? `已鎖定【${dist.name}】！共有 ${cnt} 間候選餐廳`
-          : `【${dist.name}】目前冇符合條件嘅餐廳，請重設條件`;
-        setControlsDisabled(false);
+    el.manualDistrictSelect.addEventListener('change', (e) => {
+      const rawVal = e.target.value || '';
+      const id = rawVal.startsWith('top::') ? rawVal.slice(5) : rawVal;
+      sfxClick();
+      if (!id) {
+        unlockDistrictSelection(true);
+        return;
       }
+      lockManualDistrictById(id);
+    });
+
+    el.pinDistrictBtn.addEventListener('click', () => {
+      if (isSpinning) return;
+      const dist = getDistrictById(selectedDistrictId);
+      if (!dist) return;
+      const nowPinned = togglePinDistrict(dist.name);
+      sfxDistrictLock();
+      populateManualDistrictDropdown();
+      renderManager();
+      el.machineStatus.textContent = nowPinned
+        ? `PINNED — 已將【${dist.name}】釘選為常用地區！`
+        : `UNPINNED — 已取消釘選【${dist.name}】`;
     });
 
     function switchTab(tabId) {
