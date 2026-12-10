@@ -976,7 +976,7 @@
 
     .add-form {
       display: grid;
-      grid-template-columns: 1.2fr 0.9fr 1fr 0.9fr auto;
+      grid-template-columns: 1.2fr 0.9fr 1.1fr;
       gap: 6px;
     }
 
@@ -2621,6 +2621,86 @@
     body[data-theme="redwhite"] .tiny-pin-btn.pinned {
       color: #d97706;
     }
+
+    /* Operating Hours & Closed Today Warning Styles */
+    .slot-hours {
+      margin-top: 5px;
+      font-size: 12px;
+      color: #a9d6ff;
+      line-height: 1.4;
+      position: relative;
+      z-index: 1;
+      max-width: 100%;
+      word-break: break-word;
+    }
+
+    .slot-hours:empty,
+    .rpg-hours:empty,
+    .gacha-hours:empty {
+      display: none;
+    }
+
+    .rpg-hours {
+      font-size: 13px;
+      color: #a9d6ff;
+      margin-bottom: 4px;
+      line-height: 1.45;
+    }
+
+    .gacha-hours {
+      font-size: 11px;
+      color: #a9d6ff;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .history-hours,
+    .rest-info-hours {
+      font-size: 12px;
+      color: #9dc8f0;
+      margin-top: 2px;
+      width: 100%;
+    }
+
+    .meta-pill.closed-warn {
+      background: #42121b;
+      border-color: var(--accent-red);
+      color: #ffb8c2;
+      font-weight: bold;
+    }
+
+    /* Hours & Closed Theme Overrides: Retro Green (懷舊掌機) */
+    body[data-theme="retrogreen"] .slot-hours,
+    body[data-theme="retrogreen"] .rpg-hours,
+    body[data-theme="retrogreen"] .gacha-hours,
+    body[data-theme="retrogreen"] .history-hours,
+    body[data-theme="retrogreen"] .rest-info-hours {
+      color: #0f380f;
+    }
+
+    body[data-theme="retrogreen"] .meta-pill.closed-warn {
+      background: #8b1e4b;
+      border-color: #0f380f;
+      color: #f4f7ec;
+    }
+
+    /* Hours & Closed Theme Overrides: Classic Red & White (經典紅白) */
+    body[data-theme="redwhite"] .slot-hours,
+    body[data-theme="redwhite"] .rpg-hours,
+    body[data-theme="redwhite"] .gacha-hours {
+      color: #ffd89b;
+    }
+
+    body[data-theme="redwhite"] .history-hours,
+    body[data-theme="redwhite"] .rest-info-hours {
+      color: #2b5b84;
+    }
+
+    body[data-theme="redwhite"] .meta-pill.closed-warn {
+      background: #a61c31;
+      border-color: #3a0d16;
+      color: #ffffff;
+    }
   </style>
 </head>
 <body>
@@ -2648,7 +2728,7 @@
         </svg>
         <div>
           <h1 class="title-main">香港午餐抽籤機</h1>
-          <div class="title-sub">HK LUNCH GACHA // 8-BIT EDITION v3.7</div>
+          <div class="title-sub">HK LUNCH GACHA // 8-BIT EDITION v3.8</div>
         </div>
       </div>
 
@@ -2704,6 +2784,10 @@
               <input type="checkbox" id="onlyUnvisitedToggle" />
               <span>🆕 只抽未食過</span>
             </label>
+            <label class="utility-toggle">
+              <input type="checkbox" id="avoidClosedToggle" checked />
+              <span>🕒 避開今日休息</span>
+            </label>
           </div>
           <span class="utility-note" id="repeatStatusNote"></span>
         </div>
@@ -2747,6 +2831,7 @@
             <div id="restaurantValue" class="slot-value placeholder">等待地區...</div>
             <div id="restaurantMeta" class="slot-meta"></div>
             <div id="restaurantDishes" class="slot-dishes"></div>
+            <div id="restaurantHours" class="slot-hours"></div>
             <div id="restaurantWeather" class="slot-weather"></div>
           </div>
 
@@ -2795,6 +2880,7 @@
           <div class="rpg-text-wrap">
             <div class="rpg-headline" id="rpgHeadline">決定咗喇！</div>
             <div class="rpg-dishes" id="rpgDishes"></div>
+            <div class="rpg-hours" id="rpgHours"></div>
             <div class="rpg-subtext" id="rpgSubtext"></div>
           </div>
         </div>
@@ -2858,6 +2944,7 @@
                 <option value="$150-250"></option>
                 <option value="$250-450"></option>
               </datalist>
+              <input id="newRestHours" class="px-input" type="text" placeholder="營業時間 (選填，如 11:30-22:00 逢一休)" maxlength="60" />
               <button id="addRestBtn" class="px-btn px-btn-sm btn-yellow" type="button">新增</button>
             </div>
 
@@ -2894,7 +2981,8 @@
           </div>
 
           <div class="sheets-card">
-            <strong>Google Sheets 欄位格式（支援自動拆解 [菜式] 招牌菜）</strong>
+            <strong>Google Sheets 欄位格式（支援自動拆解 [菜式] 招牌菜 ＋ F 欄營業時間）</strong>
+            <div style="overflow-x:auto;">
             <table class="sheets-table-preview">
               <thead>
                 <tr>
@@ -2902,7 +2990,8 @@
                   <th>餐廳</th>
                   <th>菜式</th>
                   <th>價位</th>
-                  <th>啟用（選填）</th>
+                  <th>啟用</th>
+                  <th>營業時間（選填）</th>
                 </tr>
               </thead>
               <tbody>
@@ -2912,6 +3001,7 @@
                   <td>[泰國菜] 泰式海南雞、炸蟹餅</td>
                   <td>$100-200</td>
                   <td>TRUE</td>
+                  <td>11:30-22:30</td>
                 </tr>
                 <tr>
                   <td>旺角</td>
@@ -2919,6 +3009,7 @@
                   <td>[泰國菜] 泰式炒金邊粉、椰青沙冰</td>
                   <td>$80-150</td>
                   <td>TRUE</td>
+                  <td>11:30-22:00（逢二休）</td>
                 </tr>
                 <tr>
                   <td>太子</td>
@@ -2926,18 +3017,20 @@
                   <td>[山東菜] 牛肉洋蔥煎餃、炸豬扒擔擔麵</td>
                   <td>$60-120</td>
                   <td>TRUE</td>
+                  <td>11:00-22:00</td>
                 </tr>
               </tbody>
             </table>
+            </div>
             <span style="font-size:12px; color:var(--text-dim);">
-              ※ 備註：C 欄寫 <code>[菜式] 招牌菜</code> 會自動拆出「菜式」做篩選標籤、後面「招牌菜」印喺中獎結果卡；就算冇加括號（例如直接寫 <code>茶記</code>）一樣完全相容。
+              ※ 備註：C 欄寫 <code>[菜式] 招牌菜</code> 會自動拆出「菜式」做篩選標籤；F 欄「營業時間」屬選填（舊表留空唔受影響），寫上如 <code>逢星期一休</code>、<code>逢二休</code> 或 <code>Closed Mon</code> 會自動偵測今日係咪休息日。
             </span>
           </div>
         </div>
       </div>
     </section>
 
-    <div class="footer-note">PRESS START TO EAT • 大區快選 · 常用置頂 · 天文台天氣 · 3 選 1 扭蛋 • 祝你今日食到好嘢！</div>
+    <div class="footer-note">PRESS START TO EAT • 營業時間防摸門釘 · 大區快選 · 天文台天氣 · 3 選 1 扭蛋 • 祝你今日食到好嘢！</div>
   </div>
 
   <script>
@@ -2960,6 +3053,7 @@
     const STORAGE_KEY_ACTIVE_REGION = 'hk_lunch_gacha_region_v17';
     const STORAGE_KEY_PINNED_DISTRICTS = 'hk_lunch_gacha_pinned_districts_v17';
     const STORAGE_KEY_RECENT_DISTRICTS = 'hk_lunch_gacha_recent_districts_v17';
+    const STORAGE_KEY_AVOID_CLOSED = 'hk_lunch_gacha_avoid_closed_v18';
 
     const HK_REGIONS = [
       { id: 'ALL', label: '🗺️ 全部', shortLabel: '全港' },
@@ -3208,7 +3302,8 @@
         cuisine,
         dishes,
         tag: rawTag || (dishes ? `[${cuisine}] ${dishes}` : cuisine),
-        price: String(rest.price || '$$').trim()
+        price: String(rest.price || '$$').trim(),
+        hours: String(rest.hours || '').trim()
       };
     }
 
@@ -3275,6 +3370,123 @@
       return okCuisine && okBudget;
     }
 
+    // Operating Hours: Auto-detect whether a restaurant is closed today
+    const ZH_DAY_CHAR_MAP = { '日': 0, '天': 0, '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6 };
+    const EN_DAY_PREFIX_MAP = { sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6 };
+
+    function expandWeekdayRange(startDay, endDay) {
+      const out = [];
+      let d = startDay;
+      for (let i = 0; i < 7; i++) {
+        out.push(d);
+        if (d === endDay) break;
+        d = (d + 1) % 7;
+      }
+      return out;
+    }
+
+    function parseZhWeekdayExpr(expr) {
+      const days = new Set();
+      String(expr || '').split(/[、,，及和與\/&\s]+/).forEach(rawPart => {
+        const part = rawPart.trim();
+        if (!part) return;
+        const mRange = part.match(/^(?:星期|禮拜|週|周)?([一二三四五六日天])[至到\-–—](?:星期|禮拜|週|周)?([一二三四五六日天])$/);
+        if (mRange) {
+          expandWeekdayRange(ZH_DAY_CHAR_MAP[mRange[1]], ZH_DAY_CHAR_MAP[mRange[2]]).forEach(d => days.add(d));
+          return;
+        }
+        const mChars = part.match(/^(?:星期|禮拜|週|周)?([一二三四五六日天]+)$/);
+        if (mChars) {
+          for (const ch of mChars[1]) {
+            if (ZH_DAY_CHAR_MAP[ch] !== undefined) days.add(ZH_DAY_CHAR_MAP[ch]);
+          }
+        }
+      });
+      return days;
+    }
+
+    function parseEnWeekdayExpr(expr) {
+      const days = new Set();
+      String(expr || '').toLowerCase().split(/[,&\s\/]+/).forEach(rawPart => {
+        const part = rawPart.trim();
+        if (!part) return;
+        const mRange = part.match(/^(sun|mon|tues?|wed|thu(?:rs?)?|fri|sat)[a-z]*[\-–—](sun|mon|tues?|wed|thu(?:rs?)?|fri|sat)[a-z]*$/);
+        if (mRange) {
+          const s = EN_DAY_PREFIX_MAP[mRange[1].slice(0, 3)];
+          const e = EN_DAY_PREFIX_MAP[mRange[2].slice(0, 3)];
+          if (s !== undefined && e !== undefined) {
+            expandWeekdayRange(s, e).forEach(d => days.add(d));
+          }
+          return;
+        }
+        const mSingle = part.match(/^(sun|mon|tues?|wed|thu(?:rs?)?|fri|sat)/);
+        if (mSingle) {
+          const d = EN_DAY_PREFIX_MAP[mSingle[1].slice(0, 3)];
+          if (d !== undefined) days.add(d);
+        }
+      });
+      return days;
+    }
+
+    function getClosedWeekdays(hoursStr) {
+      const s = String(hoursStr || '').trim();
+      if (!s) return new Set();
+      if (/(?:全年|年中|全日|天天|每日)?[無无不]休/.test(s)) return new Set();
+
+      const closed = new Set();
+      let m;
+
+      // Pattern 1: Chinese "...休 / 休息 / 公休 / 店休 / 例休"
+      const reZhBefore = /(?:逢|每逢|每)?((?:(?:星期|禮拜|週|周)?[一二三四五六日天])(?:[、,，及和與\/至到\-–—]?(?:星期|禮拜|週|周)?[一二三四五六日天])*)(?:(?:及|與|、)?(?:公眾假期|假期))?\s*(?:全日休息|休息|公休|店休|例休|休)/g;
+      while ((m = reZhBefore.exec(s)) !== null) {
+        parseZhWeekdayExpr(m[1]).forEach(d => closed.add(d));
+      }
+
+      // Pattern 2: Chinese "休息：星期一、二" / "公休: 週二"
+      const reZhAfter = /(?:全日休息|休息|公休|店休|例休)\s*[:：]\s*((?:(?:星期|禮拜|週|周)?[一二三四五六日天])(?:[、,，及和與\/至到\-–—\s]?(?:星期|禮拜|週|周)?[一二三四五六日天])*)/g;
+      while ((m = reZhAfter.exec(s)) !== null) {
+        parseZhWeekdayExpr(m[1]).forEach(d => closed.add(d));
+      }
+
+      // Pattern 3: English "Closed Mon" / "Mon, Tue Closed" / "Sun off"
+      const reEnAfter = /closed\s*(?:on\s*)?[:：]?\s*((?:sun(?:day)?|mon(?:day)?|tue(?:s(?:day)?)?|wed(?:nesday)?|thu(?:r(?:s(?:day)?)?)?|fri(?:day)?|sat(?:urday)?)(?:(?:\s*[,&\/]\s*|\s*[\-–—]\s*|\s+and\s+)(?:sun(?:day)?|mon(?:day)?|tue(?:s(?:day)?)?|wed(?:nesday)?|thu(?:r(?:s(?:day)?)?)?|fri(?:day)?|sat(?:urday)?))*)/gi;
+      while ((m = reEnAfter.exec(s)) !== null) {
+        parseEnWeekdayExpr(m[1]).forEach(d => closed.add(d));
+      }
+      const reEnBefore = /((?:sun(?:day)?|mon(?:day)?|tue(?:s(?:day)?)?|wed(?:nesday)?|thu(?:r(?:s(?:day)?)?)?|fri(?:day)?|sat(?:urday)?)(?:(?:\s*[,&\/]\s*|\s*[\-–—]\s*|\s+and\s+)(?:sun(?:day)?|mon(?:day)?|tue(?:s(?:day)?)?|wed(?:nesday)?|thu(?:r(?:s(?:day)?)?)?|fri(?:day)?|sat(?:urday)?))*)\s*(?:closed|off)\b/gi;
+      while ((m = reEnBefore.exec(s)) !== null) {
+        parseEnWeekdayExpr(m[1]).forEach(d => closed.add(d));
+      }
+
+      if (closed.size > 0) return closed;
+
+      // Pattern 4: Explicit open-only weekday range (e.g. "星期一至六 11:30-22:00" or "Mon-Sat 11:30-21:00")
+      if (/(?:每日|每天|天天|全年|daily)/i.test(s)) return new Set();
+
+      const openDays = new Set();
+      const reZhOpen = /(?:星期|禮拜|週|周)([一二三四五六日天](?:[、,，及和與\/至到\-–—]?(?:星期|禮拜|週|周)?[一二三四五六日天])*)/g;
+      while ((m = reZhOpen.exec(s)) !== null) {
+        parseZhWeekdayExpr(m[1]).forEach(d => openDays.add(d));
+      }
+      const reEnOpen = /\b((?:sun(?:day)?|mon(?:day)?|tue(?:s(?:day)?)?|wed(?:nesday)?|thu(?:r(?:s(?:day)?)?)?|fri(?:day)?|sat(?:urday)?)\s*[\-–—]\s*(?:sun(?:day)?|mon(?:day)?|tue(?:s(?:day)?)?|wed(?:nesday)?|thu(?:r(?:s(?:day)?)?)?|fri(?:day)?|sat(?:urday)?))\b/gi;
+      while ((m = reEnOpen.exec(s)) !== null) {
+        parseEnWeekdayExpr(m[1]).forEach(d => openDays.add(d));
+      }
+
+      if (openDays.size > 0 && openDays.size < 7) {
+        for (let d = 0; d < 7; d++) {
+          if (!openDays.has(d)) closed.add(d);
+        }
+      }
+      return closed;
+    }
+
+    function isClosedToday(hoursStr, nowDate = new Date()) {
+      const closedDays = getClosedWeekdays(hoursStr);
+      if (closedDays.size === 0) return false;
+      return closedDays.has(nowDate.getDay());
+    }
+
     // =========================================================
     // 3. State Management
     // =========================================================
@@ -3283,6 +3495,7 @@
     let activeSheetUrl = loadSheetUrl();
     let avoidRepeatEnabled = loadAvoidRepeat();
     let onlyUnvisitedEnabled = loadOnlyUnvisited();
+    let avoidClosedEnabled = loadAvoidClosed();
     let activeRegionFilter = loadActiveRegion();
     let pinnedDistricts = loadPinnedDistricts();
     let recentDistricts = loadRecentDistricts();
@@ -3375,6 +3588,22 @@
     function saveOnlyUnvisited() {
       try {
         localStorage.setItem(STORAGE_KEY_ONLY_UNVISITED, onlyUnvisitedEnabled ? 'true' : 'false');
+      } catch (e) {}
+    }
+
+    function loadAvoidClosed() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_AVOID_CLOSED);
+        if (raw === null) return true; // default ON
+        return raw === 'true';
+      } catch (e) {
+        return true;
+      }
+    }
+
+    function saveAvoidClosed() {
+      try {
+        localStorage.setItem(STORAGE_KEY_AVOID_CLOSED, avoidClosedEnabled ? 'true' : 'false');
       } catch (e) {}
     }
 
@@ -3603,6 +3832,7 @@
       ];
       if (rest.dishes) lines.push(`🍽️ 必試：${rest.dishes}`);
       if (rest.price) lines.push(`💰 人均：${rest.price}`);
+      if (rest.hours) lines.push(`🕒 營業：${rest.hours}${isClosedToday(rest.hours) ? '（⚠️ 今日可能休息）' : ''}`);
       lines.push(`🗺️ 地圖：${mapsUrl}`);
       lines.push(`有冇人一齊去？🙌`);
       return lines.join('\n');
@@ -3655,6 +3885,7 @@
         const mapsUrl = buildGoogleMapsUrl(entry.district.name, entry.rest.name);
         lines.push(`${badge}【${entry.district.name}】${entry.rest.name}（${entry.rest.cuisine} · ${entry.rest.price}）`);
         if (entry.rest.dishes) lines.push(`🍽️ 必試：${entry.rest.dishes}`);
+        if (entry.rest.hours) lines.push(`🕒 營業：${entry.rest.hours}${isClosedToday(entry.rest.hours) ? '（⚠️ 今日可能休息）' : ''}`);
         lines.push(`🗺️ ${mapsUrl}`);
         lines.push('');
       });
@@ -3817,6 +4048,7 @@
         const rawTag = (cols[2] || '').trim() || '美食';
         const price = (cols[3] || '').trim() || '$$';
         const enabledFlag = cols[4];
+        const hours = (cols[5] || '').trim();
 
         if (!distName || !restName) continue;
         if (isRowDisabled(enabledFlag)) continue;
@@ -3832,7 +4064,8 @@
         districtMap.get(distName).restaurants.push(parseRestaurantFields({
           name: restName,
           tag: rawTag,
-          price
+          price,
+          hours
         }));
       }
 
@@ -3866,13 +4099,22 @@
           throw new Error('讀唔到有效餐廳資料，請確認 A 欄係「地區」、B 欄係「餐廳」。');
         }
 
+        const prevSelectedName = getDistrictById(selectedDistrictId)?.name || null;
+        const prevEditingName = getDistrictById(editingDistrictId)?.name || null;
+
         districtsData = parsed;
         saveData();
 
-        if (selectedDistrictId && !getDistrictById(selectedDistrictId)) {
-          selectedDistrictId = null;
+        if (prevSelectedName) {
+          const remapped = districtsData.find(d => d.name === prevSelectedName);
+          if (remapped) {
+            selectedDistrictId = remapped.id;
+          } else {
+            unlockDistrictSelection(false);
+          }
         }
-        editingDistrictId = districtsData[0]?.id || null;
+        const remappedEdit = prevEditingName ? districtsData.find(d => d.name === prevEditingName) : null;
+        editingDistrictId = remappedEdit ? remappedEdit.id : (districtsData[0]?.id || null);
         refreshAllUI();
 
         const now = new Date();
@@ -3905,12 +4147,12 @@
         const s = String(v ?? '');
         return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
       };
-      const lines = ['地區,餐廳,菜式,價位,啟用'];
+      const lines = ['地區,餐廳,菜式,價位,啟用,營業時間'];
       districtsData.forEach(d => {
         d.restaurants.forEach(r => {
           const p = parseRestaurantFields(r);
           const colC = p.dishes ? `[${p.cuisine}] ${p.dishes}` : p.cuisine;
-          lines.push([d.name, p.name, colC, p.price || '$$', d.enabled ? 'TRUE' : 'FALSE'].map(esc).join(','));
+          lines.push([d.name, p.name, colC, p.price || '$$', d.enabled ? 'TRUE' : 'FALSE', p.hours || ''].map(esc).join(','));
         });
       });
       const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
@@ -4342,6 +4584,7 @@
       resetFilterBtn: document.getElementById('resetFilterBtn'),
       avoidRepeatToggle: document.getElementById('avoidRepeatToggle'),
       onlyUnvisitedToggle: document.getElementById('onlyUnvisitedToggle'),
+      avoidClosedToggle: document.getElementById('avoidClosedToggle'),
       repeatStatusNote: document.getElementById('repeatStatusNote'),
       excludedBar: document.getElementById('excludedBar'),
       districtCard: document.getElementById('districtCard'),
@@ -4351,6 +4594,7 @@
       restaurantValue: document.getElementById('restaurantValue'),
       restaurantMeta: document.getElementById('restaurantMeta'),
       restaurantDishes: document.getElementById('restaurantDishes'),
+      restaurantHours: document.getElementById('restaurantHours'),
       restaurantWeather: document.getElementById('restaurantWeather'),
       manualDistrictSelect: document.getElementById('manualDistrictSelect'),
       pinDistrictBtn: document.getElementById('pinDistrictBtn'),
@@ -4370,6 +4614,7 @@
       rpgIcon: document.getElementById('rpgIcon'),
       rpgHeadline: document.getElementById('rpgHeadline'),
       rpgDishes: document.getElementById('rpgDishes'),
+      rpgHours: document.getElementById('rpgHours'),
       rpgSubtext: document.getElementById('rpgSubtext'),
       checkInBtn: document.getElementById('checkInBtn'),
       mapsLinkBtn: document.getElementById('mapsLinkBtn'),
@@ -4388,6 +4633,7 @@
       newRestTag: document.getElementById('newRestTag'),
       newRestDishes: document.getElementById('newRestDishes'),
       newRestPrice: document.getElementById('newRestPrice'),
+      newRestHours: document.getElementById('newRestHours'),
       addRestBtn: document.getElementById('addRestBtn'),
       restList: document.getElementById('restList'),
       selectAllDistrictsBtn: document.getElementById('selectAllDistrictsBtn'),
@@ -4438,6 +4684,7 @@
       return district.restaurants.filter(r => {
         if (!ignoreExcluded && isExcludedToday(district.name, r.name)) return false;
         if (!ignoreExcluded && onlyUnvisitedEnabled && isVisited(district.name, r.name)) return false;
+        if (!ignoreExcluded && avoidClosedEnabled && isClosedToday(r.hours)) return false;
         return matchesActiveFilters(r, cKey, bKey);
       });
     }
@@ -4548,35 +4795,39 @@
     function populateGlobalCuisineDropdown() {
       const prevCuisine = el.globalCuisineSelect.value || 'ALL';
       const activeBudget = el.globalBudgetSelect.value || 'ALL';
+      const hasSubCondition = activeBudget !== 'ALL' || onlyUnvisitedEnabled || excludedToday.length > 0 || avoidClosedEnabled;
 
-      // Count cuisines across all enabled districts (respecting current budget so counts are accurate)
+      // Count cuisines across enabled districts in active region (respecting all active exclusions/toggles)
       const allCuisineTotal = new Map();
-      const budgetMatchedCounts = new Map();
+      const eligibleCounts = new Map();
 
       districtsData.filter(d => d.enabled && matchesRegionFilter(d)).forEach(d => {
         d.restaurants.forEach(r => {
           const p = parseRestaurantFields(r);
           allCuisineTotal.set(p.cuisine, (allCuisineTotal.get(p.cuisine) || 0) + 1);
-          if (matchesBudgetFilter(p.price, activeBudget)) {
-            budgetMatchedCounts.set(p.cuisine, (budgetMatchedCounts.get(p.cuisine) || 0) + 1);
+          const excluded = isExcludedToday(d.name, p.name);
+          const visitedBlocked = onlyUnvisitedEnabled && isVisited(d.name, p.name);
+          const closedBlocked = avoidClosedEnabled && isClosedToday(p.hours);
+          if (!excluded && !visitedBlocked && !closedBlocked && matchesBudgetFilter(p.price, activeBudget)) {
+            eligibleCounts.set(p.cuisine, (eligibleCounts.get(p.cuisine) || 0) + 1);
           }
         });
       });
 
       const sortedCuisines = Array.from(allCuisineTotal.keys()).sort((a, b) => {
-        const diff = (budgetMatchedCounts.get(b) || 0) - (budgetMatchedCounts.get(a) || 0);
+        const diff = (eligibleCounts.get(b) || 0) - (eligibleCounts.get(a) || 0);
         if (diff !== 0) return diff;
         return a.localeCompare(b, 'zh-Hant');
       });
 
       el.globalCuisineSelect.innerHTML = '<option value="ALL">🍴 全部菜式（不限）</option>';
       sortedCuisines.forEach(cuisine => {
-        const matchCnt = budgetMatchedCounts.get(cuisine) || 0;
+        const matchCnt = eligibleCounts.get(cuisine) || 0;
         const opt = document.createElement('option');
         opt.value = cuisine;
-        opt.textContent = activeBudget === 'ALL'
+        opt.textContent = !hasSubCondition
           ? `${cuisine} (${matchCnt}間)`
-          : `${cuisine} (${matchCnt}間符合預算)`;
+          : `${cuisine} (${matchCnt}間可抽)`;
         if (cuisine === prevCuisine) opt.selected = true;
         el.globalCuisineSelect.appendChild(opt);
       });
@@ -4621,11 +4872,18 @@
       el.poolStatsWrap.classList.toggle('zero-match', matchingTotal === 0);
 
       const vSum = getVisitedSummaryInData();
+      let closedTodayCount = 0;
+      districtsData.filter(d => d.enabled && matchesRegionFilter(d)).forEach(d => {
+        d.restaurants.forEach(r => { if (isClosedToday(r.hours)) closedTodayCount++; });
+      });
       const recentCnt = Math.min(historyData.length, 3);
       const repeatPart = avoidRepeatEnabled
         ? (recentCnt > 0 ? `避開最近 ${recentCnt} 間` : '防重複已開')
         : '防重複已關';
-      el.repeatStatusNote.textContent = `✅ 已打卡 ${vSum.visitedInList}/${vSum.totalRestaurants} 間 · ${repeatPart}`;
+      const closedPart = closedTodayCount > 0
+        ? (avoidClosedEnabled ? ` · 已避開 ${closedTodayCount} 間今日休息` : ` · ${closedTodayCount} 間今日可能休息`)
+        : '';
+      el.repeatStatusNote.textContent = `✅ 已打卡 ${vSum.visitedInList}/${vSum.totalRestaurants} 間 · ${repeatPart}${closedPart}`;
       if (el.visitedProgressPill) {
         el.visitedProgressPill.textContent = `✅ 已打卡 ${vSum.visitedInList} / ${vSum.totalRestaurants} 間`;
       }
@@ -4842,6 +5100,7 @@
       el.resetFilterBtn.disabled = disabled || !hasActiveFilter();
       el.avoidRepeatToggle.disabled = disabled;
       el.onlyUnvisitedToggle.disabled = disabled;
+      el.avoidClosedToggle.disabled = disabled;
 
       const dist = getDistrictById(selectedDistrictId);
       const candidates = dist ? getMatchingRestaurantsInDistrict(dist) : [];
@@ -4882,6 +5141,7 @@
       displayEl.classList.add('spinning');
       metaEl.innerHTML = '<span class="meta-pill">ROLLING...</span>';
       if (dishesEl) dishesEl.textContent = '';
+      if (displayEl === el.restaurantValue && el.restaurantHours) el.restaurantHours.textContent = '';
       if (displayEl === el.restaurantValue && el.restaurantWeather) el.restaurantWeather.innerHTML = '';
 
       const finalItem = items[Math.floor(Math.random() * items.length)];
@@ -4930,6 +5190,7 @@
 
       isManualDistrictLock = false;
       updateThreeGachaButtonLabel();
+      populateManualDistrictDropdown();
       el.gachaThreePanel.classList.remove('show');
       el.rpgDialogue.classList.remove('show');
       el.restaurantCard.classList.remove('winner-glow', 'active-glow');
@@ -4937,6 +5198,7 @@
       el.restaurantValue.className = 'slot-value placeholder';
       el.restaurantMeta.innerHTML = '';
       el.restaurantDishes.textContent = '';
+      el.restaurantHours.textContent = '';
       el.restaurantWeather.innerHTML = '';
       el.machineStatus.textContent = hasActiveFilter()
         ? `SPINNING — 正在 ${pool.length} 個符合條件嘅地區中抽取...`
@@ -4951,8 +5213,7 @@
         durationMs: 1150,
         onFinish: (chosenDistrict) => {
           selectedDistrictId = chosenDistrict.id;
-          syncManualDistrictSelectValue(chosenDistrict.id);
-          updatePinDistrictBtnUI();
+          populateManualDistrictDropdown();
           updateSelectedDistrictAndCandidateUI();
           sfxDistrictLock();
 
@@ -5021,11 +5282,16 @@
 
     function renderRestaurantScreenMeta(districtName, rest) {
       const vCnt = getVisitedCount(districtName, rest.name);
+      const closedNow = isClosedToday(rest.hours);
       el.restaurantMeta.innerHTML = `
         <span class="meta-pill">${escapeHtml(rest.cuisine)}</span>
         <span class="meta-pill price">${escapeHtml(rest.price)}</span>
+        ${closedNow ? `<span class="meta-pill closed-warn">⚠️ 今日可能休息</span>` : ''}
         ${vCnt > 0 ? `<span class="meta-pill visited">✅ 食過 ${vCnt} 次</span>` : ''}
       `;
+      if (el.restaurantHours) {
+        el.restaurantHours.textContent = rest.hours ? `🕒 營業：${rest.hours}` : '';
+      }
       renderRestaurantDistrictWeather(districtName);
     }
 
@@ -5053,6 +5319,11 @@
       el.rpgIcon.textContent = q.icon;
       el.rpgHeadline.textContent = `今日 LUNCH：【${district.name}】${rest.name}`;
       el.rpgDishes.textContent = rest.dishes ? `🍽️ 必試招牌：${rest.dishes}` : '';
+      if (el.rpgHours) {
+        el.rpgHours.textContent = rest.hours
+          ? `🕒 營業：${rest.hours}${isClosedToday(rest.hours) ? '（⚠️ 今日可能休息）' : ''}`
+          : '';
+      }
       el.rpgSubtext.textContent = `${q.msg}（${rest.cuisine} · 人均 ${rest.price}）`;
       el.mapsLinkBtn.href = buildGoogleMapsUrl(district.name, rest.name);
 
@@ -5189,9 +5460,11 @@
               <span class="meta-pill">${escapeHtml(entry.rest.cuisine)}</span>
               <span class="meta-pill price">${escapeHtml(entry.rest.price)}</span>
               ${renderMiniWeatherPillHtml(entry.district.name)}
+              ${isClosedToday(entry.rest.hours) ? `<span class="meta-pill closed-warn">⚠️ 今日可能休息</span>` : ''}
               ${getVisitedCount(entry.district.name, entry.rest.name) > 0 ? `<span class="meta-pill visited">✅ 食過 ${getVisitedCount(entry.district.name, entry.rest.name)} 次</span>` : ''}
             </div>
             <div class="gacha-dishes">${entry.rest.dishes ? `🍽️ 招牌：${escapeHtml(entry.rest.dishes)}` : ''}</div>
+            <div class="gacha-hours">${entry.rest.hours ? `🕒 ${escapeHtml(entry.rest.hours)}` : ''}</div>
             <div class="gacha-card-actions">
               <button class="px-btn px-btn-sm ${isPicked ? 'btn-yellow' : 'btn-green'} gacha-pick-btn" type="button" data-pick-idx="${idx}">
                 ${isPicked ? '🏆 已拍板' : '✅ 就食呢間'}
@@ -5292,8 +5565,7 @@
 
       const { district, rest } = entry;
       selectedDistrictId = district.id;
-      syncManualDistrictSelectValue(district.id);
-      updatePinDistrictBtnUI();
+      populateManualDistrictDropdown();
 
       // Sync Step 1 & Step 2 CRT screens
       el.districtValue.textContent = district.name;
@@ -5345,6 +5617,7 @@
         cuisine: rest.cuisine || '',
         dishes: rest.dishes || '',
         price: rest.price || '',
+        hours: rest.hours || '',
         checkedIn: false
       });
       if (historyData.length > 30) historyData.pop();
@@ -5395,7 +5668,8 @@
           cuisine: item.cuisine,
           dishes: item.dishes,
           tag: item.tag,
-          price: item.price
+          price: item.price,
+          hours: item.hours
         });
         const vCnt = getVisitedCount(item.district, parsed.name);
         const li = document.createElement('li');
@@ -5408,6 +5682,7 @@
             ${parsed.price ? `<span class="meta-pill price">${escapeHtml(parsed.price)}</span>` : ''}
             ${vCnt > 0 ? `<span class="meta-pill visited">✅ 食過 ${vCnt} 次</span>` : ''}
             ${parsed.dishes ? `<div class="history-dish">🍽️ 招牌：${escapeHtml(parsed.dishes)}</div>` : ''}
+            ${parsed.hours ? `<div class="history-hours">🕒 ${escapeHtml(parsed.hours)}</div>` : ''}
           </div>
           <div class="history-right">
             <button type="button" class="tiny-checkin-btn ${item.checkedIn ? 'checked' : ''}" data-hist-idx="${idx}" title="${item.checkedIn ? '點擊取消呢次打卡' : '食完飯撳呢度打卡'}">
@@ -5553,9 +5828,11 @@
                 <strong>${escapeHtml(p.name)}</strong>
                 <span class="meta-pill">${escapeHtml(p.cuisine)}</span>
                 <span class="meta-pill price">${escapeHtml(p.price)}</span>
+                ${isClosedToday(p.hours) ? `<span class="meta-pill closed-warn">⚠️ 今日可能休息</span>` : ''}
                 ${vCnt > 0 ? `<span class="meta-pill visited">✅ 食過 ${vCnt} 次${vDate ? ` (${vDate})` : ''}</span>` : ''}
               </div>
               ${p.dishes ? `<div class="rest-info-dishes">🍽️ ${escapeHtml(p.dishes)}</div>` : ''}
+              ${p.hours ? `<div class="rest-info-hours">🕒 ${escapeHtml(p.hours)}</div>` : ''}
             </div>
           `;
 
@@ -5616,12 +5893,21 @@
       }
     }
 
+    function refreshVisibleThreeGachaCards() {
+      if (isSpinning || threeGachaResults.length === 0 || !el.gachaThreePanel.classList.contains('show')) return;
+      const pickedIdx = lastDrawnResult
+        ? threeGachaResults.findIndex(e => e.key === makeRestKey(lastDrawnResult.districtName, lastDrawnResult.rest.name))
+        : -1;
+      renderThreeGachaCards(threeGachaResults, threeGachaResults.map(() => true), pickedIdx);
+    }
+
     function refreshAllUI() {
       populateGlobalCuisineDropdown();
       updateFilterUIAndStats();
       populateManualDistrictDropdown();
       updateSelectedDistrictAndCandidateUI();
       updateThreeGachaButtonLabel();
+      refreshVisibleThreeGachaCards();
       setControlsDisabled(isSpinning);
       renderManager();
       renderHistory();
@@ -5695,6 +5981,12 @@
     el.onlyUnvisitedToggle.addEventListener('change', () => {
       onlyUnvisitedEnabled = el.onlyUnvisitedToggle.checked;
       saveOnlyUnvisited();
+      onGlobalFilterChanged();
+    });
+
+    el.avoidClosedToggle.addEventListener('change', () => {
+      avoidClosedEnabled = el.avoidClosedToggle.checked;
+      saveAvoidClosed();
       onGlobalFilterChanged();
     });
 
@@ -5842,6 +6134,7 @@
         el.restaurantValue.className = 'slot-value placeholder';
         el.restaurantMeta.innerHTML = '<span class="meta-pill">可轉其他區或還原剔除</span>';
         el.restaurantDishes.textContent = '';
+        el.restaurantHours.textContent = '';
         el.restaurantWeather.innerHTML = '';
         el.machineStatus.textContent = `EXCLUDED — 已剔走「${rest.name}」，【${districtName}】今日冇其他候選，試下撳一鍵連抽！`;
         setControlsDisabled(false);
@@ -5863,6 +6156,7 @@
       el.restaurantValue.className = 'slot-value placeholder';
       el.restaurantMeta.innerHTML = '';
       el.restaurantDishes.textContent = '';
+      el.restaurantHours.textContent = '';
       el.restaurantWeather.innerHTML = '';
       el.restaurantCard.classList.remove('winner-glow');
       if (updateStatus) {
@@ -5891,6 +6185,7 @@
       el.restaurantValue.className = 'slot-value placeholder';
       el.restaurantMeta.innerHTML = '撳下面抽呢區嘅餐廳！';
       el.restaurantDishes.textContent = '';
+      el.restaurantHours.textContent = '';
       el.restaurantWeather.innerHTML = '';
       el.restaurantCard.classList.remove('winner-glow');
       populateManualDistrictDropdown();
@@ -5985,9 +6280,7 @@
       if (!confirm(`確定刪除【${dist.name}】同入面所有餐廳？`)) return;
       districtsData = districtsData.filter(d => d.id !== editingDistrictId);
       if (selectedDistrictId === editingDistrictId) {
-        selectedDistrictId = null;
-        el.districtValue.textContent = '? ? ?';
-        el.districtValue.className = 'slot-value placeholder';
+        unlockDistrictSelection(false);
       }
       editingDistrictId = districtsData[0]?.id || null;
       saveData();
@@ -6003,18 +6296,21 @@
       const rawTagInput = el.newRestTag.value.trim();
       const dishesInput = el.newRestDishes.value.trim();
       const price = el.newRestPrice.value.trim() || '$100-180';
+      const hoursInput = el.newRestHours.value.trim();
 
       const newRest = parseRestaurantFields({
         name,
         tag: rawTagInput || '美食',
         dishes: dishesInput,
-        price
+        price,
+        hours: hoursInput
       });
 
       dist.restaurants.push(newRest);
       el.newRestName.value = '';
       el.newRestTag.value = '';
       el.newRestDishes.value = '';
+      el.newRestHours.value = '';
       el.newRestName.focus();
       saveData();
       refreshAllUI();
@@ -6022,7 +6318,7 @@
     }
 
     el.addRestBtn.addEventListener('click', handleAddRestaurant);
-    [el.newRestName, el.newRestTag, el.newRestDishes, el.newRestPrice].forEach(inp => {
+    [el.newRestName, el.newRestTag, el.newRestDishes, el.newRestPrice, el.newRestHours].forEach(inp => {
       inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') handleAddRestaurant(); });
     });
 
@@ -6057,9 +6353,8 @@
       if (!confirm('確定還原內置預設名單？（如果仍連接住 Google Sheets，下次重新整理會再載入 Sheets 內容）')) return;
       districtsData = normalizeDistrictsData(JSON.parse(JSON.stringify(DEFAULT_DATA)));
       editingDistrictId = districtsData[0]?.id || null;
-      selectedDistrictId = null;
-      isManualDistrictLock = false;
       saveData();
+      unlockDistrictSelection(true);
       refreshAllUI();
       sfxClick();
     });
@@ -6098,6 +6393,7 @@
     applyTheme(activeThemeId, false);
     el.avoidRepeatToggle.checked = avoidRepeatEnabled;
     el.onlyUnvisitedToggle.checked = onlyUnvisitedEnabled;
+    el.avoidClosedToggle.checked = avoidClosedEnabled;
     el.copyInviteBtn.textContent = getShareButtonLabel();
     el.shareThreeGachaBtn.textContent = getThreeShareButtonLabel();
     el.sheetUrlInput.value = activeSheetUrl;
